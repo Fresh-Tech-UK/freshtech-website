@@ -444,6 +444,10 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // is inserted here after each team member's "power" line.
   '/about': {
     text: [
+      // Cyber Essentials Plus awarded 3 December 2026 (audited by Predatech).
+      ["We're certified Cyber Essentials + MS Partner.", "We're certified Cyber Essentials Plus and Microsoft Partner."],
+      ['now a core part of what we offer. 2026 Twelve years in', 'now a core part of what we offer. 2026 Cyber Essentials Plus Passed the independent technical audit, so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in'],
+      ['🛡️ Cyber Essentials Certified NCSC-approved scheme', '🛡️ Cyber Essentials Plus Certified UK government-backed scheme, independently audited'],
       ['Sam James Founder & Director Uptime Avenger Matthew Morgan',
         "Sam James Founder & Director Uptime Avenger Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee. Matthew Morgan"],
       ['Matthew Morgan Senior Engineer Network Whisperer The origin',
@@ -465,6 +469,10 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       // contrast against its background. aria-hidden subtrees are excluded
       // from the parity text, dropping the glyph from the native extraction.
       ['See guarantees ↓ 👤 Sam James', 'See guarantees ↓ Sam James'],
+      // Cyber Essentials Plus awarded 3 December 2026 (audited by Predatech).
+      ['Cyber Essentials Certified Microsoft Partner', 'Cyber Essentials Plus Certified Microsoft Partner'],
+      ['Cyber Essentials Certified NCSC-backed security standard: we hold it and help you get it', 'Cyber Essentials Plus Certified Independently audited against the UK government-backed standard: we hold it and help you get it'],
     ],
+    head: [['Cyber Essentials accreditation and real', 'Cyber Essentials Plus certification and real']],
   },
 });

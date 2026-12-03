@@ -44,7 +44,7 @@ export const services = [
     title: "Cyber Essentials",
     slug: "cyber-essentials",
     icon: "BadgeCheck",
-    desc: "Get certified and block 80% of cyber attacks. Includes free insurance and a trust badge for your website."
+    desc: "Cyber Essentials and Plus, from a team that holds Plus itself. Helps protect against the most common attacks, and includes cyber cover for eligible UK businesses."
   },
   {
     title: "Cloud & Digital Transformation",
@@ -1371,7 +1371,7 @@ export const locationsData: Record<string, any> = {
             { title: "Historic Buildings Wi-Fi", desc: "Listed-building stone walls eat Wi-Fi signal. We've done dozens of site surveys across Ludlow's older premises, we know what works and what to avoid.", icon: "Building" },
             { title: "Local Sector Expertise", desc: "Trusted by Ludlow's [solicitors](/industries/solicitors), [accountants](/industries/accountants), [manufacturers](/industries/manufacturing) and food producers. We know your software and your sector.", icon: "Briefcase" },
             { title: "Face-to-Face Reviews", desc: "We meet our Ludlow clients quarterly for strategy coffees, usually at CSONS or The Feathers. That's not marketing copy, that's how we actually work.", icon: "Coffee" },
-            { title: "Genuine Cyber Essentials Help", desc: "We hold [Cyber Essentials](/services/cyber-essentials) ourselves and have certified dozens of local businesses. Many Ludlow firms need it for client contracts and insurer requirements.", icon: "Shield" }
+            { title: "Genuine Cyber Essentials Help", desc: "We hold [Cyber Essentials Plus](/services/cyber-essentials) ourselves and help local businesses get certified. Some client contracts and insurers ask for it.", icon: "Shield" }
         ],
         faqs: [
             { q: "How fast can you actually get to us in Ludlow?", a: "From our Livesey Avenue HQ to the Eco Park is under 10 minutes. To the Town Centre or Castle Square, the same. Most problems are resolved on the call, about 90% of helpdesk tickets never need anyone in a van. If an issue cannot be fixed remotely, we can arrange an onsite visit, billed separately." },

@@ -54,6 +54,16 @@ for (const entry of STANDALONE_ROUTES) {
     baseline.content.text = baseline.content.text.replace(from, to);
   }
   for (const key of ['headings', 'links', 'images']) if (differences[key]) baseline.content[key] = differences[key](baseline.content[key]);
+  // Head pairs apply to every head field, JSON-LD included, so a changed meta
+  // description is documented once and also matches the page's schema.
+  if (differences.head) {
+    let head = JSON.stringify(baseline.head);
+    for (const [from, to] of differences.head) {
+      expect(head.includes(JSON.stringify(from).slice(1, -1)), `${route}: documented head difference no longer matches the baseline: "${from.slice(0, 60)}"`);
+      head = head.replaceAll(JSON.stringify(from).slice(1, -1), JSON.stringify(to).slice(1, -1));
+    }
+    baseline.head = JSON.parse(head);
+  }
   applyPublicProofReview(route, baseline);
 
   for (const key of ['title', 'description', 'canonical', 'ogType', 'ogImage']) expect(native.head[key] === baseline.head[key], `${route}: head ${key} "${native.head[key]}" differs from production "${baseline.head[key]}"`);
