@@ -460,6 +460,14 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // "response" and "callWait": there is no native key for average resolution
   // time, so rather than fake a permanently-"Loading…" figure, that stat is
   // dropped entirely.
+  // Team wording made headcount-free for the third engineer starting
+  // 8 December 2026, so it stays true as the team changes.
+  '/compare': {
+    text: [
+      ['Two engineers, you talk to one of us, directly', 'A named engineer you talk to directly'],
+      ['Two of us means continuous cover', 'A team, so you never depend on one person'],
+    ],
+  },
   '/why-trust-us': {
     text: [
       ['Loading… Avg resolution Last 30 days Reviews', 'Reviews'],

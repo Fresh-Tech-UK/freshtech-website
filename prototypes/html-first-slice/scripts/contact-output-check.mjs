@@ -9,7 +9,7 @@ for (const fragment of [
   '<link rel="canonical" href="https://fresh-tech.uk/contact">',
   'href="https://calendly.com/fresh-sam/20min" target="_blank" rel="noopener noreferrer"',
   'External booking service opens in a new tab.',
-  'Two engineers.',
+  'A team of engineers.',
   "Pick how you'd like to start",
   'How quickly will you actually respond?',
   "We're already under contract with our IT provider, can we still talk?",
