@@ -52,7 +52,7 @@ test("live v2 nine-key feed: figures and wording pinned", () => {
   const values = parseMetrics(withTicket(), FIXTURE_NOW);
   assert.deepEqual(proofFigures(values).map(({ id, label, value, kind, lead }) => [id, label, value, kind, lead ?? false]), [
     ['call_time', 'Average wait before we answer a support call', '25 seconds', 'time', true],
-    ['call_rate', 'Support calls answered by our team', '93.7%', 'rate', false],
+    ['call_rate', 'Support calls answered live', '93.7%', 'rate', false],
     ['ticket_time', 'Average first reply to a support email, in business hours', '66 minutes', 'time', false],
     ['ticket_rate', 'Support emails answered within one business hour', '66.4%', 'rate', false]]);
   assert.deepEqual(proofMethod(values), [
@@ -139,7 +139,7 @@ test('one period line when both figures share their days, labelled lines otherwi
   assert.deepEqual(proofPeriods(values), ['Calls: 25 August 2026 to 21 September 2026 (UK dates).', 'Emails: 24 August 2026 to 21 September 2026 (UK dates).']);
 });
 test('wording: plain, truthful, no em dashes or resolution claims', () => {
-  assert.equal(CALL_WORDING.time, 'Average wait before we answer a support call'); assert.equal(CALL_WORDING.rate, 'Support calls answered by our team');
+  assert.equal(CALL_WORDING.time, 'Average wait before we answer a support call'); assert.equal(CALL_WORDING.rate, 'Support calls answered live');
   assert.match(CALL_WORDING.method, /Answered means a member of our team picked up; calls that reached voicemail or our out-of-hours assistant are not counted as answered\./);
   const texts = [CALL_WORDING.time, CALL_WORDING.rate, CALL_WORDING.method, TICKET_SCOPE, TICKET_EXCLUDED, METHOD_PERIOD, METHOD_PRIORITY,
     ...Object.values(TICKET_WORDING).flatMap(wording => [wording.averageLabel, wording.typicalLabel, wording.sameDayLabel, wording.counts,
