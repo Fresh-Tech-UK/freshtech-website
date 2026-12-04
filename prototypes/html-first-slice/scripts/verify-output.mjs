@@ -298,7 +298,7 @@ const studies = displayStudies(caseStudies);
 for (const value of [
   'Client stories', 'From the businesses we support', 'Real jobs.', 'Real fixes.',
   'Stories from jobs we have done. Where a client is named, the story is theirs. Where the client is not named, the story is based on a real job and some details are illustrative.',
-  'Book a call', 'See pricing', 'Published case studies', 'Based on real jobs', '2014', 'Supporting businesses since', 'Based in Ludlow',
+  'Book a call', 'See pricing', 'Published case studies', 'Based on real jobs', '2014', 'Supporting businesses since', 'Founded in Ludlow',
   'Reviews', 'Customer feedback', 'Selected client stories', 'Support', 'Contact our helpdesk', 'Mon–Fri, 9am–5pm',
   'Featured stories', 'All case studies', `${studies.length} stories`, "Sectors we've worked in", "Don't see your sector? Call us anyway.",
   "We support any business with 5–50 staff across Shropshire, Herefordshire and the Welsh Borders. If we're not the right fit we'll say so.", 'Book a 20-min call',
