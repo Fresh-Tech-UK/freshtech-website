@@ -41,7 +41,7 @@ export const RATE_BASIS = {
 };
 export const CALL_WORDING = {
   time: 'Average wait before we answer a support call',
-  rate: 'Support calls answered by our team',
+  rate: 'Support calls answered live',
   method: 'Average wait is measured from joining our support phone queue to one of our team answering, among answered calls only. The answer rate is answered calls out of every call to the support queue, including missed and abandoned calls. Answered means a member of our team picked up; calls that reached voicemail or our out-of-hours assistant are not counted as answered.',
 };
 export const TICKET_SCOPE = `Email figures cover support issues our clients raised by email or our web form, counted ${HOURS}.`;

@@ -452,6 +452,18 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
         "Sam James Founder & Director Uptime Avenger Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee. Matthew Morgan"],
       ['Matthew Morgan Senior Engineer Network Whisperer The origin',
         "Matthew Morgan Senior Engineer Network Whisperer Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you've finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel. The origin"],
+      // December 2026: engineers now in Ludlow, Leominster and Hereford, so the
+      // page leads with both counties rather than Ludlow alone. Sam owns and
+      // runs the business; the team has a say in how it works.
+      ["We're a small team of engineers based in Ludlow, Shropshire. Locally owned, employee-led, no call centres.",
+        "We're a team of engineers in Shropshire and Herefordshire, with our office in Ludlow. Locally owned and run, with the whole team shaping how we work, and no call centres."],
+      ['Still locally owned, still based in Ludlow, still answering the phone ourselves.',
+        'Still locally owned, now with engineers in Ludlow, Leominster and Hereford, and still answering the phone ourselves.'],
+    ],
+    head: [
+      ['About Us: Locally-Owned IT Support in Ludlow', 'About Us: Shropshire and Herefordshire IT Support'],
+      ['Locally-owned IT support in Ludlow since 2014. No call centres, no ticket queues, just real engineers who know your business. Serving Shropshire and Herefordshire.',
+        'Locally owned IT support from Ludlow since 2014, with engineers in Shropshire and Herefordshire. No call centres or ticket queues, just people who know you.'],
     ],
   },
   // WhyTrustUsPageV2.tsx shows three live helpdesk figures (response, call
@@ -460,6 +472,14 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // "response" and "callWait": there is no native key for average resolution
   // time, so rather than fake a permanently-"Loading…" figure, that stat is
   // dropped entirely.
+  // Team wording made headcount-free for the third engineer starting
+  // 8 December 2026, so it stays true as the team changes.
+  '/compare': {
+    text: [
+      ['Two engineers, you talk to one of us, directly', 'A named engineer you talk to directly'],
+      ['Two of us means continuous cover', 'A team, so you never depend on one person'],
+    ],
+  },
   '/why-trust-us': {
     text: [
       ['Loading… Avg resolution Last 30 days Reviews', 'Reviews'],
@@ -473,6 +493,8 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       ['Cyber Essentials Certified Microsoft Partner', 'Cyber Essentials Plus Certified Microsoft Partner'],
       ['Cyber Essentials Certified NCSC-backed security standard: we hold it and help you get it', 'Cyber Essentials Plus Certified Independently audited against the UK government-backed standard: we hold it and help you get it'],
     ],
-    head: [['Cyber Essentials accreditation and real', 'Cyber Essentials Plus certification and real']],
+    // December 2026: the page now speaks for both counties, not Ludlow alone.
+    head: [['Helpdesk performance, 30-day money-back guarantee, Cyber Essentials accreditation and real client stories. Locally-owned IT support in Ludlow since 2014.',
+      'Helpdesk figures, a 30-day money-back guarantee, Cyber Essentials Plus and real client stories from a local IT team in Shropshire and Herefordshire.']],
   },
 });

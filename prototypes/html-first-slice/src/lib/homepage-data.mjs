@@ -69,6 +69,6 @@ export const faqs = [
   ['How quickly can we switch from our current IT provider?', 'Most clients are fully onboarded in 30 days. We do the heavy lifting and coordinate directly with your outgoing provider, so you can focus on your business.'],
   ['Do we sign a long contract?', "Managed services are 30-day rolling unless your signed Proposal says otherwise. You can give 30 days' written notice, and if you end within the first 30 days we refund the first month. Your signed Proposal prevails."],
   ["What's actually included in 'unlimited support'?", "Helpdesk tickets, phone calls, screen-share sessions, monitoring, patching and regular reviews. We invoice on outcomes, not minutes; there's no meter running. Onsite visits, when an issue cannot be fixed remotely, are billed separately."],
-  ['Are you really local?', 'Yes. Our office is in Ludlow and we support businesses across the Welsh Borders.'],
+  ['Are you really local?', 'Yes. Our office is in Ludlow, our engineers are based in Shropshire and Herefordshire, and we support businesses across the Welsh Borders. We also support some clients elsewhere in the UK remotely.'],
   ['Can you replace our existing IT person?', 'Often, yes. We can also work alongside an existing internal hire as their senior team.'],
 ];
