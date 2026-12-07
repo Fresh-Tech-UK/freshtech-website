@@ -211,7 +211,11 @@ the eleven months they are unused. This is the one place CSS is delivered
 through a script; it is seasonal decoration only and must not carry layout or
 content styles.
 
-Everything added is `aria-hidden` and ignores the pointer, apart from one
+The footer also gains one line of seasonal copy, "Merry Christmas and a happy
+New Year from all of us at Fresh Tech." It is ordinary readable text; change
+the wording in `festive.ts` and the browser check together.
+
+Everything else added is `aria-hidden` and ignores the pointer, apart from one
 pause button (the bauble at the right of the lights). It stops the snow and
 holds the lights steady, and the choice is kept in `sessionStorage`
 (`ft-festive-motion`) for that browser tab only: a preference the visitor
