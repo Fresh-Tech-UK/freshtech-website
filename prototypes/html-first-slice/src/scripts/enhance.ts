@@ -1,5 +1,13 @@
 import { createConsentController } from './consent';
+import { isFestiveSeason } from '../lib/festive-season.mjs';
 document.documentElement.classList.add('enhanced');
+
+// Seasonal decorations (1 December to 5 January, by the visitor's calendar).
+// Loaded on demand, so out of season no page fetches the module or its styles.
+// A failed import leaves the page as delivered.
+if (isFestiveSeason(new Date())) {
+  void import('./festive').then(({ initFestive }) => { initFestive(document); }).catch(() => {});
+}
 
 const calculator = document.querySelector<HTMLElement>('[data-calculator]');
 if (calculator) {

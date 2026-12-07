@@ -81,6 +81,7 @@ npm run verify:service-locations-browser
 npm run verify:technology-browser
 npm run verify:guides-browser
 npm run verify:consent-ui
+npm run verify:festive-browser
 npm run verify:fonts
 ```
 
