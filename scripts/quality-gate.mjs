@@ -80,6 +80,7 @@ for (const command of [
   'npm run verify:pricing-browser',
   'npm run verify:case-studies-browser',
   'npm run verify:consent-ui',
+  'npm run verify:festive-browser',
   'npm run verify:fonts',
 ]) run(slice, command, browserEnv);
 

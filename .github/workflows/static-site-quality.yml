@@ -84,6 +84,7 @@ jobs:
           npm run verify:pricing-browser
           npm run verify:case-studies-browser
           npm run verify:consent-ui
+          npm run verify:festive-browser
           npm run verify:fonts
       - name: Isolated contact failure and success journey
         working-directory: prototypes/html-first-slice
