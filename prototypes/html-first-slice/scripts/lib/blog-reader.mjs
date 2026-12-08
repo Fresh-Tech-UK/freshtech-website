@@ -94,7 +94,8 @@ function validateVideo(value, label) {
   for (const field of VIDEO_REQUIRED_FIELDS) {
     if (!Object.hasOwn(value, field)) throw new Error(`${label} is missing field ${field}`);
     video[field] = assertString(value[field], `${label}.${field}`);
-    if (!isSafeMediaUrl(video[field])) throw new Error(`${label}.${field} is not a safe https URL`);
+    // The poster is an image and may be self-hosted; the video file itself must be an https URL.
+    if (!(field === 'poster' ? isSafeImage(video[field]) : isSafeMediaUrl(video[field]))) throw new Error(`${label}.${field} is not a safe ${field === 'poster' ? 'image' : 'https'} URL`);
   }
   for (const field of ['title', 'caption']) {
     if (Object.hasOwn(value, field)) video[field] = assertString(value[field], `${label}.${field}`);

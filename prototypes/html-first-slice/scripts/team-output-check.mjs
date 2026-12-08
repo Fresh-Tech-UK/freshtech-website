@@ -55,6 +55,8 @@ const CLOUDINARY_IMAGE = /^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/u
 // Self-hosted portraits are emitted as the 256px WebP sibling of the source PNG.
 const LOCAL_TEAM_IMAGE = /^(\/images\/team\/[a-z0-9-]+)\.png$/;
 const sameImage = (emitted, source) => (LOCAL_TEAM_IMAGE.test(source) ? emitted === source.replace(LOCAL_TEAM_IMAGE, '$1-256.webp') : CLOUDINARY_IMAGE.test(source) ? emitted.endsWith(`/${source.replace(CLOUDINARY_IMAGE, '')}`) : emitted === source);
+// Article cards on a profile show the 640x360 WebP crop of a self-hosted post image.
+const sameCardImage = (emitted, source) => { const stem = source.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1]; return stem ? emitted === `/images/content/${stem}.640x360.webp` : sameImage(emitted, source); };
 const absoluteImage = source => (source.startsWith('/') ? `${BASE_URL}${source}` : source);
 
 const distDir = resolve(process.argv[2] ?? 'dist');
@@ -134,7 +136,7 @@ for (const member of members) {
     expect((only(byClass(link, 'team-tags'), `${route}: card ${index} tags missing`).children ?? []).filter(child => tagName(child) === 'span').map(textOf).join('|') === post.tags.slice(0, 2).map(normalise).join('|'), `${route}: card ${index} tags differ from the first two source tags`);
     expect((only(byClass(link, 'team-meta'), `${route}: card ${index} meta missing`).children ?? []).filter(child => tagName(child) === 'span').map(textOf).join('|') === [normalise(post.date), readingTime(post.content), 'Read'].join('|') && decorative(link), `${route}: card ${index} date, reading time or read label differs`);
     const images = byName(link, 'img');
-    if (post.image) expect(images.length === 1 && attr(images[0], 'alt') === post.title && sameImage(decodeEntities(attr(images[0], 'src') ?? ''), post.image) && attr(images[0], 'loading') === 'lazy', `${route}: card ${index} image differs from the post image`);
+    if (post.image) expect(images.length === 1 && attr(images[0], 'alt') === post.title && sameCardImage(decodeEntities(attr(images[0], 'src') ?? ''), post.image) && attr(images[0], 'loading') === 'lazy', `${route}: card ${index} image differs from the post image`);
     else expect(images.length === 0, `${route}: card ${index} renders an image the post does not have`);
   });
 

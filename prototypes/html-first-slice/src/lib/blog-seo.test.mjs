@@ -15,7 +15,7 @@ test('listing head: collection graph, Blog breadcrumb and the uncapped raw title
   assert.deepEqual(seo.schemas[2].itemListElement.map(item => [item.name, item.item]), [['Home', 'https://fresh-tech.uk/'], ['Blog', 'https://fresh-tech.uk/blog']]);
 });
 
-test('article head with image: Article carries raw image and both dates; og:image is the post image', () => {
+test('article head with image: Article carries the absolute image and both dates; og:image is the post image', () => {
   const seo = postSeo({ slug: 'test-post', title: 'Test Post Title', excerpt: 'Excerpt.', isoDate: '2026-08-11', image: '/images/test.webp' });
   assert.equal(seo.title, 'Test Post Title | Fresh Tech IT Support');
   assert.equal(seo.description, 'Excerpt.');
@@ -24,7 +24,7 @@ test('article head with image: Article carries raw image and both dates; og:imag
   assert.equal(seo.ogType, 'article');
   assert.deepEqual(seo.schemas.map(schema => schema['@type']), ['Article', 'Organization', 'BreadcrumbList']);
   assert.deepEqual(seo.schemas[0], {
-    '@context': 'https://schema.org', '@type': 'Article', headline: 'Test Post Title', description: 'Excerpt.', image: '/images/test.webp',
+    '@context': 'https://schema.org', '@type': 'Article', headline: 'Test Post Title', description: 'Excerpt.', image: 'https://fresh-tech.uk/images/test.webp',
     url: seo.canonical, author: { '@id': 'https://fresh-tech.uk/#organization' }, publisher: { '@id': 'https://fresh-tech.uk/#organization' },
     mainEntityOfPage: seo.canonical, datePublished: '2026-08-11', dateModified: '2026-08-11',
   });

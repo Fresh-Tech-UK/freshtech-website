@@ -338,7 +338,7 @@ try {
   // nor the 9:16 video frame: the reserved box and the article below must not
   // move when it arrives, and the asset is letterboxed rather than cropped.
   // Synthetic SVG fixture only: this proves the frame geometry, not the real
-  // Cloudinary assets, whose dimensions are never fetched here.
+  // images, whose dimensions are never used here.
   const lateStub = { status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><rect width="800" height="1000" fill="#c00"/></svg>' };
   const mediaRoutes = [articleRoutes.find(route => route.post.image && !route.post.video), articleRoutes.find(route => route.post.video)].filter(Boolean);
   const checkLateMedia = async (width, route) => {
@@ -351,7 +351,8 @@ try {
     page.on('pageerror', error => state.errors.push(error.message));
     await page.route('**/*', async gate => {
       const url = new URL(gate.request().url());
-      if (url.hostname === 'res.cloudinary.com' && gate.request().resourceType() === 'image') { await mediaGate; return gate.fulfill(lateStub); }
+      // Article media is self-hosted under /images/content/; a remote image host is held the same way.
+      if ((url.pathname.startsWith('/images/content/') || url.hostname === 'res.cloudinary.com') && gate.request().resourceType() === 'image') { await mediaGate; return gate.fulfill(lateStub); }
       return routeExternal(gate, state);
     });
     const isVideo = Boolean(route.post.video);

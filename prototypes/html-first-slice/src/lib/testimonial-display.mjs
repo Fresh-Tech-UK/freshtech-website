@@ -1,3 +1,4 @@
+import { contentImageVariant } from './content-image.mjs';
 // Display transformations copied from components/Testimonials.tsx,
 // components/LogoCarousel.tsx and components/SmartImage.tsx. Kept
 // framework-neutral so the same rules render the Astro templates and can be
@@ -75,8 +76,9 @@ export const LOGO_QUALITY = 'eco';
 
 export function logoImage(logo) {
   if (!logo || typeof logo.src !== 'string' || !logo.src || typeof logo.alt !== 'string') throw new Error('Partner logo requires src and alt strings');
-  const src = optimizeCloudinaryUrl(logo.src, LOGO_WIDTH, LOGO_QUALITY);
-  const src2x = optimizeCloudinaryUrl(logo.src, LOGO_WIDTH * 2, LOGO_QUALITY);
+  // Self-hosted logos use their WebP renditions at 1x and 2x; other URLs keep the Cloudinary rule.
+  const src = contentImageVariant(logo.src, LOGO_WIDTH) ?? optimizeCloudinaryUrl(logo.src, LOGO_WIDTH, LOGO_QUALITY);
+  const src2x = contentImageVariant(logo.src, LOGO_WIDTH * 2) ?? optimizeCloudinaryUrl(logo.src, LOGO_WIDTH * 2, LOGO_QUALITY);
   return {
     src,
     srcSet: `${src} 1x, ${src2x} 2x`,

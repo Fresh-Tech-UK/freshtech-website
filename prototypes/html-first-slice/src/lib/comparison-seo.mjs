@@ -10,7 +10,7 @@ import { defaultImage, faqAnswerText, indexRobots, prettifySlug } from './servic
 // "Fresh Tech" author/publisher, no dates, @id, url, language or access flag.
 const baseUrl = 'https://fresh-tech.uk';
 export { defaultImage, indexRobots };
-const logoUrl = 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png';
+const logoUrl = 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png';
 
 export function articleSchema(page) {
   return {

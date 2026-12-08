@@ -1,5 +1,6 @@
 // Display rules copied from pages/AuthorPage.tsx and components/ReadingTime.tsx.
 import { ICON_NODES } from './problem-icons.mjs';
+import { contentImageSrcset, contentImageVariant } from './content-image.mjs';
 
 export const COPY = Object.freeze({
   linkedin: 'Connect on LinkedIn',
@@ -64,4 +65,6 @@ export function portraitSources(url) {
   if (local) return { src: `${local[1]}-256.webp`, srcset: `${local[1]}-256.webp 256w, ${local[1]}-512.webp 512w`, sizes: PORTRAIT_SIZES };
   return { ...cloudinarySources(url, [256, 512], 'c_fill,ar_1:1,g_north'), sizes: PORTRAIT_SIZES };
 }
-export const cardImageSources = url => ({ ...cloudinarySources(url, [400, 640, 800], 'c_fill,ar_16:9'), sizes: '(min-width: 1024px) 340px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 40px)' });
+const CARD_WIDTHS = [400, 640, 800];
+const cardSources = url => (contentImageVariant(url, 640, 360) ? { src: contentImageVariant(url, 640, 360), srcset: contentImageSrcset(url, CARD_WIDTHS, [16, 9]) } : cloudinarySources(url, CARD_WIDTHS, 'c_fill,ar_16:9'));
+export const cardImageSources = url => ({ ...cardSources(url), sizes: '(min-width: 1024px) 340px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 40px)' });

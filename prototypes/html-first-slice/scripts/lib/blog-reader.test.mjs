@@ -119,3 +119,9 @@ test('reports punctuation conflicts without rewriting the copy', () => {
   assert.equal(initialsOf('Sam'), 'S');
   assert.equal(initialsOf('sam james smith'), 'SJ');
 });
+
+test('a video poster may be a self-hosted image but the video itself must be https', async () => {
+  const { isSafeImage, isSafeMediaUrl } = await import('./blog-reader.mjs');
+  assert.equal(isSafeImage('/images/content/clip-poster.720.jpg'), true);
+  assert.equal(isSafeMediaUrl('/videos/clip.mp4'), false);
+});

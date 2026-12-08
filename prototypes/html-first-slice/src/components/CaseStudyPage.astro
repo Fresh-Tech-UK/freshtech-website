@@ -1,6 +1,10 @@
 ---
 import { cloudinarySrcset } from '../lib/cloudinary-image.mjs';
+import { contentImageSrcset, contentImageVariant } from '../lib/content-image.mjs';
 const CASE_STUDY_IMAGE_WIDTHS = [480, 720, 1100, 1600];
+// Self-hosted images use their WebP renditions; any other URL keeps its stored src.
+const imageSrcset = (url: string) => contentImageSrcset(url, CASE_STUDY_IMAGE_WIDTHS) ?? cloudinarySrcset(url, CASE_STUDY_IMAGE_WIDTHS);
+const imageSrc = (url: string) => contentImageVariant(url, 1100) ?? url;
 // Structure and copy mirror pages-v2/CaseStudyDetailPageV2.tsx. The React page
 // passes outcome, challenge, solution and related outcomes through its small
 // inline Markdown renderer. InlineMarkdown preserves that escaped contract.
@@ -47,7 +51,7 @@ const metrics = study.shortStats ? [
 
   {study.image && (
     <section class="content-section cs-image-section">
-      <div class="cs-container"><img src={study.image} srcset={cloudinarySrcset(study.image, CASE_STUDY_IMAGE_WIDTHS)} sizes={cloudinarySrcset(study.image, CASE_STUDY_IMAGE_WIDTHS) && '(min-width: 1100px) 1100px, 100vw'} alt={study.title} width="1200" height="675" decoding="async" fetchpriority="high" /></div>
+      <div class="cs-container"><img src={imageSrc(study.image)} srcset={imageSrcset(study.image)} sizes={imageSrcset(study.image) && '(min-width: 1100px) 1100px, 100vw'} alt={study.title} width="1200" height="675" decoding="async" fetchpriority="high" /></div>
     </section>
   )}
 

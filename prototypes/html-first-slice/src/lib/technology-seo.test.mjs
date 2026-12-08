@@ -28,7 +28,7 @@ test('explainer head uses the page schema array: Article with fixed dates, FAQPa
   assert.equal(article.datePublished, ARTICLE_DATE_PUBLISHED);
   assert.equal(article.dateModified, ARTICLE_DATE_MODIFIED);
   assert.deepEqual(article.author, { '@type': 'Organization', name: 'Fresh Tech IT Support', '@id': 'https://fresh-tech.uk/#organization', url: 'https://fresh-tech.uk' });
-  assert.equal(article.publisher.logo.url, 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png');
+  assert.equal(article.publisher.logo.url, 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png');
   assert.equal(article.inLanguage, 'en-GB');
   assert.equal(article.isAccessibleForFree, true);
   assert.equal('url' in article, false);

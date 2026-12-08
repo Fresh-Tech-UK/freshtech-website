@@ -54,3 +54,9 @@ test('head follows AuthorPage: truncated description, profile type, Person witho
   assert.equal('sameAs' in personSchema(member), false);
   assert.deepEqual(personSchema({ ...member, linkedin: 'https://www.linkedin.com/in/ann/' }).sameAs, ['https://www.linkedin.com/in/ann/']);
 });
+
+test('self-hosted post images on profile cards use 16:9 WebP crops', () => {
+  const card = cardImageSources('/images/content/a-b.1200.jpg');
+  assert.equal(card.src, '/images/content/a-b.640x360.webp');
+  assert.equal(card.srcset, '/images/content/a-b.400x225.webp 400w, /images/content/a-b.640x360.webp 640w, /images/content/a-b.800x450.webp 800w');
+});

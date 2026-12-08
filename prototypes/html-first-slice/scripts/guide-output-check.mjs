@@ -183,7 +183,7 @@ function checkHead(route, document, guide) {
   expect(same(article, {
     '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.metaDesc,
     author: { '@type': 'Organization', name: 'Fresh Tech IT Support', '@id': organizationId, url: baseUrl },
-    publisher: { '@type': 'Organization', name: 'Fresh Tech IT Support', logo: { '@type': 'ImageObject', url: 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png' } },
+    publisher: { '@type': 'Organization', name: 'Fresh Tech IT Support', logo: { '@type': 'ImageObject', url: 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png' } },
     articleSection: 'Industry Guides', inLanguage: 'en-GB', isAccessibleForFree: true,
   }), `${route}: Article schema differs from the source pageSchema literal`);
   expect(organization?.['@type'] === 'Organization' && organization['@id'] === organizationId && organization.name === 'Fresh Tech IT Support' && organization.legalName === 'Fresh PCS Consultancy Ltd', `${route}: Organization schema missing or wrong`);

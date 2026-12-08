@@ -477,6 +477,8 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       };
       let swapped = 0;
       const out = images.flatMap(([src, alt]) => {
+        // The hero photo is the homepage's self-hosted team photo (public/images/home-team-*).
+        if (src.includes('team-photo-1.jpg')) return [['/images/home-team-v1778511802-900.jpg', alt]];
         const key = Object.keys(swaps).find(name => src.includes(name));
         if (!key) return [[src, alt]];
         swapped += 1;

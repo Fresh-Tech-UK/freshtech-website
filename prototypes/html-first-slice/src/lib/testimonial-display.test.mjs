@@ -99,3 +99,10 @@ test('helpers return data only and never build markup', () => {
   assert.equal(image.alt, '"><img src=x onerror=alert(1)>');
   assert.equal(categoryTabs([hostile], { all: 'All <em>x</em>', alpha: 'A' })[0].label, 'All <em>x</em>');
 });
+
+test('self-hosted partner logos use their 1x and 2x WebP renditions', async () => {
+  const { logoImage } = await import('./testimonial-display.mjs');
+  const logo = logoImage({ src: '/images/content/acme.260.webp', alt: 'Acme' });
+  assert.equal(logo.src, '/images/content/acme.130.webp');
+  assert.equal(logo.srcSet, '/images/content/acme.130.webp 1x, /images/content/acme.260.webp 2x');
+});

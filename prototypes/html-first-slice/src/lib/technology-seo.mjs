@@ -34,7 +34,7 @@ export const prettifySegment = segment => segment.split('-').map(word => word.ch
 // Copied from pages/TechExplainerPage.tsx articleSchema.
 export const ARTICLE_DATE_PUBLISHED = '2025-06-01T00:00:00+00:00';
 export const ARTICLE_DATE_MODIFIED = '2026-03-04T00:00:00+00:00';
-export const publisherLogo = 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png';
+export const publisherLogo = 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png';
 export const stripMarkdownLinks = text => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
 function breadcrumbSchema(items) {

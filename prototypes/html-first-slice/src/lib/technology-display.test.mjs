@@ -84,3 +84,11 @@ test('hero images are served as 2:1 Cloudinary crops at fixed widths; other URLs
     assert.deepEqual(heroImageSources(other), { src: other, srcset: undefined, sizes: undefined });
   }
 });
+
+test('self-hosted hero images are requested as 2:1 WebP crops', async () => {
+  const { heroImageSources } = await import('./technology-display.mjs');
+  const hero = heroImageSources('/images/content/zero-trust.1200.jpg');
+  assert.equal(hero.src, '/images/content/zero-trust.1200x600.webp');
+  assert.equal(hero.srcset, '/images/content/zero-trust.480x240.webp 480w, /images/content/zero-trust.720x360.webp 720w, /images/content/zero-trust.1200x600.webp 1200w, /images/content/zero-trust.1600x800.webp 1600w');
+  assert.ok(hero.sizes);
+});

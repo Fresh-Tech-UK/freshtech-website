@@ -46,7 +46,7 @@ import { loadRetainedReactHead } from './lib/retained-react-head.mjs';
 const FIXTURE_FLAG = '--testimonials-fixture';
 const BASE_URL = 'https://fresh-tech.uk';
 const DEFAULT_IMAGE = DEFAULT_SOCIAL_IMAGE;
-const LOGO_URL = 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png';
+const LOGO_URL = 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png';
 // components/SEO.tsx emits the index directive for every page; the React
 // page passes no robots override, so the port is compared with that formula.
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -220,6 +220,9 @@ export function checkRichBlock(route, label, block, source) {
 // left untouched. LogoItem renders the 130px candidate as src and pairs it
 // with a 2x (260px) candidate in srcset.
 const cloudinaryLogoUrl = (url, width) => {
+  // Self-hosted logos use their WebP rendition at the requested width.
+  const stem = url.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1];
+  if (stem) return `/images/content/${stem}.${width}.webp`;
   if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
   const params = `w_${width},f_auto,q_auto:${LOGO_QUALITY}`;
   return url.includes(`/${params}/`) ? url : url.replace('/upload/', `/upload/${params}/`);
