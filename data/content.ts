@@ -5128,8 +5128,8 @@ export const teamMembers = [
         bio: "Sam started Fresh Tech in 2014 to bring enterprise IT to local businesses. A scout leader and Labrador owner, he loves solving complex problems and home brewing.",
         extendedBio: "With over a decade of experience in IT support and business technology, Sam founded Fresh Tech to bridge the gap between enterprise-grade IT and local businesses. He believes every business deserves the same level of protection and efficiency that large corporations enjoy. When not solving tech problems, you'll find him leading scout groups, walking his Labrador, or experimenting with his latest home brew recipe.",
         expertise: ["Strategic IT Planning", "Cybersecurity", "Microsoft 365", "Business Continuity"],
-        imgMasked: "https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/sam-superhero-masked.png?v=2",
-        imgUnmasked: "https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/sam-superhero-unmasked.png?v=2",
+        imgMasked: "/images/team/sam-james-masked-20261208.png",
+        imgUnmasked: "/images/team/sam-james-unmasked-20261208.png",
         linkedin: "https://www.linkedin.com/in/samjamesfresh/"
     },
     {
@@ -5141,8 +5141,21 @@ export const teamMembers = [
         bio: "Matt joined the alliance in 2024. With a background in IT since 2009, he's a master of 3D printing and keeps his project Fiat Panda running as smoothly as our servers.",
         extendedBio: "Matt brings 15+ years of hands-on IT experience to the Fresh Tech team. His methodical approach to problem-solving and deep technical knowledge make him invaluable for complex infrastructure projects and tricky troubleshooting. Outside of work, he's passionate about 3D printing, electronics projects, and keeping his beloved Fiat Panda on the road.",
         expertise: ["Infrastructure", "Networking", "Hardware", "Troubleshooting"],
-        imgMasked: "https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/v1764605780/matt-superhero-masked.png",
-        imgUnmasked: "https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/v1764605890/matt-superhero-unmasked.png",
+        imgMasked: "/images/team/matt-morgan-masked-20261208.png",
+        imgUnmasked: "/images/team/matt-morgan-unmasked-20261208.png",
+        linkedin: ""
+    },
+    {
+        name: "Sean Harris",
+        shortName: "Sean",
+        slug: "sean-harris",
+        role: "Senior Engineer",
+        power: "The Troubleshooter",
+        bio: "Sean joined Fresh Tech in December 2026 with 13 years in IT behind him. Away from the helpdesk he enjoys gaming and the occasional trip to the gym.",
+        extendedBio: "Sean has been interested in IT all his life and has worked in the industry since 2013. He joined Fresh Tech in December 2026, where he helps clients with day-to-day IT support and Microsoft 365, and enjoys getting to the bottom of a stubborn problem. Outside work he likes gaming and the occasional trip to the gym.",
+        expertise: ["IT Support", "Troubleshooting", "Microsoft 365", "Problem Solving"],
+        imgMasked: "/images/team/sean-harris-masked-20261208.png",
+        imgUnmasked: "/images/team/sean-harris-unmasked-20261208.png",
         linkedin: ""
     }
 ];
@@ -5151,7 +5164,8 @@ export const timelineEvents = [
     { year: "2014", title: "Fresh Tech Founded", desc: "Sam starts the business in Ludlow." },
     { year: "2018", title: "Office Expansion", desc: "Moved to larger premises to accommodate growing team." },
     { year: "2020", title: "Business Only Pivot", desc: "Shifted focus entirely to B2B managed services during the pandemic." },
-    { year: "2024", title: "The Dynamic Duo", desc: "Matt joins the team, expanding our capacity and expertise." }
+    { year: "2024", title: "The Dynamic Duo", desc: "Matt joins the team, expanding our capacity and expertise." },
+    { year: "2026", title: "Three's a Team", desc: "Sean joins as a Senior Engineer, bringing 13 years of IT experience." }
 ];
 
 export const faqData = [

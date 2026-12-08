@@ -451,7 +451,9 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       ['Sam James Founder & Director Uptime Avenger Matthew Morgan',
         "Sam James Founder & Director Uptime Avenger Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee. Matthew Morgan"],
       ['Matthew Morgan Senior Engineer Network Whisperer The origin',
-        "Matthew Morgan Senior Engineer Network Whisperer Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you've finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel. The origin"],
+        "Matthew Morgan Senior Engineer Network Whisperer Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you've finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel. Sean Harris Senior Engineer Glitch Hunter Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym. The origin"],
+      // Sean Harris joined on 8 December 2026: a third team card and a timeline entry.
+      ['so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in', 'so our own security is tested by an outsider, not just self-declared. 2026 Sean joins the team Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience to the helpdesk. 2026 Twelve years in'],
       // December 2026: engineers now in Ludlow, Leominster and Hereford, so the
       // page leads with both counties rather than Ludlow alone. Sam owns and
       // runs the business; the team has a say in how it works.
@@ -465,6 +467,25 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       ['Locally-owned IT support in Ludlow since 2014. No call centres, no ticket queues, just real engineers who know your business. Serving Shropshire and Herefordshire.',
         'Locally owned IT support from Ludlow since 2014, with engineers in Shropshire and Herefordshire. No call centres or ticket queues, just people who know you.'],
     ],
+    // December 2026: team card portraits are self-hosted in public/images/team
+    // (new suits), and Sean's pair follows Matthew's.
+    images: images => {
+      const card = (stem, alt) => [`/images/team/${stem}-20261208-card-330.webp`, alt];
+      const swaps = {
+        'sam-superhero-masked.png': 'sam-james-masked', 'sam-superhero-unmasked.png': 'sam-james-unmasked',
+        'matt-superhero-masked.png': 'matt-morgan-masked', 'matt-superhero-unmasked.png': 'matt-morgan-unmasked',
+      };
+      let swapped = 0;
+      const out = images.flatMap(([src, alt]) => {
+        const key = Object.keys(swaps).find(name => src.includes(name));
+        if (!key) return [[src, alt]];
+        swapped += 1;
+        const entry = card(swaps[key], alt);
+        return key === 'matt-superhero-unmasked.png' ? [entry, card('sean-harris-masked', 'Sean Harris, masked'), card('sean-harris-unmasked', 'Sean Harris')] : [entry];
+      });
+      if (swapped !== 4) throw new Error(`/about difference: expected 4 baseline team portraits, found ${swapped}`);
+      return out;
+    },
   },
   // WhyTrustUsPageV2.tsx shows three live helpdesk figures (response, call
   // wait, resolution). The shared live-metrics script (src/scripts/

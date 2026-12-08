@@ -21,10 +21,16 @@ test('reads members in source order with every field, allowing an empty LinkedIn
   assert.deepEqual(members[0].expertise, ['Networking', 'Hardware']);
 });
 
+test('accepts self-hosted team portraits', () => {
+  const [ann] = readTeamMembers('fixture.ts', source(member('ann-one', { imgMasked: "'/images/team/ann-one-masked-20260101.png'", imgUnmasked: "'/images/team/ann-one-unmasked-20260101.png'" })));
+  assert.equal(ann.imgUnmasked, '/images/team/ann-one-unmasked-20260101.png');
+});
+
 test('rejects unsafe or malformed records', () => {
   assert.throws(() => readTeamMembers('fixture.ts', source(member('Bad Slug'))), /safe route segment/);
   assert.throws(() => readTeamMembers('fixture.ts', source(member('ann-one', { linkedin: "'javascript:alert(1)'" }))), /LinkedIn profile URL/);
   assert.throws(() => readTeamMembers('fixture.ts', source(member('ann-one', { imgUnmasked: "'http://example.com/a.png'" }))), /Cloudinary image URL/);
+  assert.throws(() => readTeamMembers('fixture.ts', source(member('ann-one', { imgUnmasked: "'/images/team/../a.png'" }))), /images\/team PNG path/);
   assert.throws(() => readTeamMembers('fixture.ts', source(member('ann-one', { power: undefined }))), /missing field power/);
   assert.throws(() => readTeamMembers('fixture.ts', source(`${member('ann-one')}, ${member('ann-one')}`)), /Duplicate team slug/);
   assert.throws(() => readTeamMembers('fixture.ts', source(`${member('ann-one')}, ${member('ann-two')}`)), /Duplicate team shortName/);

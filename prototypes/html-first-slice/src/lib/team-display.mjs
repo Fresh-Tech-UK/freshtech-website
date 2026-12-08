@@ -55,5 +55,13 @@ export function cloudinarySources(url, widths, crop) {
   const at = width => `${match[1]}w_${width},${crop},f_auto,q_auto/${match[2]}`;
   return { src: at(widths.at(-2) ?? widths[0]), srcset: widths.map(width => `${at(width)} ${width}w`).join(', ') };
 }
-export const portraitSources = url => ({ ...cloudinarySources(url, [256, 512], 'c_fill,ar_1:1,g_north'), sizes: '(min-width: 768px) 256px, 192px' });
+// Self-hosted portraits (/images/team/<stem>.png) ship pre-sized square WebP
+// siblings, so the page loads them from this site with no third-party request.
+const LOCAL_PORTRAIT = /^(\/images\/team\/[a-z0-9-]+)\.png$/;
+const PORTRAIT_SIZES = '(min-width: 768px) 256px, 192px';
+export function portraitSources(url) {
+  const local = typeof url === 'string' ? url.match(LOCAL_PORTRAIT) : null;
+  if (local) return { src: `${local[1]}-256.webp`, srcset: `${local[1]}-256.webp 256w, ${local[1]}-512.webp 512w`, sizes: PORTRAIT_SIZES };
+  return { ...cloudinarySources(url, [256, 512], 'c_fill,ar_1:1,g_north'), sizes: PORTRAIT_SIZES };
+}
 export const cardImageSources = url => ({ ...cloudinarySources(url, [400, 640, 800], 'c_fill,ar_16:9'), sizes: '(min-width: 1024px) 340px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 40px)' });
