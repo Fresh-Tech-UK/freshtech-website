@@ -61,6 +61,12 @@ const team = [
     bio: 'Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym.',
   },
 ];
+
+// Sam's dogs. Self-hosted cut-out (public/images/team), shown at up to 340px wide.
+const sidekicks = [
+  { name: 'Roxy', role: 'Head of Morale', bio: 'A gentle Labrador with a superpower for spotting when Sam could do with a screen break and a walk.' },
+  { name: 'Teddy', role: 'Junior Lab Technician', bio: "Our youngest recruit takes a paws-on approach to IT support. He's already mastered sit and stay. Fetching a support ticket is still a work in progress." },
+];
 ---
 
 <StandaloneShell name="about" seo={seo} activePage="About">
@@ -121,6 +127,21 @@ const team = [
             </div>
           </div>
         ))}
+      </div>
+      <div class="sa-sidekicks">
+        <img class="sa-sidekicks-photo" src="/images/team/roxy-teddy-20261208-360.webp" srcset="/images/team/roxy-teddy-20261208-360.webp 360w, /images/team/roxy-teddy-20261208-720.webp 720w" sizes="(min-width: 768px) 340px, min(calc(100vw - 68px), 340px)" alt="Roxy, a golden Labrador, and Teddy, a black Labrador puppy, wearing blue capes" width="360" height="364" loading="lazy" decoding="async" />
+        <div>
+          <h3 class="sa-sidekicks-title">A few more technicians</h3>
+          <p class="sa-sidekicks-sub">Roxy and Teddy, Sam's sidekicks</p>
+          <dl class="sa-sidekicks-list">
+            {sidekicks.map(d => (
+              <div>
+                <dt><span class="sa-sidekicks-name">{d.name}</span> <span class="sa-sidekicks-role">{d.role}</span></dt>
+                <dd>{d.bio}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </div>
   </section>
@@ -218,6 +239,16 @@ const team = [
   .sa-team-role { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; margin-top: 4px; }
   .sa-team-power { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); padding: 4px 9px; font: 400 10px 'SA Bungee', sans-serif; height: fit-content; }
   .sa-team-bio { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.6; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; }
+  .sa-sidekicks { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--hairline); }
+  @media (min-width: 768px) { .sa-sidekicks { grid-template-columns: 340px 1fr; gap: 56px; } }
+  .sa-sidekicks-photo { width: 100%; max-width: 340px; height: auto; display: block; }
+  .sa-sidekicks-title { color: var(--ink); font: 400 24px/1.15 'SA Bungee', 'SA Archivo', system-ui, sans-serif; margin: 0 0 8px; }
+  .sa-sidekicks-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary-dark); font-weight: 700; margin: 0 0 20px; }
+  .sa-sidekicks-list { margin: 0; display: grid; gap: 18px; max-width: 56ch; }
+  .sa-sidekicks-list dt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .sa-sidekicks-name { font: 400 18px 'SA Bungee', sans-serif; color: var(--ink); }
+  .sa-sidekicks-role { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); padding: 3px 9px; font: 400 10px 'SA Bungee', sans-serif; }
+  .sa-sidekicks-list dd { margin: 0; font-size: 15px; line-height: 1.65; color: rgba(15,25,35,0.72); }
   .sa-origin { display: grid; grid-template-columns: 1fr; gap: 40px; }
   @media (min-width: 768px) { .sa-origin { grid-template-columns: 1fr 1fr; gap: 64px; } }
   .sa-timeline { position: relative; padding-left: 26px; border-left: 3px solid var(--primary); display: flex; flex-direction: column; gap: 28px; }

@@ -451,7 +451,7 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       ['Sam James Founder & Director Uptime Avenger Matthew Morgan',
         "Sam James Founder & Director Uptime Avenger Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee. Matthew Morgan"],
       ['Matthew Morgan Senior Engineer Network Whisperer The origin',
-        "Matthew Morgan Senior Engineer Network Whisperer Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you've finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel. Sean Harris Senior Engineer Glitch Hunter Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym. The origin"],
+        "Matthew Morgan Senior Engineer Network Whisperer Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you've finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel. Sean Harris Senior Engineer Glitch Hunter Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym. A few more technicians Roxy and Teddy, Sam's sidekicks Roxy Head of Morale A gentle Labrador with a superpower for spotting when Sam could do with a screen break and a walk. Teddy Junior Lab Technician Our youngest recruit takes a paws-on approach to IT support. He's already mastered sit and stay. Fetching a support ticket is still a work in progress. The origin"],
       // Sean Harris joined on 8 December 2026: a third team card and a timeline entry.
       ['so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in', 'so our own security is tested by an outsider, not just self-declared. 2026 Sean joins the team Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience to the helpdesk. 2026 Twelve years in'],
       // December 2026: engineers now in Ludlow, Leominster and Hereford, so the
@@ -467,6 +467,8 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       ['Locally-owned IT support in Ludlow since 2014. No call centres, no ticket queues, just real engineers who know your business. Serving Shropshire and Herefordshire.',
         'Locally owned IT support from Ludlow since 2014, with engineers in Shropshire and Herefordshire. No call centres or ticket queues, just people who know you.'],
     ],
+    // Sam's dogs, Roxy and Teddy, have a small block under the team cards.
+    headings: headings => headings.flatMap(h => (h[0] === 2 && h[1] === 'How we got here' ? [[3, 'A few more technicians'], h] : [h])),
     // December 2026: team card portraits are self-hosted in public/images/team
     // (new suits), and Sean's pair follows Matthew's.
     images: images => {
@@ -483,7 +485,9 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
         if (!key) return [[src, alt]];
         swapped += 1;
         const entry = card(swaps[key], alt);
-        return key === 'matt-superhero-unmasked.png' ? [entry, card('sean-harris-masked', 'Sean Harris, masked'), card('sean-harris-unmasked', 'Sean Harris')] : [entry];
+        return key === 'matt-superhero-unmasked.png' ? [entry, card('sean-harris-masked', 'Sean Harris, masked'), card('sean-harris-unmasked', 'Sean Harris'),
+          // Sam's dogs, Roxy and Teddy, follow the team cards.
+          ['/images/team/roxy-teddy-20261208-360.webp', 'Roxy, a golden Labrador, and Teddy, a black Labrador puppy, wearing blue capes']] : [entry];
       });
       if (swapped !== 4) throw new Error(`/about difference: expected 4 baseline team portraits, found ${swapped}`);
       return out;
