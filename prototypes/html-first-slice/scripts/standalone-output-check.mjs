@@ -14,7 +14,7 @@ import { substituteRetainedHead } from './lib/retained-react-head.mjs';
 //   - robots is the preview noindex default;
 //   - main headings, links, images and normalised visible text are equal after
 //     applying only the documented per-route differences in standalone-differences.mjs.
-// Images compare by Cloudinary asset path so resized delivery is allowed.
+// Images compare by master image, so any sized rendition of it is allowed.
 // Routes not yet ported are listed, never silently passed.
 // Usage: node scripts/standalone-output-check.mjs [dist-dir]
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,7 +23,15 @@ const MARKER = 'data-standalone-page';
 let assertions = 0;
 const failures = [];
 const expect = (condition, message) => { assertions++; if (!condition) failures.push(message); };
-const assetPath = src => src.replace(/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/(?:[a-z]_[^/]*\/)*/, '');
+// The baselines were captured with Cloudinary URLs; the native pages use the
+// self-hosted renditions of the same masters (image-sources/<stem>). Both are
+// reduced to the master's stem, so any rendition of the same image matches.
+const assetPath = src => {
+  const local = src.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/);
+  if (local) return local[1];
+  const remote = src.match(/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/(?:[a-z]{1,2}_[^/]*\/)*(?:v\d+\/)?([^/?#]+)\.[a-z0-9]+(?:\?.*)?$/);
+  return remote ? remote[1].toLowerCase().replaceAll('_', '-') : src;
+};
 const firstDifference = (a, b) => {
   const index = [...Array(Math.max(a.length, b.length)).keys()].find(i => JSON.stringify(a[i]) !== JSON.stringify(b[i]));
   return index === undefined ? null : `at ${index}: native ${JSON.stringify(a[index])} vs baseline ${JSON.stringify(b[index])}`;

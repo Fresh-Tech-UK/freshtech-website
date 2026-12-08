@@ -73,7 +73,10 @@ the unrecorded change until it is on `main`.
 1. Draft and agree the copy outside this repository (in chat or `~/Context/FreshTech/Website/`),
    with the independent review the content rules require. Nothing goes into Git until it is approved.
 2. Add the approved post as one record at the top of `blogPosts` in `data/content.ts`, dated the
-   day it should appear. Posts dated after today (UK) are held back from the build.
+   day it should appear. Posts dated after today (UK) are held back from the build. Its image is
+   self-hosted: save the master in `prototypes/html-first-slice/image-sources/` and reference it as
+   `/images/content/<name>.1200.jpg` (see "Content images" in the subproject README). Only use
+   images we have the right to publish.
 3. In `prototypes/html-first-slice/`, run `npm test` and `npm run build`. Browser checks read `dist`,
    so run `npm run verify:blog-browser` after that build, not after the production build.
    `/resources` follows the post count and newest two posts automatically.

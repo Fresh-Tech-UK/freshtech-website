@@ -167,11 +167,13 @@ for (const post of blogPosts) {
     expect(html.includes('<div class="blog-media-frame blog-media-frame-video"><video') && !html.includes('<div class="blog-media-frame blog-media-frame-image">'), `${route}: video frame missing or hero image rendered alongside the video`);
     expect(post.video.caption ? text.includes(normalise(post.video.caption)) : !html.includes('blog-media-caption'), `${route}: video caption branch does not match source`);
   } else if (post.image) {
+    // Self-hosted images render their 1200px WebP rendition; other URLs render as stored (restated, not imported).
+    const heroSrc = url => { const stem = url.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1]; return stem ? `/images/content/${stem}.1200.webp` : url; };
     // The CSS frame reserves geometry; image attributes provide its fallback size.
     const image = html.match(/<div class="blog-media-frame blog-media-frame-image"><img src="([^"]+)"(?: srcset="([^"]+)" sizes="([^"]+)")? alt="([^"]*)"/);
     const srcset = articleImageSrcset(post.image);
     expect(image && (image[2] ? unescape(image[2]) : undefined) === srcset && (image[3] ? unescape(image[3]) : undefined) === (srcset && ARTICLE_IMAGE_SIZES), `${route}: hero image srcset or sizes do not match articleImageSrcset`);
-    expect(image && unescape(image[1]) === post.image && unescape(image[4]) === (post.imageAlt || post.title), `${route}: hero image branch does not match source or lacks the reserving frame`);
+    expect(image && unescape(image[1]) === heroSrc(post.image) && unescape(image[4]) === (post.imageAlt || post.title), `${route}: hero image branch does not match source or lacks the reserving frame`);
     expect(!html.includes('<video'), `${route}: video rendered without a source video`);
   } else {
     expect(!html.includes('class="blog-media-section"'), `${route}: media section rendered without image or video`);
@@ -214,22 +216,24 @@ for (const post of blogPosts) {
   expect(html.includes('href="/blog"') && html.includes('href="/contact"'), `${route}: back link or conversion link missing`);
   checkFramework(route, html, `data-blog-post="${post.slug}"`);
 
+  // Structured data and social cards carry absolute image URLs.
+  const absolute = url => (url.startsWith('http') ? url : `${baseUrl}${url}`);
   const schemas = [{
     '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.excerpt,
-    ...(post.image ? { image: post.image } : {}),
+    ...(post.image ? { image: absolute(post.image) } : {}),
     url: canonical, author: organizationRef, publisher: organizationRef, mainEntityOfPage: canonical, datePublished: post.isoDate, dateModified: post.isoDate,
   }];
   if (post.video) {
     schemas.push({
       '@context': 'https://schema.org', '@type': 'VideoObject', name: post.video.title || post.title, description: post.video.caption || post.excerpt,
-      thumbnailUrl: [post.video.poster, post.image].filter(Boolean), contentUrl: post.video.src, uploadDate: post.isoDate,
+      thumbnailUrl: [post.video.poster, post.image].filter(Boolean).map(absolute), contentUrl: post.video.src, uploadDate: post.isoDate,
       ...(post.video.duration ? { duration: post.video.duration } : {}), publisher: organizationRef,
     });
   }
   schemas.push(organization, breadcrumb([['Home', `${baseUrl}/`], ['Blog', listingCanonical], [prettify(post.slug), canonical]]));
   checkHead(route, html, {
     rawTitle: post.title, description: post.excerpt, canonical, ogType: 'article',
-    image: post.image ? (post.image.startsWith('http') ? post.image : `${baseUrl}${post.image}`) : defaultImage, schemas,
+    image: post.image ? absolute(post.image) : defaultImage, schemas,
   });
 }
 

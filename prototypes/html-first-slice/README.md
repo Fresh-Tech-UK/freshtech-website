@@ -193,6 +193,31 @@ Every review links to the Google reviews as its source, and no `Review` or
   per slot on each visit.
 
 
+## Content images
+
+Blog, case study, technology, partner logo and standalone page images are
+self-hosted. One master per image lives in `image-sources/<name>.jpg` (or
+`.png` for artwork with transparency), at most 1600px wide. Pages never link a
+master. They name a rendition, and `scripts/generate-content-images.mjs` cuts
+exactly the renditions a build references into `<output>/images/content/`:
+
+- `/images/content/<name>.<width>.<format>` is scaled to that width.
+- `/images/content/<name>.<width>x<height>.<format>` is centre-cropped to fill.
+
+Formats are `webp` for pages, `jpg` for social cards and the feed, and `png`
+for the logo in structured data. Images are never enlarged. The build fails if
+a page names an image with no master or breaks the naming rule, so a page
+cannot ship pointing at a missing image.
+
+To add an image: save the master as `image-sources/<name>.jpg` (lower-case
+letters, digits and hyphens), then use `/images/content/<name>.1200.jpg` as the
+record's `image` in `data/content.ts`. The templates derive every other size
+from that name (`src/lib/content-image.mjs`). Renditions are build output and
+are not committed.
+
+Team portraits are the exception: they are committed ready-made in
+`public/images/team/`.
+
 ## Festive decorations
 
 From 1 December to 5 January, by the visitor's own calendar

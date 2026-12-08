@@ -67,6 +67,7 @@ export const SOURCE_DEPENDENCIES = Object.freeze([
   'src/components/SourceTestimonials.astro',
   'src/lib/comparison-display.mjs',
   'src/lib/comparison-seo.mjs',
+  'src/lib/content-image.mjs',
   'src/lib/festive-season.mjs',
   'src/lib/inline-markdown.mjs',
   'src/lib/problem-display.mjs',

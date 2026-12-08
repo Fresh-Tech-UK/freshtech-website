@@ -33,7 +33,7 @@ test('Article object is headlined by h1, described by metaDesc and carries the f
     datePublished: '2025-06-01T00:00:00+00:00',
     dateModified: '2026-03-04T00:00:00+00:00',
     author: { '@type': 'Organization', name: 'Fresh Tech IT Support', '@id': 'https://fresh-tech.uk/#organization', url: 'https://fresh-tech.uk' },
-    publisher: { '@type': 'Organization', name: 'Fresh Tech IT Support', logo: { '@type': 'ImageObject', url: 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png' } },
+    publisher: { '@type': 'Organization', name: 'Fresh Tech IT Support', logo: { '@type': 'ImageObject', url: 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png' } },
     inLanguage: 'en-GB',
     isAccessibleForFree: true,
   });

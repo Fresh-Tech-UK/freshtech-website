@@ -91,6 +91,8 @@ const escapeXml = (str) => {
 // Generate RSS XML
 export const generateRSS = (posts, includeScheduled = true) => {
   const baseUrl = 'https://fresh-tech.uk';
+  // Feed readers need absolute URLs; self-hosted images are stored site-relative.
+  const absoluteUrl = url => (typeof url === 'string' && url.startsWith('/') ? `${baseUrl}${url}` : url);
   const now = new Date().toUTCString();
 
   // Sort all posts by date (newest first)
@@ -113,8 +115,8 @@ export const generateRSS = (posts, includeScheduled = true) => {
       <description><![CDATA[${post.excerpt}]]></description>
       <pubDate>${toRFC822WithTime(post.date)}</pubDate>
       <guid isPermaLink="true">${baseUrl}/blog/${post.slug}</guid>
-      <enclosure url="${post.image}" type="image/jpeg" />
-      <media:content url="${post.image}" medium="image" />${isScheduled ? '\n      <!-- SCHEDULED POST - Publer will auto-queue for pubDate -->' : ''}
+      <enclosure url="${absoluteUrl(post.image)}" type="image/jpeg" />
+      <media:content url="${absoluteUrl(post.image)}" medium="image" />${isScheduled ? '\n      <!-- SCHEDULED POST - Publer will auto-queue for pubDate -->' : ''}
     </item>`;
   }).join('\n');
 
@@ -130,7 +132,7 @@ export const generateRSS = (posts, includeScheduled = true) => {
     <lastBuildDate>${now}</lastBuildDate>
     <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
-      <url>https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png</url>
+      <url>https://fresh-tech.uk/images/content/fresh-tech-logo.625.png</url>
       <title>Fresh Tech Blog</title>
       <link>${baseUrl}/blog</link>
     </image>

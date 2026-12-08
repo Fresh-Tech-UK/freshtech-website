@@ -1,3 +1,4 @@
+import { contentImageSrcset, contentImageVariant } from './content-image.mjs';
 // Fixed copy and display rules of the technology family, copied verbatim from
 // pages/TechnologyLandingPage.tsx and pages/TechExplainerPage.tsx. Nothing here
 // is new editorial content; the strings are the current React output.
@@ -62,6 +63,9 @@ export const HERO_IMAGE_WIDTHS = Object.freeze([480, 720, 1200, 1600]);
 export const HERO_IMAGE_SIZES = '(min-width: 768px) min(calc(100vw - 64px), 1100px), calc(100vw - 40px)';
 const CLOUDINARY_HERO = /^(https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/)f_auto,q_auto\/([^/?#]+)$/;
 export function heroImageSources(url) {
+  // Self-hosted masters: the same 2:1 crops as WebP renditions.
+  const local = contentImageSrcset(url, HERO_IMAGE_WIDTHS, [2, 1]);
+  if (local) return { src: contentImageVariant(url, 1200, 600), srcset: local, sizes: HERO_IMAGE_SIZES };
   const match = typeof url === 'string' ? url.match(CLOUDINARY_HERO) : null;
   if (!match) return { src: url, srcset: undefined, sizes: undefined };
   const at = width => `${match[1]}w_${width},c_fill,ar_2:1,f_auto,q_auto/${match[2]}`;

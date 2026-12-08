@@ -49,3 +49,10 @@ test('article image srcset: Cloudinary originals get widths, anything else none'
   assert.equal(articleImageSrcset('https://res.cloudinary.com/djkmeg5se/video/upload/so_2,w_1200/x.jpg'), undefined);
   assert.equal(articleImageSrcset(undefined), undefined);
 });
+
+test('self-hosted article images use their WebP renditions', async () => {
+  const { articleImageSrc, articleImageSrcset } = await import('./blog-display.mjs');
+  assert.equal(articleImageSrc('/images/content/a-b.1200.jpg'), '/images/content/a-b.1200.webp');
+  assert.equal(articleImageSrcset('/images/content/a-b.1200.jpg'), '/images/content/a-b.480.webp 480w, /images/content/a-b.720.webp 720w, /images/content/a-b.1200.webp 1200w, /images/content/a-b.1600.webp 1600w');
+  assert.equal(articleImageSrc('https://example.com/a.jpg'), 'https://example.com/a.jpg');
+});
