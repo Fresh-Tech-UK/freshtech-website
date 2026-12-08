@@ -5131,6 +5131,19 @@ export const teamMembers = [
         imgMasked: "/images/team/matt-morgan-masked-20261208.png",
         imgUnmasked: "/images/team/matt-morgan-unmasked-20261208.png",
         linkedin: ""
+    },
+    {
+        name: "Sean Harris",
+        shortName: "Sean",
+        slug: "sean-harris",
+        role: "Senior Engineer",
+        power: "The Troubleshooter",
+        bio: "Sean joined Fresh Tech in December 2026 with 13 years in IT behind him. Away from the helpdesk he enjoys gaming and the occasional trip to the gym.",
+        extendedBio: "Sean has been interested in IT all his life and has worked in the industry since 2013. He joined Fresh Tech in December 2026, where he helps clients with day-to-day IT support and Microsoft 365, and enjoys getting to the bottom of a stubborn problem. Outside work he likes gaming and the occasional trip to the gym.",
+        expertise: ["IT Support", "Troubleshooting", "Microsoft 365", "Problem Solving"],
+        imgMasked: "/images/team/sean-harris-masked-20261208.png",
+        imgUnmasked: "/images/team/sean-harris-unmasked-20261208.png",
+        linkedin: ""
     }
 ];
 
@@ -5138,7 +5151,8 @@ export const timelineEvents = [
     { year: "2014", title: "Fresh Tech Founded", desc: "Sam starts the business in Ludlow." },
     { year: "2018", title: "Office Expansion", desc: "Moved to larger premises to accommodate growing team." },
     { year: "2020", title: "Business Only Pivot", desc: "Shifted focus entirely to B2B managed services during the pandemic." },
-    { year: "2024", title: "The Dynamic Duo", desc: "Matt joins the team, expanding our capacity and expertise." }
+    { year: "2024", title: "The Dynamic Duo", desc: "Matt joins the team, expanding our capacity and expertise." },
+    { year: "2026", title: "Three's a Team", desc: "Sean joins as a Senior Engineer, bringing 13 years of IT experience." }
 ];
 
 export const faqData = [

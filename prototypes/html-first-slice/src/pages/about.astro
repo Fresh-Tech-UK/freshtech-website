@@ -27,6 +27,7 @@ const timeline = [
   { year: '2020', title: 'Remote-first pivot', desc: 'Within two weeks of the first lockdown, every client was securely working from home. Not one lost a working day.' },
   { year: '2022', title: 'Cyber Essentials certified', desc: 'Became certified practitioners and started helping clients achieve the accreditation, now a core part of what we offer.' },
   { year: '2026', title: 'Cyber Essentials Plus', desc: 'Passed the independent technical audit, so our own security is tested by an outsider, not just self-declared.' },
+  { year: '2026', title: 'Sean joins the team', desc: 'Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience to the helpdesk.' },
   { year: '2026', title: 'Twelve years in', desc: "Still locally owned, now with engineers in Ludlow, Leominster and Hereford, and still answering the phone ourselves. We're proud of that." },
 ];
 
@@ -37,18 +38,27 @@ const badges = [
   { emoji: '📅', label: 'Since November 2014', sub: '12 years serving Shropshire' },
 ];
 
+// Self-hosted card portraits (public/images/team): 330px for the 300px card, 660px for sharp screens.
+const cardImage = stem => ({ src: `/images/team/${stem}-card-330.webp`, srcset: `/images/team/${stem}-card-330.webp 330w, /images/team/${stem}-card-660.webp 660w` });
+
 const team = [
   {
     name: 'Sam James', role: 'Founder & Director', power: 'Uptime Avenger',
-    masked: 'https://res.cloudinary.com/djkmeg5se/image/upload/w_500,f_auto,q_auto:good/f_auto,q_auto/sam-superhero-masked.png?v=2',
-    unmasked: 'https://res.cloudinary.com/djkmeg5se/image/upload/w_500,f_auto,q_auto:good/f_auto,q_auto/sam-superhero-unmasked.png?v=2',
+    masked: cardImage('sam-james-masked-20261208'),
+    unmasked: cardImage('sam-james-unmasked-20261208'),
     bio: "Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee.",
   },
   {
     name: 'Matthew Morgan', role: 'Senior Engineer', power: 'Network Whisperer',
-    masked: 'https://res.cloudinary.com/djkmeg5se/image/upload/w_500,f_auto,q_auto:good/f_auto,q_auto/matt-superhero-masked.png?v=2',
-    unmasked: 'https://res.cloudinary.com/djkmeg5se/image/upload/w_500,f_auto,q_auto:good/f_auto,q_auto/matt-superhero-unmasked.png?v=2',
+    masked: cardImage('matt-morgan-masked-20261208'),
+    unmasked: cardImage('matt-morgan-unmasked-20261208'),
     bio: 'Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you\'ve finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel.',
+  },
+  {
+    name: 'Sean Harris', role: 'Senior Engineer', power: 'Glitch Hunter',
+    masked: cardImage('sean-harris-masked-20261208'),
+    unmasked: cardImage('sean-harris-unmasked-20261208'),
+    bio: 'Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym.',
   },
 ];
 ---
@@ -100,8 +110,8 @@ const team = [
       <div class="sa-team-row">
         {team.map(t => (
           <div class="sa-team-card">
-            <img class="sa-team-photo sa-team-photo-masked" src={t.masked} alt={`${t.name}, masked`} width="500" height="750" loading="lazy" decoding="async" />
-            <img class="sa-team-photo sa-team-photo-unmasked" src={t.unmasked} alt={t.name} width="500" height="750" loading="lazy" decoding="async" />
+            <img class="sa-team-photo sa-team-photo-masked" src={t.masked.src} srcset={t.masked.srcset} sizes="300px" alt={`${t.name}, masked`} width="330" height="440" loading="lazy" decoding="async" />
+            <img class="sa-team-photo sa-team-photo-unmasked" src={t.unmasked.src} srcset={t.unmasked.srcset} sizes="300px" alt={t.name} width="330" height="440" loading="lazy" decoding="async" />
             <div class="sa-team-info">
               <div class="sa-team-top">
                 <div><div class="sa-team-name">{t.name}</div><div class="sa-team-role">{t.role}</div></div>
