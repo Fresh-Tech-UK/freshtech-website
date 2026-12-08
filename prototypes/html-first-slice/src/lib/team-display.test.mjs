@@ -33,6 +33,18 @@ test('Cloudinary images are requested at rendered sizes, other URLs pass through
   assert.equal(cardImageSources('https://example.com/x.jpg').src, 'https://example.com/x.jpg');
 });
 
+test('self-hosted portraits use their pre-sized WebP files and an absolute social image', () => {
+  const local = { ...member, imgUnmasked: '/images/team/ann-one-unmasked-20260101.png' };
+  assert.deepEqual(portraitSources(local.imgUnmasked), {
+    src: '/images/team/ann-one-unmasked-20260101-256.webp',
+    srcset: '/images/team/ann-one-unmasked-20260101-256.webp 256w, /images/team/ann-one-unmasked-20260101-512.webp 512w',
+    sizes: '(min-width: 768px) 256px, 192px',
+  });
+  assert.equal(teamSeo(local).image, 'https://fresh-tech.uk/images/team/ann-one-unmasked-20260101.png');
+  assert.equal(personSchema(local).image, 'https://fresh-tech.uk/images/team/ann-one-unmasked-20260101.png');
+  assert.equal(teamSeo(member).image, member.imgUnmasked);
+});
+
 test('head follows AuthorPage: truncated description, profile type, Person without sameAs when LinkedIn is empty', () => {
   assert.equal(teamDescription(member), `${'x'.repeat(155)}...`);
   const seo = teamSeo(member);

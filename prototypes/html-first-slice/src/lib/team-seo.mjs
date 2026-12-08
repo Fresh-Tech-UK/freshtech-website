@@ -11,6 +11,8 @@ import { indexRobots } from './blog-seo.mjs';
 const baseUrl = 'https://fresh-tech.uk';
 
 export const teamCanonical = slug => `${baseUrl}/team/${slug}`;
+// Social cards and JSON-LD need an absolute URL; self-hosted portraits are site-relative.
+export const teamImage = member => (member.imgUnmasked.startsWith('/') ? `${baseUrl}${member.imgUnmasked}` : member.imgUnmasked);
 // `author.extendedBio?.slice(0, 155) + '...' || author.bio`: the concatenation
 // is always truthy, so the bio fallback never applies.
 export const teamDescription = member => `${member.extendedBio.slice(0, 155)}...`;
@@ -22,7 +24,7 @@ export function personSchema(member) {
     name: member.name,
     jobTitle: member.role,
     description: member.extendedBio,
-    image: member.imgUnmasked,
+    image: teamImage(member),
     url: teamCanonical(member.slug),
     worksFor: { '@type': 'Organization', name: 'Fresh Tech IT Support', url: baseUrl },
     knowsAbout: member.expertise,
@@ -36,7 +38,7 @@ export function teamSeo(member) {
   const { organization } = sharedSchemas();
   return {
     title: siteTitle(rawTitle), rawTitle,
-    description: teamDescription(member), canonical, image: member.imgUnmasked,
+    description: teamDescription(member), canonical, image: teamImage(member),
     ogType: 'profile', robots: indexRobots,
     schemas: [
       personSchema(member),

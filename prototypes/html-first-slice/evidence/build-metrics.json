@@ -1,5 +1,5 @@
 {
-  "scope": "homepage, complete pricing page, disabled contact prototype, the /services listing, complete service template family (11 generated /services/[slug] routes), the /case-studies listing and 13 generated /case-studies/[slug] routes, 42 generated /locations/[slug] routes, the /industries listing plus 16 industry details, the /blog listing plus 49 published articles, 28 root-slug service-location routes, the /technology listing plus 17 technology explainers, 7 generated /guides/[industry] routes, 15 root-slug problem routes, 3 root-slug comparison routes, and 2 /team/[slug] profiles",
+  "scope": "homepage, complete pricing page, disabled contact prototype, the /services listing, complete service template family (11 generated /services/[slug] routes), the /case-studies listing and 13 generated /case-studies/[slug] routes, 42 generated /locations/[slug] routes, the /industries listing plus 16 industry details, the /blog listing plus 51 published articles, 28 root-slug service-location routes, the /technology listing plus 18 technology explainers, 7 generated /guides/[industry] routes, 15 root-slug problem routes, 3 root-slug comparison routes, and 2 /team/[slug] profiles",
   "homepageRoutes": [
     "/"
   ],
@@ -98,6 +98,8 @@
   ],
   "blogRoutes": [
     "/blog",
+    "/blog/cyber-essentials-plus-what-it-proves",
+    "/blog/microsoft-outlook-hotmail-dmarc-bounces",
     "/blog/staff-using-ai-at-work-company-data",
     "/blog/qr-code-scams-quishing-business",
     "/blog/bank-scam-call-one-time-code-trick",
@@ -194,6 +196,7 @@
     "/technology/cloud-vs-onpremise",
     "/technology/zero-trust",
     "/technology/mfa",
+    "/technology/password-manager",
     "/technology/phishing",
     "/technology/email-authentication",
     "/technology/vpn"
@@ -267,8 +270,8 @@
     "/sub-processors"
   ],
   "astroVersion": "7.3.2",
-  "nodeVersion": "v24.22.0",
-  "buildMilliseconds": 8810.6,
+  "nodeVersion": "v22.23.5",
+  "buildMilliseconds": 2660.8,
   "files": [
     {
       "path": "_astro/ContactForm.astro_astro_type_script_index_0_lang.DdhL4RRO.js",
@@ -278,21 +281,21 @@
       "brotliBytes": 84
     },
     {
-      "path": "_astro/StandaloneShell.astro_astro_type_script_index_0_lang.gCW_MjaA.js",
+      "path": "_astro/StandaloneShell.astro_astro_type_script_index_0_lang.BJHO5vCk.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/WebsiteProof.astro_astro_type_script_index_0_lang.C7uvRhw5.js",
+      "path": "_astro/WebsiteProof.astro_astro_type_script_index_0_lang.DMxTPxrv.js",
       "type": "js",
-      "bytes": 11575,
-      "gzipBytes": 4395,
-      "brotliBytes": 3896
+      "bytes": 14209,
+      "gzipBytes": 5499,
+      "brotliBytes": 4878
     },
     {
-      "path": "_astro/_industry_.astro_astro_type_script_index_0_lang.gCW_MjaA.js",
+      "path": "_astro/_industry_.astro_astro_type_script_index_0_lang.BJHO5vCk.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
@@ -306,56 +309,56 @@
       "brotliBytes": 1041
     },
     {
-      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.BLRDvVP2.js",
+      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.BJHO5vCk.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.BP15UijN.js",
+      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.C2G5_zK5.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.Bnxw_Mv6.js",
+      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.CEzsxehM.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.Ca2iOKgD.js",
+      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.CTl7GjgK.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.CanyG-v9.js",
+      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.D07bnYSh.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.CquLybr5.js",
+      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.DZyUxwXm.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.DCjFkPs9.js",
+      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.DsHlPNPq.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.gCW_MjaA.js",
+      "path": "_astro/_slug_.astro_astro_type_script_index_0_lang.XIUPacG-.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
@@ -376,7 +379,7 @@
       "brotliBytes": 1020
     },
     {
-      "path": "_astro/contact.astro_astro_type_script_index_0_lang.gCW_MjaA.js",
+      "path": "_astro/contact.astro_astro_type_script_index_0_lang.BJHO5vCk.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
@@ -397,11 +400,11 @@
       "brotliBytes": 260
     },
     {
-      "path": "_astro/enhance.C5LLFudP.js",
+      "path": "_astro/enhance.CVaNDoEP.js",
       "type": "js",
-      "bytes": 8574,
-      "gzipBytes": 3457,
-      "brotliBytes": 3018
+      "bytes": 9384,
+      "gzipBytes": 3703,
+      "brotliBytes": 3247
     },
     {
       "path": "_astro/faq.astro_astro_type_script_index_0_lang.B7oaK-xe.js",
@@ -411,6 +414,13 @@
       "brotliBytes": 360
     },
     {
+      "path": "_astro/festive.D4hE15h4.js",
+      "type": "js",
+      "bytes": 10797,
+      "gzipBytes": 2672,
+      "brotliBytes": 2279
+    },
+    {
       "path": "_astro/glossary.astro_astro_type_script_index_0_lang.CgctRTkm.js",
       "type": "js",
       "bytes": 456,
@@ -418,42 +428,42 @@
       "brotliBytes": 218
     },
     {
-      "path": "_astro/index.astro_astro_type_script_index_0_lang.BLRDvVP2.js",
+      "path": "_astro/index.astro_astro_type_script_index_0_lang.BJHO5vCk.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/index.astro_astro_type_script_index_0_lang.BP15UijN.js",
+      "path": "_astro/index.astro_astro_type_script_index_0_lang.C2G5_zK5.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/index.astro_astro_type_script_index_0_lang.Bnxw_Mv6.js",
+      "path": "_astro/index.astro_astro_type_script_index_0_lang.CEzsxehM.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/index.astro_astro_type_script_index_0_lang.CquLybr5.js",
+      "path": "_astro/index.astro_astro_type_script_index_0_lang.CTl7GjgK.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/index.astro_astro_type_script_index_0_lang.DCjFkPs9.js",
+      "path": "_astro/index.astro_astro_type_script_index_0_lang.D07bnYSh.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "_astro/index.astro_astro_type_script_index_0_lang.gCW_MjaA.js",
+      "path": "_astro/index.astro_astro_type_script_index_0_lang.DZyUxwXm.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
@@ -474,7 +484,7 @@
       "brotliBytes": 389
     },
     {
-      "path": "_astro/pricing.astro_astro_type_script_index_0_lang.gCW_MjaA.js",
+      "path": "_astro/pricing.astro_astro_type_script_index_0_lang.BJHO5vCk.js",
       "type": "js",
       "bytes": 30,
       "gzipBytes": 50,
@@ -488,11 +498,18 @@
       "brotliBytes": 468
     },
     {
-      "path": "_astro/testimonials.BQSyIuKm.js",
+      "path": "_astro/review-pool.CBE9w6tZ.js",
       "type": "js",
-      "bytes": 2512,
-      "gzipBytes": 1071,
-      "brotliBytes": 949
+      "bytes": 467,
+      "gzipBytes": 285,
+      "brotliBytes": 232
+    },
+    {
+      "path": "_astro/testimonials.CaAIdZeD.js",
+      "type": "js",
+      "bytes": 2599,
+      "gzipBytes": 1117,
+      "brotliBytes": 990
     },
     {
       "path": "_astro/upgrade-to-business-premium.astro_astro_type_script_index_0_lang.tavQq4RP.js",
@@ -504,632 +521,646 @@
     {
       "path": "about/index.html",
       "type": "html",
-      "bytes": 53706,
-      "gzipBytes": 12696,
-      "brotliBytes": 10629
+      "bytes": 54232,
+      "gzipBytes": 12844,
+      "brotliBytes": 10727
     },
     {
       "path": "ai-acceptable-use-policy/index.html",
       "type": "html",
-      "bytes": 70883,
-      "gzipBytes": 17558,
-      "brotliBytes": 14284
+      "bytes": 70891,
+      "gzipBytes": 17567,
+      "brotliBytes": 14300
     },
     {
       "path": "blog/back-to-school-device-refresh/index.html",
       "type": "html",
-      "bytes": 47760,
-      "gzipBytes": 12547,
-      "brotliBytes": 10469
+      "bytes": 47806,
+      "gzipBytes": 12540,
+      "brotliBytes": 10473
     },
     {
       "path": "blog/backup-test-most-businesses-fail/index.html",
       "type": "html",
-      "bytes": 49858,
-      "gzipBytes": 13234,
-      "brotliBytes": 11080
+      "bytes": 49904,
+      "gzipBytes": 13214,
+      "brotliBytes": 11065
     },
     {
       "path": "blog/bank-scam-call-one-time-code-trick/index.html",
       "type": "html",
-      "bytes": 56590,
-      "gzipBytes": 15995,
-      "brotliBytes": 13318
+      "bytes": 56661,
+      "gzipBytes": 15994,
+      "brotliBytes": 13336
     },
     {
       "path": "blog/best-pc-for-cad-business-buying-guide/index.html",
       "type": "html",
-      "bytes": 62774,
-      "gzipBytes": 18469,
-      "brotliBytes": 15438
+      "bytes": 62820,
+      "gzipBytes": 18468,
+      "brotliBytes": 15434
     },
     {
       "path": "blog/business-owners-rate-their-it-support/index.html",
       "type": "html",
-      "bytes": 50130,
-      "gzipBytes": 13217,
-      "brotliBytes": 11064
+      "bytes": 50176,
+      "gzipBytes": 13195,
+      "brotliBytes": 11044
     },
     {
       "path": "blog/can-your-team-work-from-anywhere/index.html",
       "type": "html",
-      "bytes": 49288,
-      "gzipBytes": 13112,
-      "brotliBytes": 10997
+      "bytes": 49334,
+      "gzipBytes": 13102,
+      "brotliBytes": 10973
     },
     {
       "path": "blog/christmas-2025-it-survival-guide/index.html",
       "type": "html",
-      "bytes": 48135,
-      "gzipBytes": 12924,
-      "brotliBytes": 10817
+      "bytes": 48181,
+      "gzipBytes": 12912,
+      "brotliBytes": 10835
     },
     {
       "path": "blog/claude-in-microsoft-365-copilot/index.html",
       "type": "html",
-      "bytes": 57888,
-      "gzipBytes": 16040,
-      "brotliBytes": 13410
+      "bytes": 57934,
+      "gzipBytes": 16025,
+      "brotliBytes": 13411
     },
     {
       "path": "blog/copilot-ai-small-business-guide/index.html",
       "type": "html",
-      "bytes": 47986,
-      "gzipBytes": 12589,
-      "brotliBytes": 10526
+      "bytes": 48032,
+      "gzipBytes": 12583,
+      "brotliBytes": 10543
     },
     {
       "path": "blog/cyber-essentials-checklist-herefordshire/index.html",
       "type": "html",
-      "bytes": 50598,
-      "gzipBytes": 13505,
-      "brotliBytes": 11219
+      "bytes": 50604,
+      "gzipBytes": 13467,
+      "brotliBytes": 11202
     },
     {
       "path": "blog/cyber-essentials-danzell-2026-changes/index.html",
       "type": "html",
-      "bytes": 52838,
-      "gzipBytes": 14530,
-      "brotliBytes": 12092
+      "bytes": 52884,
+      "gzipBytes": 14503,
+      "brotliBytes": 12049
     },
     {
       "path": "blog/cyber-essentials-explained/index.html",
       "type": "html",
-      "bytes": 48673,
-      "gzipBytes": 12916,
-      "brotliBytes": 10794
+      "bytes": 48750,
+      "gzipBytes": 12893,
+      "brotliBytes": 10778
+    },
+    {
+      "path": "blog/cyber-essentials-plus-what-it-proves/index.html",
+      "type": "html",
+      "bytes": 49224,
+      "gzipBytes": 12931,
+      "brotliBytes": 10806
     },
     {
       "path": "blog/cyber-essentials-vs-plus/index.html",
       "type": "html",
-      "bytes": 51260,
-      "gzipBytes": 13780,
-      "brotliBytes": 11471
+      "bytes": 51236,
+      "gzipBytes": 13727,
+      "brotliBytes": 11446
     },
     {
       "path": "blog/cybersecurity-awareness-month-october-2025/index.html",
       "type": "html",
-      "bytes": 48076,
-      "gzipBytes": 12539,
-      "brotliBytes": 10456
+      "bytes": 48122,
+      "gzipBytes": 12521,
+      "brotliBytes": 10439
     },
     {
       "path": "blog/data-privacy-day-2026-ai-data/index.html",
       "type": "html",
-      "bytes": 46969,
-      "gzipBytes": 12147,
-      "brotliBytes": 10175
+      "bytes": 47015,
+      "gzipBytes": 12122,
+      "brotliBytes": 10150
     },
     {
       "path": "blog/data-privacy-day-small-business-gdpr/index.html",
       "type": "html",
-      "bytes": 48008,
-      "gzipBytes": 12577,
-      "brotliBytes": 10470
+      "bytes": 48054,
+      "gzipBytes": 12545,
+      "brotliBytes": 10436
     },
     {
       "path": "blog/edge-vs-chrome-which-browser-for-business/index.html",
       "type": "html",
-      "bytes": 57442,
-      "gzipBytes": 16086,
-      "brotliBytes": 13419
+      "bytes": 57488,
+      "gzipBytes": 16079,
+      "brotliBytes": 13408
     },
     {
       "path": "blog/email-security-audit-local-businesses/index.html",
       "type": "html",
-      "bytes": 47207,
-      "gzipBytes": 12325,
-      "brotliBytes": 10391
+      "bytes": 47253,
+      "gzipBytes": 12302,
+      "brotliBytes": 10393
     },
     {
       "path": "blog/holiday-cover-payment-fraud/index.html",
       "type": "html",
-      "bytes": 50686,
-      "gzipBytes": 13734,
-      "brotliBytes": 11490
+      "bytes": 50732,
+      "gzipBytes": 13723,
+      "brotliBytes": 11484
     },
     {
       "path": "blog/how-to-choose-it-provider-shrewsbury/index.html",
       "type": "html",
-      "bytes": 49177,
-      "gzipBytes": 13087,
-      "brotliBytes": 10928
+      "bytes": 49223,
+      "gzipBytes": 13070,
+      "brotliBytes": 10918
     },
     {
       "path": "blog/how-to-spot-phishing-emails/index.html",
       "type": "html",
-      "bytes": 48517,
-      "gzipBytes": 12812,
-      "brotliBytes": 10732
+      "bytes": 48563,
+      "gzipBytes": 12786,
+      "brotliBytes": 10726
     },
     {
       "path": "blog/index.html",
       "type": "html",
-      "bytes": 85944,
-      "gzipBytes": 17476,
-      "brotliBytes": 14518
+      "bytes": 87734,
+      "gzipBytes": 17723,
+      "brotliBytes": 14741
     },
     {
       "path": "blog/it-challenges-manufacturers-west-midlands/index.html",
       "type": "html",
-      "bytes": 49605,
-      "gzipBytes": 13155,
-      "brotliBytes": 10896
+      "bytes": 49651,
+      "gzipBytes": 13130,
+      "brotliBytes": 10897
     },
     {
       "path": "blog/leavers-offboarding-it-checklist/index.html",
       "type": "html",
-      "bytes": 53153,
-      "gzipBytes": 14682,
-      "brotliBytes": 12273
+      "bytes": 53199,
+      "gzipBytes": 14676,
+      "brotliBytes": 12292
     },
     {
       "path": "blog/microsoft-365-business-premium/index.html",
       "type": "html",
-      "bytes": 45732,
-      "gzipBytes": 11904,
-      "brotliBytes": 10029
+      "bytes": 45778,
+      "gzipBytes": 11884,
+      "brotliBytes": 10025
     },
     {
       "path": "blog/microsoft-365-price-increase-2026/index.html",
       "type": "html",
-      "bytes": 51832,
-      "gzipBytes": 14036,
-      "brotliBytes": 11817
+      "bytes": 51878,
+      "gzipBytes": 14033,
+      "brotliBytes": 11790
+    },
+    {
+      "path": "blog/microsoft-outlook-hotmail-dmarc-bounces/index.html",
+      "type": "html",
+      "bytes": 49443,
+      "gzipBytes": 13214,
+      "brotliBytes": 11121
     },
     {
       "path": "blog/new-financial-year-it-priorities/index.html",
       "type": "html",
-      "bytes": 46853,
-      "gzipBytes": 12310,
-      "brotliBytes": 10310
+      "bytes": 46899,
+      "gzipBytes": 12299,
+      "brotliBytes": 10307
     },
     {
       "path": "blog/new-year-it-budget-planning-guide/index.html",
       "type": "html",
-      "bytes": 47687,
-      "gzipBytes": 12537,
-      "brotliBytes": 10489
+      "bytes": 47733,
+      "gzipBytes": 12543,
+      "brotliBytes": 10465
     },
     {
       "path": "blog/password-security-tips/index.html",
       "type": "html",
-      "bytes": 45205,
-      "gzipBytes": 11712,
-      "brotliBytes": 9827
+      "bytes": 45334,
+      "gzipBytes": 11724,
+      "brotliBytes": 9852
     },
     {
       "path": "blog/personal-email-business-breach-case-study/index.html",
       "type": "html",
-      "bytes": 52089,
-      "gzipBytes": 14018,
-      "brotliBytes": 11695
+      "bytes": 52135,
+      "gzipBytes": 13992,
+      "brotliBytes": 11718
     },
     {
       "path": "blog/qr-code-scams-quishing-business/index.html",
       "type": "html",
-      "bytes": 47916,
-      "gzipBytes": 12677,
-      "brotliBytes": 10680
+      "bytes": 47980,
+      "gzipBytes": 12657,
+      "brotliBytes": 10648
     },
     {
       "path": "blog/ransomware-recovery-what-to-expect/index.html",
       "type": "html",
-      "bytes": 50138,
-      "gzipBytes": 13349,
-      "brotliBytes": 11128
+      "bytes": 50184,
+      "gzipBytes": 13333,
+      "brotliBytes": 11133
     },
     {
       "path": "blog/remote-work-security-checklist/index.html",
       "type": "html",
-      "bytes": 49935,
-      "gzipBytes": 13334,
-      "brotliBytes": 11191
+      "bytes": 49981,
+      "gzipBytes": 13317,
+      "brotliBytes": 11178
     },
     {
       "path": "blog/repeat-after-me-phone-scam/index.html",
       "type": "html",
-      "bytes": 49756,
-      "gzipBytes": 13170,
-      "brotliBytes": 10928
+      "bytes": 49802,
+      "gzipBytes": 13151,
+      "brotliBytes": 10936
     },
     {
       "path": "blog/safer-internet-day-2026-deepfakes/index.html",
       "type": "html",
-      "bytes": 46891,
-      "gzipBytes": 12219,
-      "brotliBytes": 10194
+      "bytes": 46937,
+      "gzipBytes": 12211,
+      "brotliBytes": 10164
     },
     {
       "path": "blog/safer-internet-day-small-business-security/index.html",
       "type": "html",
-      "bytes": 47432,
-      "gzipBytes": 12404,
-      "brotliBytes": 10332
+      "bytes": 47478,
+      "gzipBytes": 12386,
+      "brotliBytes": 10348
     },
     {
       "path": "blog/signs-it-company-coasting-on-contract/index.html",
       "type": "html",
-      "bytes": 49280,
-      "gzipBytes": 13158,
-      "brotliBytes": 11029
+      "bytes": 49326,
+      "gzipBytes": 13144,
+      "brotliBytes": 10999
     },
     {
       "path": "blog/staff-using-ai-at-work-company-data/index.html",
       "type": "html",
-      "bytes": 53599,
-      "gzipBytes": 14914,
-      "brotliBytes": 12413
+      "bytes": 53663,
+      "gzipBytes": 14904,
+      "brotliBytes": 12418
     },
     {
       "path": "blog/summer-remote-work-security/index.html",
       "type": "html",
-      "bytes": 48153,
-      "gzipBytes": 12650,
-      "brotliBytes": 10623
+      "bytes": 48199,
+      "gzipBytes": 12638,
+      "brotliBytes": 10590
     },
     {
       "path": "blog/that-repair-might-cost-you-thousands/index.html",
       "type": "html",
-      "bytes": 49542,
-      "gzipBytes": 13210,
-      "brotliBytes": 11054
+      "bytes": 49588,
+      "gzipBytes": 13204,
+      "brotliBytes": 11036
     },
     {
       "path": "blog/vet-practice-wifi-security/index.html",
       "type": "html",
-      "bytes": 46543,
-      "gzipBytes": 12117,
-      "brotliBytes": 10112
+      "bytes": 46589,
+      "gzipBytes": 12101,
+      "brotliBytes": 10078
     },
     {
       "path": "blog/what-printing-really-costs-your-business/index.html",
       "type": "html",
-      "bytes": 53270,
-      "gzipBytes": 14607,
-      "brotliBytes": 12182
+      "bytes": 53316,
+      "gzipBytes": 14578,
+      "brotliBytes": 12175
     },
     {
       "path": "blog/where-are-my-files-sharepoint-solved/index.html",
       "type": "html",
-      "bytes": 46720,
-      "gzipBytes": 12084,
-      "brotliBytes": 10120
+      "bytes": 46766,
+      "gzipBytes": 12079,
+      "brotliBytes": 10115
     },
     {
       "path": "blog/windows-10-end-of-life-guide/index.html",
       "type": "html",
-      "bytes": 51542,
-      "gzipBytes": 14077,
-      "brotliBytes": 11776
+      "bytes": 51588,
+      "gzipBytes": 14062,
+      "brotliBytes": 11756
     },
     {
       "path": "blog/world-backup-day-2026-ransomware-reality/index.html",
       "type": "html",
-      "bytes": 46835,
-      "gzipBytes": 12022,
-      "brotliBytes": 10059
+      "bytes": 46881,
+      "gzipBytes": 12008,
+      "brotliBytes": 10057
     },
     {
       "path": "blog/world-backup-day-tested-backup-strategy/index.html",
       "type": "html",
-      "bytes": 48383,
-      "gzipBytes": 12634,
-      "brotliBytes": 10553
+      "bytes": 48429,
+      "gzipBytes": 12626,
+      "brotliBytes": 10524
     },
     {
       "path": "blog/world-password-day-2025-passkeys/index.html",
       "type": "html",
-      "bytes": 48644,
-      "gzipBytes": 12814,
-      "brotliBytes": 10693
+      "bytes": 48690,
+      "gzipBytes": 12795,
+      "brotliBytes": 10678
     },
     {
       "path": "blog/world-password-day-2026-post-password-era/index.html",
       "type": "html",
-      "bytes": 46510,
-      "gzipBytes": 11948,
-      "brotliBytes": 10016
+      "bytes": 46556,
+      "gzipBytes": 11928,
+      "brotliBytes": 9968
     },
     {
       "path": "blog/would-your-staff-spot-this-fake-email/index.html",
       "type": "html",
-      "bytes": 49304,
-      "gzipBytes": 13078,
-      "brotliBytes": 10927
+      "bytes": 49221,
+      "gzipBytes": 13013,
+      "brotliBytes": 10877
     },
     {
       "path": "blog/your-it-invoice-is-lying-to-you/index.html",
       "type": "html",
-      "bytes": 48848,
-      "gzipBytes": 12887,
-      "brotliBytes": 10874
+      "bytes": 48894,
+      "gzipBytes": 12876,
+      "brotliBytes": 10860
     },
     {
       "path": "break-fix-vs-managed-it/index.html",
       "type": "html",
-      "bytes": 89099,
-      "gzipBytes": 20356,
-      "brotliBytes": 15932
+      "bytes": 91861,
+      "gzipBytes": 20548,
+      "brotliBytes": 16083
     },
     {
       "path": "business-email-compromise/index.html",
       "type": "html",
-      "bytes": 82170,
-      "gzipBytes": 18847,
-      "brotliBytes": 14834
+      "bytes": 84932,
+      "gzipBytes": 18997,
+      "brotliBytes": 14912
     },
     {
       "path": "careers/index.html",
       "type": "html",
-      "bytes": 47066,
-      "gzipBytes": 11922,
-      "brotliBytes": 9940
+      "bytes": 41616,
+      "gzipBytes": 10554,
+      "brotliBytes": 8879
     },
     {
       "path": "case-studies/accountancy-cloud-migration/index.html",
       "type": "html",
-      "bytes": 52322,
-      "gzipBytes": 12535,
-      "brotliBytes": 10460
+      "bytes": 52108,
+      "gzipBytes": 12443,
+      "brotliBytes": 10412
     },
     {
       "path": "case-studies/architects-hybrid-working/index.html",
       "type": "html",
-      "bytes": 52349,
-      "gzipBytes": 12527,
-      "brotliBytes": 10456
+      "bytes": 52161,
+      "gzipBytes": 12449,
+      "brotliBytes": 10376
     },
     {
       "path": "case-studies/care-home-digital-transformation/index.html",
       "type": "html",
-      "bytes": 52808,
-      "gzipBytes": 12653,
-      "brotliBytes": 10553
+      "bytes": 52563,
+      "gzipBytes": 12561,
+      "brotliBytes": 10487
     },
     {
       "path": "case-studies/charity-microsoft-savings/index.html",
       "type": "html",
-      "bytes": 52349,
-      "gzipBytes": 12499,
-      "brotliBytes": 10416
+      "bytes": 52124,
+      "gzipBytes": 12407,
+      "brotliBytes": 10355
     },
     {
       "path": "case-studies/farm-estate-connectivity/index.html",
       "type": "html",
-      "bytes": 52441,
-      "gzipBytes": 12546,
-      "brotliBytes": 10494
+      "bytes": 52222,
+      "gzipBytes": 12455,
+      "brotliBytes": 10426
     },
     {
       "path": "case-studies/food-production-uptime/index.html",
       "type": "html",
-      "bytes": 52228,
-      "gzipBytes": 12487,
-      "brotliBytes": 10416
+      "bytes": 52347,
+      "gzipBytes": 12501,
+      "brotliBytes": 10425
     },
     {
       "path": "case-studies/index.html",
       "type": "html",
-      "bytes": 68363,
-      "gzipBytes": 15577,
-      "brotliBytes": 13040
+      "bytes": 64483,
+      "gzipBytes": 14278,
+      "brotliBytes": 12026
     },
     {
       "path": "case-studies/legal-email-security/index.html",
       "type": "html",
-      "bytes": 52420,
-      "gzipBytes": 12555,
-      "brotliBytes": 10432
+      "bytes": 52258,
+      "gzipBytes": 12481,
+      "brotliBytes": 10404
     },
     {
       "path": "case-studies/manufacturing-modernization/index.html",
       "type": "html",
-      "bytes": 52552,
-      "gzipBytes": 12549,
-      "brotliBytes": 10500
+      "bytes": 52259,
+      "gzipBytes": 12427,
+      "brotliBytes": 10407
     },
     {
       "path": "case-studies/prep-school-safeguarding/index.html",
       "type": "html",
-      "bytes": 52344,
-      "gzipBytes": 12499,
-      "brotliBytes": 10433
+      "bytes": 52117,
+      "gzipBytes": 12418,
+      "brotliBytes": 10391
     },
     {
       "path": "case-studies/renewable-energy-remote-monitoring/index.html",
       "type": "html",
-      "bytes": 52425,
-      "gzipBytes": 12562,
-      "brotliBytes": 10513
+      "bytes": 52232,
+      "gzipBytes": 12478,
+      "brotliBytes": 10437
     },
     {
       "path": "case-studies/retail-logistics-upgrade/index.html",
       "type": "html",
-      "bytes": 52414,
-      "gzipBytes": 12527,
-      "brotliBytes": 10454
+      "bytes": 52135,
+      "gzipBytes": 12404,
+      "brotliBytes": 10364
     },
     {
       "path": "case-studies/sharepoint-file-shortcuts-automation/index.html",
       "type": "html",
-      "bytes": 52912,
-      "gzipBytes": 12739,
-      "brotliBytes": 10630
+      "bytes": 52758,
+      "gzipBytes": 12681,
+      "brotliBytes": 10591
     },
     {
       "path": "case-studies/veterinary-wifi-upgrade/index.html",
       "type": "html",
-      "bytes": 52137,
-      "gzipBytes": 12423,
-      "brotliBytes": 10397
+      "bytes": 51885,
+      "gzipBytes": 12318,
+      "brotliBytes": 10298
     },
     {
       "path": "cloud-backup-necessity/index.html",
       "type": "html",
-      "bytes": 107769,
-      "gzipBytes": 22049,
-      "brotliBytes": 16528
+      "bytes": 107777,
+      "gzipBytes": 22055,
+      "brotliBytes": 16512
     },
     {
       "path": "co-managed-it/index.html",
       "type": "html",
-      "bytes": 48195,
-      "gzipBytes": 11421,
-      "brotliBytes": 9583
+      "bytes": 48203,
+      "gzipBytes": 11424,
+      "brotliBytes": 9565
     },
     {
       "path": "compare/index.html",
       "type": "html",
-      "bytes": 56173,
-      "gzipBytes": 12167,
-      "brotliBytes": 10204
+      "bytes": 56181,
+      "gzipBytes": 12160,
+      "brotliBytes": 10200
     },
     {
       "path": "contact/index.html",
       "type": "html",
-      "bytes": 40762,
-      "gzipBytes": 10451,
-      "brotliBytes": 8788
+      "bytes": 40792,
+      "gzipBytes": 10466,
+      "brotliBytes": 8783
     },
     {
       "path": "cookie-policy/index.html",
       "type": "html",
-      "bytes": 37262,
-      "gzipBytes": 9776,
-      "brotliBytes": 8240
+      "bytes": 37270,
+      "gzipBytes": 9779,
+      "brotliBytes": 8232
     },
     {
       "path": "cyber-essentials-hereford/index.html",
       "type": "html",
-      "bytes": 46526,
-      "gzipBytes": 12662,
-      "brotliBytes": 10198
+      "bytes": 46442,
+      "gzipBytes": 12657,
+      "brotliBytes": 10193
     },
     {
       "path": "cyber-essentials-herefordshire/index.html",
       "type": "html",
-      "bytes": 45667,
-      "gzipBytes": 12439,
-      "brotliBytes": 10090
+      "bytes": 45494,
+      "gzipBytes": 12405,
+      "brotliBytes": 10085
     },
     {
       "path": "cyber-essentials-kidderminster/index.html",
       "type": "html",
-      "bytes": 45951,
-      "gzipBytes": 12292,
-      "brotliBytes": 10005
+      "bytes": 45677,
+      "gzipBytes": 12247,
+      "brotliBytes": 10000
     },
     {
       "path": "cyber-essentials-powys/index.html",
       "type": "html",
-      "bytes": 45173,
-      "gzipBytes": 12241,
-      "brotliBytes": 10046
+      "bytes": 45025,
+      "gzipBytes": 12227,
+      "brotliBytes": 10039
     },
     {
       "path": "cyber-essentials-shrewsbury/index.html",
       "type": "html",
-      "bytes": 46535,
-      "gzipBytes": 12683,
-      "brotliBytes": 10258
+      "bytes": 46347,
+      "gzipBytes": 12676,
+      "brotliBytes": 10269
     },
     {
       "path": "cyber-essentials-shropshire/index.html",
       "type": "html",
-      "bytes": 45673,
-      "gzipBytes": 12273,
-      "brotliBytes": 10010
+      "bytes": 45517,
+      "gzipBytes": 12249,
+      "brotliBytes": 10026
     },
     {
       "path": "cyber-essentials-telford/index.html",
       "type": "html",
-      "bytes": 46453,
-      "gzipBytes": 12585,
-      "brotliBytes": 10184
+      "bytes": 46267,
+      "gzipBytes": 12538,
+      "brotliBytes": 10144
     },
     {
       "path": "cyber-essentials-worcester/index.html",
       "type": "html",
-      "bytes": 46007,
-      "gzipBytes": 12354,
-      "brotliBytes": 10000
+      "bytes": 45810,
+      "gzipBytes": 12314,
+      "brotliBytes": 9976
     },
     {
       "path": "cyber-essentials-worcestershire/index.html",
       "type": "html",
-      "bytes": 45894,
-      "gzipBytes": 12352,
-      "brotliBytes": 10101
+      "bytes": 45787,
+      "gzipBytes": 12357,
+      "brotliBytes": 10087
     },
     {
       "path": "data-breach-discovered/index.html",
       "type": "html",
-      "bytes": 81856,
-      "gzipBytes": 18897,
-      "brotliBytes": 14679
+      "bytes": 84618,
+      "gzipBytes": 19071,
+      "brotliBytes": 14828
     },
     {
       "path": "dpa/index.html",
       "type": "html",
-      "bytes": 48463,
-      "gzipBytes": 13875,
-      "brotliBytes": 11408
+      "bytes": 48471,
+      "gzipBytes": 13883,
+      "brotliBytes": 11413
     },
     {
       "path": "dpa/v1-0/index.html",
       "type": "html",
-      "bytes": 48588,
-      "gzipBytes": 13890,
-      "brotliBytes": 11421
+      "bytes": 48596,
+      "gzipBytes": 13899,
+      "brotliBytes": 11417
     },
     {
       "path": "email-account-hacked/index.html",
       "type": "html",
-      "bytes": 81786,
-      "gzipBytes": 18788,
-      "brotliBytes": 14759
+      "bytes": 84578,
+      "gzipBytes": 18992,
+      "brotliBytes": 14913
     },
     {
       "path": "email-security-check/index.html",
       "type": "html",
-      "bytes": 55371,
-      "gzipBytes": 13255,
-      "brotliBytes": 11123
+      "bytes": 55379,
+      "gzipBytes": 13260,
+      "brotliBytes": 11116
     },
     {
       "path": "email-security-guide/index.html",
       "type": "html",
-      "bytes": 76659,
-      "gzipBytes": 19461,
-      "brotliBytes": 16260
+      "bytes": 76667,
+      "gzipBytes": 19467,
+      "brotliBytes": 16253
     },
     {
       "path": "faq/index.html",
       "type": "html",
-      "bytes": 82174,
-      "gzipBytes": 19695,
-      "brotliBytes": 14155
+      "bytes": 82438,
+      "gzipBytes": 19787,
+      "brotliBytes": 14138
     },
     {
       "path": "fonts/ARCHIVO-NARROW-OFL.txt",
@@ -1218,65 +1249,65 @@
     {
       "path": "foundation-monitoring/index.html",
       "type": "html",
-      "bytes": 46230,
-      "gzipBytes": 11054,
-      "brotliBytes": 9314
+      "bytes": 46238,
+      "gzipBytes": 11053,
+      "brotliBytes": 9337
     },
     {
       "path": "glossary/index.html",
       "type": "html",
-      "bytes": 54561,
-      "gzipBytes": 12997,
-      "brotliBytes": 10880
+      "bytes": 54569,
+      "gzipBytes": 13004,
+      "brotliBytes": 10881
     },
     {
       "path": "guides/engineering/index.html",
       "type": "html",
-      "bytes": 69389,
-      "gzipBytes": 16594,
-      "brotliBytes": 13776
+      "bytes": 69397,
+      "gzipBytes": 16593,
+      "brotliBytes": 13788
     },
     {
       "path": "guides/healthcare/index.html",
       "type": "html",
-      "bytes": 68865,
-      "gzipBytes": 16086,
-      "brotliBytes": 13397
+      "bytes": 68873,
+      "gzipBytes": 16092,
+      "brotliBytes": 13405
     },
     {
       "path": "guides/legal/index.html",
       "type": "html",
-      "bytes": 68997,
-      "gzipBytes": 16213,
-      "brotliBytes": 13487
+      "bytes": 69029,
+      "gzipBytes": 16224,
+      "brotliBytes": 13516
     },
     {
       "path": "guides/manufacturing/index.html",
       "type": "html",
-      "bytes": 69153,
-      "gzipBytes": 16382,
-      "brotliBytes": 13608
+      "bytes": 69161,
+      "gzipBytes": 16387,
+      "brotliBytes": 13584
     },
     {
       "path": "guides/renewable-energy/index.html",
       "type": "html",
-      "bytes": 69799,
-      "gzipBytes": 16535,
-      "brotliBytes": 13699
+      "bytes": 69807,
+      "gzipBytes": 16540,
+      "brotliBytes": 13727
     },
     {
       "path": "guides/retail-distribution/index.html",
       "type": "html",
-      "bytes": 69452,
-      "gzipBytes": 16317,
-      "brotliBytes": 13535
+      "bytes": 69460,
+      "gzipBytes": 16319,
+      "brotliBytes": 13549
     },
     {
       "path": "guides/veterinary/index.html",
       "type": "html",
-      "bytes": 69034,
-      "gzipBytes": 16104,
-      "brotliBytes": 13426
+      "bytes": 69042,
+      "gzipBytes": 16111,
+      "brotliBytes": 13441
     },
     {
       "path": "icons/apple-touch-icon.png",
@@ -1377,536 +1408,592 @@
       "brotliBytes": 60004
     },
     {
+      "path": "images/team/matt-morgan-masked-20261208.png",
+      "type": "png",
+      "bytes": 314241,
+      "gzipBytes": 314182,
+      "brotliBytes": 314246
+    },
+    {
+      "path": "images/team/matt-morgan-unmasked-20261208-256.webp",
+      "type": "webp",
+      "bytes": 13272,
+      "gzipBytes": 13295,
+      "brotliBytes": 13276
+    },
+    {
+      "path": "images/team/matt-morgan-unmasked-20261208-512.webp",
+      "type": "webp",
+      "bytes": 38576,
+      "gzipBytes": 38604,
+      "brotliBytes": 38580
+    },
+    {
+      "path": "images/team/matt-morgan-unmasked-20261208.png",
+      "type": "png",
+      "bytes": 312661,
+      "gzipBytes": 312606,
+      "brotliBytes": 312666
+    },
+    {
+      "path": "images/team/sam-james-masked-20261208.png",
+      "type": "png",
+      "bytes": 310950,
+      "gzipBytes": 310943,
+      "brotliBytes": 310955
+    },
+    {
+      "path": "images/team/sam-james-unmasked-20261208-256.webp",
+      "type": "webp",
+      "bytes": 12840,
+      "gzipBytes": 12863,
+      "brotliBytes": 12844
+    },
+    {
+      "path": "images/team/sam-james-unmasked-20261208-512.webp",
+      "type": "webp",
+      "bytes": 40014,
+      "gzipBytes": 40040,
+      "brotliBytes": 40018
+    },
+    {
+      "path": "images/team/sam-james-unmasked-20261208.png",
+      "type": "png",
+      "bytes": 310573,
+      "gzipBytes": 310534,
+      "brotliBytes": 310578
+    },
+    {
       "path": "in-house-vs-outsourced-it/index.html",
       "type": "html",
-      "bytes": 90719,
-      "gzipBytes": 20384,
-      "brotliBytes": 16004
+      "bytes": 93481,
+      "gzipBytes": 20544,
+      "brotliBytes": 16114
     },
     {
       "path": "index.html",
       "type": "html",
-      "bytes": 74245,
-      "gzipBytes": 17884,
-      "brotliBytes": 15066
+      "bytes": 75257,
+      "gzipBytes": 18075,
+      "brotliBytes": 15210
     },
     {
       "path": "industries/accountants/index.html",
       "type": "html",
-      "bytes": 45581,
-      "gzipBytes": 11782,
-      "brotliBytes": 9861
+      "bytes": 45631,
+      "gzipBytes": 11839,
+      "brotliBytes": 9906
     },
     {
       "path": "industries/agriculture/index.html",
       "type": "html",
-      "bytes": 46255,
-      "gzipBytes": 12130,
-      "brotliBytes": 10099
+      "bytes": 46263,
+      "gzipBytes": 12135,
+      "brotliBytes": 10118
     },
     {
       "path": "industries/charities/index.html",
       "type": "html",
-      "bytes": 46024,
-      "gzipBytes": 11919,
-      "brotliBytes": 9894
+      "bytes": 46032,
+      "gzipBytes": 11926,
+      "brotliBytes": 9900
     },
     {
       "path": "industries/construction/index.html",
       "type": "html",
-      "bytes": 44896,
-      "gzipBytes": 11470,
-      "brotliBytes": 9600
+      "bytes": 44904,
+      "gzipBytes": 11474,
+      "brotliBytes": 9582
     },
     {
       "path": "industries/education/index.html",
       "type": "html",
-      "bytes": 46259,
-      "gzipBytes": 11970,
-      "brotliBytes": 9997
+      "bytes": 46267,
+      "gzipBytes": 11973,
+      "brotliBytes": 9983
     },
     {
       "path": "industries/estate-agents/index.html",
       "type": "html",
-      "bytes": 44897,
-      "gzipBytes": 11565,
-      "brotliBytes": 9667
+      "bytes": 44905,
+      "gzipBytes": 11569,
+      "brotliBytes": 9659
     },
     {
       "path": "industries/financial-advisers/index.html",
       "type": "html",
-      "bytes": 45173,
-      "gzipBytes": 11618,
-      "brotliBytes": 9690
+      "bytes": 45181,
+      "gzipBytes": 11623,
+      "brotliBytes": 9686
     },
     {
       "path": "industries/healthcare/index.html",
       "type": "html",
-      "bytes": 46415,
-      "gzipBytes": 12047,
-      "brotliBytes": 9971
+      "bytes": 46439,
+      "gzipBytes": 12059,
+      "brotliBytes": 9988
     },
     {
       "path": "industries/hospitality/index.html",
       "type": "html",
-      "bytes": 44880,
-      "gzipBytes": 11580,
-      "brotliBytes": 9668
+      "bytes": 44888,
+      "gzipBytes": 11586,
+      "brotliBytes": 9680
     },
     {
       "path": "industries/index.html",
       "type": "html",
-      "bytes": 46925,
-      "gzipBytes": 11028,
-      "brotliBytes": 9198
+      "bytes": 46933,
+      "gzipBytes": 11033,
+      "brotliBytes": 9212
     },
     {
       "path": "industries/manufacturing/index.html",
       "type": "html",
-      "bytes": 46460,
-      "gzipBytes": 12129,
-      "brotliBytes": 10094
+      "bytes": 46451,
+      "gzipBytes": 12127,
+      "brotliBytes": 10081
     },
     {
       "path": "industries/professional-services/index.html",
       "type": "html",
-      "bytes": 46439,
-      "gzipBytes": 12059,
-      "brotliBytes": 10085
+      "bytes": 46447,
+      "gzipBytes": 12063,
+      "brotliBytes": 10090
     },
     {
       "path": "industries/recruitment/index.html",
       "type": "html",
-      "bytes": 44938,
-      "gzipBytes": 11649,
-      "brotliBytes": 9724
+      "bytes": 44946,
+      "gzipBytes": 11655,
+      "brotliBytes": 9708
     },
     {
       "path": "industries/renewable-energy/index.html",
       "type": "html",
-      "bytes": 44582,
-      "gzipBytes": 11366,
-      "brotliBytes": 9548
+      "bytes": 44590,
+      "gzipBytes": 11368,
+      "brotliBytes": 9558
     },
     {
       "path": "industries/retail-distribution/index.html",
       "type": "html",
-      "bytes": 44433,
-      "gzipBytes": 11289,
-      "brotliBytes": 9480
+      "bytes": 44441,
+      "gzipBytes": 11293,
+      "brotliBytes": 9485
     },
     {
       "path": "industries/solicitors/index.html",
       "type": "html",
-      "bytes": 45936,
-      "gzipBytes": 11853,
-      "brotliBytes": 9902
+      "bytes": 45921,
+      "gzipBytes": 11846,
+      "brotliBytes": 9921
     },
     {
       "path": "industries/veterinary/index.html",
       "type": "html",
-      "bytes": 44650,
-      "gzipBytes": 11335,
-      "brotliBytes": 9533
+      "bytes": 44658,
+      "gzipBytes": 11338,
+      "brotliBytes": 9512
     },
     {
       "path": "it-health-check/index.html",
       "type": "html",
-      "bytes": 46273,
-      "gzipBytes": 11383,
-      "brotliBytes": 9568
+      "bytes": 46281,
+      "gzipBytes": 11386,
+      "brotliBytes": 9594
     },
     {
       "path": "it-provider-not-responding/index.html",
       "type": "html",
-      "bytes": 84503,
-      "gzipBytes": 19804,
-      "brotliBytes": 15589
+      "bytes": 87265,
+      "gzipBytes": 20016,
+      "brotliBytes": 15683
     },
     {
       "path": "it-security-audit/index.html",
       "type": "html",
-      "bytes": 80582,
-      "gzipBytes": 18378,
-      "brotliBytes": 14419
+      "bytes": 83344,
+      "gzipBytes": 18555,
+      "brotliBytes": 14527
     },
     {
       "path": "it-support-hereford/index.html",
       "type": "html",
-      "bytes": 46156,
-      "gzipBytes": 12461,
-      "brotliBytes": 10027
+      "bytes": 46149,
+      "gzipBytes": 12415,
+      "brotliBytes": 10038
     },
     {
       "path": "it-support-herefordshire/index.html",
       "type": "html",
-      "bytes": 45005,
+      "bytes": 45072,
       "gzipBytes": 11950,
-      "brotliBytes": 9794
+      "brotliBytes": 9767
     },
     {
       "path": "it-support-kidderminster/index.html",
       "type": "html",
-      "bytes": 45942,
-      "gzipBytes": 12301,
-      "brotliBytes": 10009
+      "bytes": 45832,
+      "gzipBytes": 12253,
+      "brotliBytes": 10052
     },
     {
       "path": "it-support-ludlow/index.html",
       "type": "html",
-      "bytes": 46617,
-      "gzipBytes": 12592,
-      "brotliBytes": 10129
+      "bytes": 46521,
+      "gzipBytes": 12581,
+      "brotliBytes": 10135
     },
     {
       "path": "it-support-powys/index.html",
       "type": "html",
-      "bytes": 44827,
-      "gzipBytes": 12184,
-      "brotliBytes": 9906
+      "bytes": 44835,
+      "gzipBytes": 12189,
+      "brotliBytes": 9894
     },
     {
       "path": "it-support-shrewsbury/index.html",
       "type": "html",
-      "bytes": 45597,
-      "gzipBytes": 12311,
-      "brotliBytes": 9884
+      "bytes": 45605,
+      "gzipBytes": 12313,
+      "brotliBytes": 9888
     },
     {
       "path": "it-support-shropshire/index.html",
       "type": "html",
-      "bytes": 45214,
-      "gzipBytes": 12066,
-      "brotliBytes": 9855
+      "bytes": 45222,
+      "gzipBytes": 12069,
+      "brotliBytes": 9861
     },
     {
       "path": "it-support-telford/index.html",
       "type": "html",
-      "bytes": 46172,
-      "gzipBytes": 12324,
-      "brotliBytes": 9949
+      "bytes": 46180,
+      "gzipBytes": 12326,
+      "brotliBytes": 9950
     },
     {
       "path": "it-support-worcester/index.html",
       "type": "html",
-      "bytes": 45890,
-      "gzipBytes": 12397,
-      "brotliBytes": 9937
+      "bytes": 45780,
+      "gzipBytes": 12352,
+      "brotliBytes": 9903
     },
     {
       "path": "it-support-worcestershire/index.html",
       "type": "html",
-      "bytes": 44570,
-      "gzipBytes": 11825,
-      "brotliBytes": 9692
+      "bytes": 44578,
+      "gzipBytes": 11827,
+      "brotliBytes": 9695
     },
     {
       "path": "laptop-stolen-lost/index.html",
       "type": "html",
-      "bytes": 81889,
-      "gzipBytes": 18843,
-      "brotliBytes": 14709
+      "bytes": 84651,
+      "gzipBytes": 19028,
+      "brotliBytes": 14843
     },
     {
       "path": "locations/bewdley/index.html",
       "type": "html",
-      "bytes": 38183,
-      "gzipBytes": 10002,
-      "brotliBytes": 8415
+      "bytes": 38201,
+      "gzipBytes": 10009,
+      "brotliBytes": 8404
     },
     {
       "path": "locations/brecon/index.html",
       "type": "html",
-      "bytes": 36911,
-      "gzipBytes": 9616,
-      "brotliBytes": 8111
+      "bytes": 36919,
+      "gzipBytes": 9619,
+      "brotliBytes": 8124
     },
     {
       "path": "locations/bridgnorth/index.html",
       "type": "html",
-      "bytes": 38302,
-      "gzipBytes": 9939,
-      "brotliBytes": 8381
+      "bytes": 38320,
+      "gzipBytes": 9948,
+      "brotliBytes": 8389
     },
     {
       "path": "locations/bromsgrove/index.html",
       "type": "html",
-      "bytes": 37102,
-      "gzipBytes": 9615,
-      "brotliBytes": 8109
+      "bytes": 37110,
+      "gzipBytes": 9619,
+      "brotliBytes": 8115
     },
     {
       "path": "locations/bromyard/index.html",
       "type": "html",
-      "bytes": 36905,
-      "gzipBytes": 9567,
-      "brotliBytes": 8069
+      "bytes": 36913,
+      "gzipBytes": 9572,
+      "brotliBytes": 8067
     },
     {
       "path": "locations/builth-wells/index.html",
       "type": "html",
-      "bytes": 37021,
-      "gzipBytes": 9579,
-      "brotliBytes": 8081
+      "bytes": 37029,
+      "gzipBytes": 9584,
+      "brotliBytes": 8093
     },
     {
       "path": "locations/church-stretton/index.html",
       "type": "html",
-      "bytes": 37147,
-      "gzipBytes": 9667,
-      "brotliBytes": 8160
+      "bytes": 37155,
+      "gzipBytes": 9671,
+      "brotliBytes": 8156
     },
     {
       "path": "locations/craven-arms/index.html",
       "type": "html",
-      "bytes": 37160,
-      "gzipBytes": 9691,
-      "brotliBytes": 8168
+      "bytes": 37168,
+      "gzipBytes": 9695,
+      "brotliBytes": 8158
     },
     {
       "path": "locations/droitwich/index.html",
       "type": "html",
-      "bytes": 37012,
-      "gzipBytes": 9596,
-      "brotliBytes": 8116
+      "bytes": 37020,
+      "gzipBytes": 9599,
+      "brotliBytes": 8101
     },
     {
       "path": "locations/evesham/index.html",
       "type": "html",
-      "bytes": 36739,
-      "gzipBytes": 9493,
-      "brotliBytes": 8039
+      "bytes": 36747,
+      "gzipBytes": 9497,
+      "brotliBytes": 8054
     },
     {
       "path": "locations/hay-on-wye/index.html",
       "type": "html",
-      "bytes": 36867,
-      "gzipBytes": 9563,
-      "brotliBytes": 8080
+      "bytes": 36875,
+      "gzipBytes": 9567,
+      "brotliBytes": 8078
     },
     {
       "path": "locations/hereford/index.html",
       "type": "html",
-      "bytes": 39258,
+      "bytes": 39276,
       "gzipBytes": 10300,
-      "brotliBytes": 8671
+      "brotliBytes": 8682
     },
     {
       "path": "locations/herefordshire/index.html",
       "type": "html",
-      "bytes": 38111,
-      "gzipBytes": 9874,
-      "brotliBytes": 8317
+      "bytes": 38119,
+      "gzipBytes": 9878,
+      "brotliBytes": 8337
     },
     {
       "path": "locations/kidderminster/index.html",
       "type": "html",
-      "bytes": 39808,
-      "gzipBytes": 10422,
-      "brotliBytes": 8799
+      "bytes": 39712,
+      "gzipBytes": 10389,
+      "brotliBytes": 8754
     },
     {
       "path": "locations/kington/index.html",
       "type": "html",
-      "bytes": 37011,
-      "gzipBytes": 9605,
-      "brotliBytes": 8108
+      "bytes": 37019,
+      "gzipBytes": 9609,
+      "brotliBytes": 8110
     },
     {
       "path": "locations/knighton/index.html",
       "type": "html",
-      "bytes": 36638,
-      "gzipBytes": 9501,
-      "brotliBytes": 8028
+      "bytes": 36646,
+      "gzipBytes": 9506,
+      "brotliBytes": 8035
     },
     {
       "path": "locations/ledbury/index.html",
       "type": "html",
-      "bytes": 38195,
-      "gzipBytes": 9979,
-      "brotliBytes": 8407
+      "bytes": 38213,
+      "gzipBytes": 9983,
+      "brotliBytes": 8401
     },
     {
       "path": "locations/leominster/index.html",
       "type": "html",
-      "bytes": 37187,
-      "gzipBytes": 9663,
-      "brotliBytes": 8161
+      "bytes": 37195,
+      "gzipBytes": 9666,
+      "brotliBytes": 8160
     },
     {
       "path": "locations/llandrindod-wells/index.html",
       "type": "html",
-      "bytes": 37112,
-      "gzipBytes": 9586,
-      "brotliBytes": 8094
+      "bytes": 37120,
+      "gzipBytes": 9590,
+      "brotliBytes": 8085
     },
     {
       "path": "locations/ludlow/index.html",
       "type": "html",
-      "bytes": 41083,
-      "gzipBytes": 11139,
-      "brotliBytes": 9379
+      "bytes": 40911,
+      "gzipBytes": 11092,
+      "brotliBytes": 9358
     },
     {
       "path": "locations/machynlleth/index.html",
       "type": "html",
-      "bytes": 36783,
-      "gzipBytes": 9567,
-      "brotliBytes": 8075
+      "bytes": 36791,
+      "gzipBytes": 9571,
+      "brotliBytes": 8077
     },
     {
       "path": "locations/malvern/index.html",
       "type": "html",
-      "bytes": 38243,
-      "gzipBytes": 9992,
-      "brotliBytes": 8411
+      "bytes": 38275,
+      "gzipBytes": 10004,
+      "brotliBytes": 8430
     },
     {
       "path": "locations/market-drayton/index.html",
       "type": "html",
-      "bytes": 37080,
-      "gzipBytes": 9549,
-      "brotliBytes": 8055
+      "bytes": 37088,
+      "gzipBytes": 9553,
+      "brotliBytes": 8063
     },
     {
       "path": "locations/montgomery/index.html",
       "type": "html",
-      "bytes": 36765,
-      "gzipBytes": 9541,
-      "brotliBytes": 8032
+      "bytes": 36773,
+      "gzipBytes": 9544,
+      "brotliBytes": 8046
     },
     {
       "path": "locations/much-wenlock/index.html",
       "type": "html",
-      "bytes": 36811,
-      "gzipBytes": 9513,
-      "brotliBytes": 8027
+      "bytes": 36819,
+      "gzipBytes": 9517,
+      "brotliBytes": 8048
     },
     {
       "path": "locations/newtown/index.html",
       "type": "html",
-      "bytes": 36971,
-      "gzipBytes": 9573,
-      "brotliBytes": 8099
+      "bytes": 36979,
+      "gzipBytes": 9577,
+      "brotliBytes": 8089
     },
     {
       "path": "locations/oswestry/index.html",
       "type": "html",
-      "bytes": 37016,
-      "gzipBytes": 9590,
-      "brotliBytes": 8077
+      "bytes": 37024,
+      "gzipBytes": 9594,
+      "brotliBytes": 8092
     },
     {
       "path": "locations/pembridge/index.html",
       "type": "html",
-      "bytes": 36768,
-      "gzipBytes": 9533,
-      "brotliBytes": 8052
+      "bytes": 36776,
+      "gzipBytes": 9537,
+      "brotliBytes": 8077
     },
     {
       "path": "locations/pershore/index.html",
       "type": "html",
-      "bytes": 36709,
-      "gzipBytes": 9480,
-      "brotliBytes": 8023
+      "bytes": 36717,
+      "gzipBytes": 9485,
+      "brotliBytes": 8035
     },
     {
       "path": "locations/powys/index.html",
       "type": "html",
-      "bytes": 38058,
-      "gzipBytes": 9982,
-      "brotliBytes": 8416
+      "bytes": 38066,
+      "gzipBytes": 9985,
+      "brotliBytes": 8422
     },
     {
       "path": "locations/redditch/index.html",
       "type": "html",
-      "bytes": 36937,
-      "gzipBytes": 9542,
-      "brotliBytes": 8060
+      "bytes": 36945,
+      "gzipBytes": 9547,
+      "brotliBytes": 8059
     },
     {
       "path": "locations/ross-on-wye/index.html",
       "type": "html",
-      "bytes": 38216,
-      "gzipBytes": 9940,
-      "brotliBytes": 8385
+      "bytes": 38234,
+      "gzipBytes": 9946,
+      "brotliBytes": 8388
     },
     {
       "path": "locations/shrewsbury/index.html",
       "type": "html",
-      "bytes": 39489,
-      "gzipBytes": 10364,
-      "brotliBytes": 8743
+      "bytes": 39509,
+      "gzipBytes": 10369,
+      "brotliBytes": 8753
     },
     {
       "path": "locations/shropshire/index.html",
       "type": "html",
-      "bytes": 38334,
-      "gzipBytes": 9973,
-      "brotliBytes": 8405
+      "bytes": 38342,
+      "gzipBytes": 9977,
+      "brotliBytes": 8412
     },
     {
       "path": "locations/telford/index.html",
       "type": "html",
-      "bytes": 39324,
-      "gzipBytes": 10334,
-      "brotliBytes": 8714
+      "bytes": 39356,
+      "gzipBytes": 10340,
+      "brotliBytes": 8705
     },
     {
       "path": "locations/tenbury-wells/index.html",
       "type": "html",
-      "bytes": 38281,
-      "gzipBytes": 9950,
-      "brotliBytes": 8390
+      "bytes": 38289,
+      "gzipBytes": 9955,
+      "brotliBytes": 8407
     },
     {
       "path": "locations/upton-upon-severn/index.html",
       "type": "html",
-      "bytes": 36890,
-      "gzipBytes": 9515,
-      "brotliBytes": 8052
+      "bytes": 36898,
+      "gzipBytes": 9519,
+      "brotliBytes": 8051
     },
     {
       "path": "locations/welshpool/index.html",
       "type": "html",
-      "bytes": 37017,
-      "gzipBytes": 9583,
-      "brotliBytes": 8105
+      "bytes": 37025,
+      "gzipBytes": 9587,
+      "brotliBytes": 8108
     },
     {
       "path": "locations/weobley/index.html",
       "type": "html",
-      "bytes": 36851,
-      "gzipBytes": 9556,
-      "brotliBytes": 8051
+      "bytes": 36859,
+      "gzipBytes": 9560,
+      "brotliBytes": 8054
     },
     {
       "path": "locations/whitchurch/index.html",
       "type": "html",
-      "bytes": 37052,
-      "gzipBytes": 9591,
-      "brotliBytes": 8080
+      "bytes": 37060,
+      "gzipBytes": 9597,
+      "brotliBytes": 8086
     },
     {
       "path": "locations/worcester/index.html",
       "type": "html",
-      "bytes": 40177,
-      "gzipBytes": 10606,
-      "brotliBytes": 8927
+      "bytes": 40081,
+      "gzipBytes": 10571,
+      "brotliBytes": 8895
     },
     {
       "path": "locations/worcestershire/index.html",
       "type": "html",
-      "bytes": 38342,
-      "gzipBytes": 9901,
-      "brotliBytes": 8354
+      "bytes": 38350,
+      "gzipBytes": 9905,
+      "brotliBytes": 8363
     },
     {
       "path": "managed-print-guide/index.html",
       "type": "html",
-      "bytes": 84327,
-      "gzipBytes": 20660,
-      "brotliBytes": 15893
+      "bytes": 84335,
+      "gzipBytes": 20665,
+      "brotliBytes": 15901
     },
     {
       "path": "manifest.json",
@@ -1918,485 +2005,492 @@
     {
       "path": "microsoft-365-hereford/index.html",
       "type": "html",
-      "bytes": 46088,
-      "gzipBytes": 12613,
-      "brotliBytes": 10130
+      "bytes": 46138,
+      "gzipBytes": 12621,
+      "brotliBytes": 10143
     },
     {
       "path": "microsoft-365-herefordshire/index.html",
       "type": "html",
-      "bytes": 45129,
-      "gzipBytes": 12154,
+      "bytes": 45174,
+      "gzipBytes": 12158,
       "brotliBytes": 9910
     },
     {
       "path": "microsoft-365-kidderminster/index.html",
       "type": "html",
-      "bytes": 46143,
-      "gzipBytes": 12606,
-      "brotliBytes": 10140
+      "bytes": 46151,
+      "gzipBytes": 12610,
+      "brotliBytes": 10131
     },
     {
       "path": "microsoft-365-plans-compared/index.html",
       "type": "html",
-      "bytes": 94693,
-      "gzipBytes": 20695,
-      "brotliBytes": 16197
+      "bytes": 97618,
+      "gzipBytes": 20929,
+      "brotliBytes": 16387
     },
     {
       "path": "microsoft-365-powys/index.html",
       "type": "html",
-      "bytes": 44928,
-      "gzipBytes": 12171,
-      "brotliBytes": 9907
+      "bytes": 44936,
+      "gzipBytes": 12175,
+      "brotliBytes": 9928
     },
     {
       "path": "microsoft-365-shrewsbury/index.html",
       "type": "html",
-      "bytes": 45783,
-      "gzipBytes": 12417,
-      "brotliBytes": 10021
+      "bytes": 45791,
+      "gzipBytes": 12420,
+      "brotliBytes": 10049
     },
     {
       "path": "microsoft-365-shropshire/index.html",
       "type": "html",
-      "bytes": 44787,
-      "gzipBytes": 12119,
-      "brotliBytes": 9847
+      "bytes": 44795,
+      "gzipBytes": 12122,
+      "brotliBytes": 9843
     },
     {
       "path": "microsoft-365-telford/index.html",
       "type": "html",
-      "bytes": 45829,
-      "gzipBytes": 12441,
-      "brotliBytes": 9998
+      "bytes": 45837,
+      "gzipBytes": 12444,
+      "brotliBytes": 10009
     },
     {
       "path": "microsoft-365-worcester/index.html",
       "type": "html",
-      "bytes": 45984,
-      "gzipBytes": 12547,
-      "brotliBytes": 10068
+      "bytes": 45992,
+      "gzipBytes": 12551,
+      "brotliBytes": 10109
     },
     {
       "path": "microsoft-365-worcestershire/index.html",
       "type": "html",
-      "bytes": 44707,
-      "gzipBytes": 12049,
-      "brotliBytes": 9822
+      "bytes": 44715,
+      "gzipBytes": 12051,
+      "brotliBytes": 9839
     },
     {
       "path": "microsoft-business-premium/index.html",
       "type": "html",
-      "bytes": 49766,
-      "gzipBytes": 11968,
+      "bytes": 49837,
+      "gzipBytes": 12008,
       "brotliBytes": 10086
     },
     {
       "path": "new-business-it-setup/index.html",
       "type": "html",
-      "bytes": 84993,
-      "gzipBytes": 20096,
-      "brotliBytes": 15670
+      "bytes": 87755,
+      "gzipBytes": 20270,
+      "brotliBytes": 15785
     },
     {
       "path": "office-move-it/index.html",
       "type": "html",
-      "bytes": 81059,
-      "gzipBytes": 18441,
-      "brotliBytes": 14503
+      "bytes": 83821,
+      "gzipBytes": 18600,
+      "brotliBytes": 14609
     },
     {
       "path": "office-wifi-problems/index.html",
       "type": "html",
-      "bytes": 83926,
-      "gzipBytes": 19696,
-      "brotliBytes": 15339
+      "bytes": 86688,
+      "gzipBytes": 19901,
+      "brotliBytes": 15480
     },
     {
       "path": "onboarding/index.html",
       "type": "html",
-      "bytes": 50783,
-      "gzipBytes": 12418,
-      "brotliBytes": 10408
+      "bytes": 50791,
+      "gzipBytes": 12422,
+      "brotliBytes": 10403
     },
     {
       "path": "pricing/index.html",
       "type": "html",
-      "bytes": 68080,
-      "gzipBytes": 16244,
-      "brotliBytes": 13674
+      "bytes": 69507,
+      "gzipBytes": 16582,
+      "brotliBytes": 13939
     },
     {
       "path": "privacy-policy/index.html",
       "type": "html",
-      "bytes": 33837,
-      "gzipBytes": 9395,
-      "brotliBytes": 7866
+      "bytes": 34275,
+      "gzipBytes": 9584,
+      "brotliBytes": 8015
     },
     {
       "path": "ransomware-recovery/index.html",
       "type": "html",
-      "bytes": 81071,
-      "gzipBytes": 18430,
-      "brotliBytes": 14500
+      "bytes": 83833,
+      "gzipBytes": 18593,
+      "brotliBytes": 14633
     },
     {
       "path": "recruitment-privacy/index.html",
       "type": "html",
-      "bytes": 41741,
-      "gzipBytes": 12086,
-      "brotliBytes": 10093
+      "bytes": 41754,
+      "gzipBytes": 12096,
+      "brotliBytes": 10105
     },
     {
       "path": "refer/index.html",
       "type": "html",
-      "bytes": 41566,
-      "gzipBytes": 10506,
-      "brotliBytes": 8924
+      "bytes": 41574,
+      "gzipBytes": 10510,
+      "brotliBytes": 8916
     },
     {
       "path": "resources/index.html",
       "type": "html",
-      "bytes": 105050,
-      "gzipBytes": 19617,
-      "brotliBytes": 15811
+      "bytes": 105166,
+      "gzipBytes": 19652,
+      "brotliBytes": 15855
     },
     {
       "path": "server-end-of-life/index.html",
       "type": "html",
-      "bytes": 84284,
-      "gzipBytes": 19844,
-      "brotliBytes": 15480
+      "bytes": 87046,
+      "gzipBytes": 20036,
+      "brotliBytes": 15635
     },
     {
       "path": "service-standards/index.html",
       "type": "html",
-      "bytes": 44145,
-      "gzipBytes": 11306,
-      "brotliBytes": 9458
+      "bytes": 45012,
+      "gzipBytes": 11440,
+      "brotliBytes": 9581
     },
     {
       "path": "services/backup-disaster-recovery/index.html",
       "type": "html",
-      "bytes": 41006,
-      "gzipBytes": 11079,
-      "brotliBytes": 9376
+      "bytes": 41014,
+      "gzipBytes": 11082,
+      "brotliBytes": 9370
     },
     {
       "path": "services/cloud-phone-systems/index.html",
       "type": "html",
-      "bytes": 41313,
-      "gzipBytes": 11038,
-      "brotliBytes": 9344
+      "bytes": 41321,
+      "gzipBytes": 11040,
+      "brotliBytes": 9352
     },
     {
       "path": "services/cloud-solutions/index.html",
       "type": "html",
-      "bytes": 40815,
-      "gzipBytes": 10983,
-      "brotliBytes": 9252
+      "bytes": 40823,
+      "gzipBytes": 10986,
+      "brotliBytes": 9255
     },
     {
       "path": "services/cyber-essentials/index.html",
       "type": "html",
-      "bytes": 40904,
-      "gzipBytes": 10962,
-      "brotliBytes": 9265
+      "bytes": 42320,
+      "gzipBytes": 11382,
+      "brotliBytes": 9573
     },
     {
       "path": "services/cybersecurity/index.html",
       "type": "html",
-      "bytes": 41162,
-      "gzipBytes": 11131,
-      "brotliBytes": 9435
+      "bytes": 41660,
+      "gzipBytes": 11339,
+      "brotliBytes": 9577
     },
     {
       "path": "services/hardware-procurement/index.html",
       "type": "html",
-      "bytes": 41016,
-      "gzipBytes": 11077,
-      "brotliBytes": 9364
+      "bytes": 41024,
+      "gzipBytes": 11080,
+      "brotliBytes": 9360
     },
     {
       "path": "services/index.html",
       "type": "html",
-      "bytes": 41623,
-      "gzipBytes": 10922,
-      "brotliBytes": 9238
+      "bytes": 41629,
+      "gzipBytes": 10921,
+      "brotliBytes": 9231
     },
     {
       "path": "services/internet-connectivity/index.html",
       "type": "html",
-      "bytes": 41581,
-      "gzipBytes": 11094,
-      "brotliBytes": 9386
+      "bytes": 41589,
+      "gzipBytes": 11097,
+      "brotliBytes": 9377
     },
     {
       "path": "services/managed-it-support/index.html",
       "type": "html",
-      "bytes": 40813,
-      "gzipBytes": 10993,
-      "brotliBytes": 9295
+      "bytes": 40816,
+      "gzipBytes": 10969,
+      "brotliBytes": 9288
     },
     {
       "path": "services/managed-print/index.html",
       "type": "html",
-      "bytes": 41086,
-      "gzipBytes": 10994,
-      "brotliBytes": 9314
+      "bytes": 41094,
+      "gzipBytes": 10996,
+      "brotliBytes": 9329
     },
     {
       "path": "services/strategic-projects/index.html",
       "type": "html",
-      "bytes": 40651,
-      "gzipBytes": 10960,
-      "brotliBytes": 9254
+      "bytes": 40659,
+      "gzipBytes": 10963,
+      "brotliBytes": 9273
     },
     {
       "path": "services/structured-cabling/index.html",
       "type": "html",
-      "bytes": 41298,
-      "gzipBytes": 10956,
-      "brotliBytes": 9271
+      "bytes": 41306,
+      "gzipBytes": 10960,
+      "brotliBytes": 9279
     },
     {
       "path": "slow-computers/index.html",
       "type": "html",
-      "bytes": 82341,
-      "gzipBytes": 18777,
-      "brotliBytes": 14751
+      "bytes": 85103,
+      "gzipBytes": 18947,
+      "brotliBytes": 14847
     },
     {
       "path": "staff-clicking-phishing/index.html",
       "type": "html",
-      "bytes": 84617,
-      "gzipBytes": 19901,
-      "brotliBytes": 15549
+      "bytes": 87379,
+      "gzipBytes": 20063,
+      "brotliBytes": 15715
     },
     {
       "path": "sub-processors/index.html",
       "type": "html",
-      "bytes": 34440,
-      "gzipBytes": 9456,
-      "brotliBytes": 7930
+      "bytes": 34448,
+      "gzipBytes": 9461,
+      "brotliBytes": 7944
     },
     {
       "path": "support/index.html",
       "type": "html",
-      "bytes": 44393,
-      "gzipBytes": 11139,
-      "brotliBytes": 9348
+      "bytes": 44401,
+      "gzipBytes": 11141,
+      "brotliBytes": 9314
     },
     {
       "path": "support-upgrade/index.html",
       "type": "html",
-      "bytes": 34614,
-      "gzipBytes": 9291,
-      "brotliBytes": 7847
+      "bytes": 34622,
+      "gzipBytes": 9295,
+      "brotliBytes": 7811
     },
     {
       "path": "switch-it-provider/index.html",
       "type": "html",
-      "bytes": 80600,
-      "gzipBytes": 18374,
-      "brotliBytes": 14432
+      "bytes": 83362,
+      "gzipBytes": 18542,
+      "brotliBytes": 14574
     },
     {
       "path": "team/matt-morgan/index.html",
       "type": "html",
-      "bytes": 55899,
-      "gzipBytes": 11265,
-      "brotliBytes": 9432
+      "bytes": 55559,
+      "gzipBytes": 11257,
+      "brotliBytes": 9406
     },
     {
       "path": "team/sam-james/index.html",
       "type": "html",
-      "bytes": 124010,
-      "gzipBytes": 17099,
-      "brotliBytes": 13807
+      "bytes": 128073,
+      "gzipBytes": 17402,
+      "brotliBytes": 14005
     },
     {
       "path": "technology/admin-rights/index.html",
       "type": "html",
-      "bytes": 55278,
-      "gzipBytes": 14303,
-      "brotliBytes": 11716
+      "bytes": 55378,
+      "gzipBytes": 14328,
+      "brotliBytes": 11725
     },
     {
       "path": "technology/application-control/index.html",
       "type": "html",
-      "bytes": 54301,
-      "gzipBytes": 13993,
-      "brotliBytes": 11465
+      "bytes": 54401,
+      "gzipBytes": 14017,
+      "brotliBytes": 11481
     },
     {
       "path": "technology/business-networking/index.html",
       "type": "html",
-      "bytes": 51705,
-      "gzipBytes": 12842,
-      "brotliBytes": 10867
+      "bytes": 51805,
+      "gzipBytes": 12864,
+      "brotliBytes": 10888
     },
     {
       "path": "technology/cloud-vs-onpremise/index.html",
       "type": "html",
-      "bytes": 51535,
-      "gzipBytes": 12869,
-      "brotliBytes": 10880
+      "bytes": 51635,
+      "gzipBytes": 12893,
+      "brotliBytes": 10905
     },
     {
       "path": "technology/conditional-access/index.html",
       "type": "html",
-      "bytes": 51420,
-      "gzipBytes": 12829,
-      "brotliBytes": 10842
+      "bytes": 51345,
+      "gzipBytes": 12800,
+      "brotliBytes": 10819
     },
     {
       "path": "technology/edr-mdr/index.html",
       "type": "html",
-      "bytes": 56110,
-      "gzipBytes": 14699,
-      "brotliBytes": 11947
+      "bytes": 56210,
+      "gzipBytes": 14722,
+      "brotliBytes": 11973
     },
     {
       "path": "technology/email-authentication/index.html",
       "type": "html",
-      "bytes": 56561,
-      "gzipBytes": 14846,
-      "brotliBytes": 12163
+      "bytes": 56661,
+      "gzipBytes": 14871,
+      "brotliBytes": 12162
     },
     {
       "path": "technology/end-of-life/index.html",
       "type": "html",
-      "bytes": 51083,
-      "gzipBytes": 12722,
-      "brotliBytes": 10794
+      "bytes": 51183,
+      "gzipBytes": 12746,
+      "brotliBytes": 10803
     },
     {
       "path": "technology/index.html",
       "type": "html",
-      "bytes": 51681,
-      "gzipBytes": 12717,
-      "brotliBytes": 10712
+      "bytes": 51968,
+      "gzipBytes": 12791,
+      "brotliBytes": 10788
     },
     {
       "path": "technology/intune-autopilot/index.html",
       "type": "html",
-      "bytes": 50969,
-      "gzipBytes": 12661,
-      "brotliBytes": 10741
+      "bytes": 51069,
+      "gzipBytes": 12686,
+      "brotliBytes": 10750
     },
     {
       "path": "technology/itdr/index.html",
       "type": "html",
-      "bytes": 55807,
-      "gzipBytes": 14583,
-      "brotliBytes": 11841
+      "bytes": 55907,
+      "gzipBytes": 14608,
+      "brotliBytes": 11864
     },
     {
       "path": "technology/mfa/index.html",
       "type": "html",
-      "bytes": 50929,
-      "gzipBytes": 12622,
-      "brotliBytes": 10720
+      "bytes": 51311,
+      "gzipBytes": 12791,
+      "brotliBytes": 10827
     },
     {
       "path": "technology/ncsc/index.html",
       "type": "html",
-      "bytes": 51011,
-      "gzipBytes": 12627,
-      "brotliBytes": 10664
+      "bytes": 51111,
+      "gzipBytes": 12655,
+      "brotliBytes": 10686
+    },
+    {
+      "path": "technology/password-manager/index.html",
+      "type": "html",
+      "bytes": 63560,
+      "gzipBytes": 17160,
+      "brotliBytes": 13591
     },
     {
       "path": "technology/patching/index.html",
       "type": "html",
-      "bytes": 50897,
-      "gzipBytes": 12613,
-      "brotliBytes": 10710
+      "bytes": 50997,
+      "gzipBytes": 12641,
+      "brotliBytes": 10709
     },
     {
       "path": "technology/phishing/index.html",
       "type": "html",
-      "bytes": 50578,
-      "gzipBytes": 12603,
-      "brotliBytes": 10663
+      "bytes": 50678,
+      "gzipBytes": 12629,
+      "brotliBytes": 10688
     },
     {
       "path": "technology/rmm/index.html",
       "type": "html",
-      "bytes": 53903,
-      "gzipBytes": 13977,
-      "brotliBytes": 11519
+      "bytes": 54003,
+      "gzipBytes": 14002,
+      "brotliBytes": 11518
     },
     {
       "path": "technology/vpn/index.html",
       "type": "html",
-      "bytes": 72418,
-      "gzipBytes": 20238,
-      "brotliBytes": 15691
+      "bytes": 72518,
+      "gzipBytes": 20263,
+      "brotliBytes": 15713
     },
     {
       "path": "technology/zero-trust/index.html",
       "type": "html",
-      "bytes": 51021,
-      "gzipBytes": 12649,
-      "brotliBytes": 10709
+      "bytes": 51121,
+      "gzipBytes": 12672,
+      "brotliBytes": 10725
     },
     {
       "path": "technology-stack/index.html",
       "type": "html",
-      "bytes": 43729,
-      "gzipBytes": 11324,
-      "brotliBytes": 9477
+      "bytes": 44654,
+      "gzipBytes": 11576,
+      "brotliBytes": 9676
     },
     {
       "path": "terms-conditions/index.html",
       "type": "html",
-      "bytes": 35445,
-      "gzipBytes": 9374,
-      "brotliBytes": 7852
+      "bytes": 35453,
+      "gzipBytes": 9378,
+      "brotliBytes": 7861
     },
     {
       "path": "terms-of-business/index.html",
       "type": "html",
-      "bytes": 47489,
-      "gzipBytes": 14057,
-      "brotliBytes": 11665
+      "bytes": 47497,
+      "gzipBytes": 14063,
+      "brotliBytes": 11686
     },
     {
       "path": "terms-of-business/v1-0/index.html",
       "type": "html",
-      "bytes": 47628,
-      "gzipBytes": 14072,
-      "brotliBytes": 11675
+      "bytes": 47636,
+      "gzipBytes": 14077,
+      "brotliBytes": 11685
     },
     {
       "path": "upgrade-to-business-premium/index.html",
       "type": "html",
-      "bytes": 87632,
-      "gzipBytes": 21105,
-      "brotliBytes": 16289
+      "bytes": 87640,
+      "gzipBytes": 21112,
+      "brotliBytes": 16297
     },
     {
       "path": "why-trust-us/index.html",
       "type": "html",
-      "bytes": 65964,
-      "gzipBytes": 15174,
-      "brotliBytes": 12732
+      "bytes": 72966,
+      "gzipBytes": 16256,
+      "brotliBytes": 13566
     },
     {
       "path": "windows-10-end-of-life/index.html",
       "type": "html",
-      "bytes": 84870,
-      "gzipBytes": 19956,
-      "brotliBytes": 15594
+      "bytes": 87680,
+      "gzipBytes": 20150,
+      "brotliBytes": 15747
     }
   ],
   "totals": {
     "html": {
-      "bytes": 12508261,
-      "gzipBytes": 3154206,
-      "brotliBytes": 2603806
+      "bytes": 12731948,
+      "gzipBytes": 3200511,
+      "brotliBytes": 2641660
     },
     "css": {
       "bytes": 0,
@@ -2404,16 +2498,16 @@
       "brotliBytes": 0
     },
     "externalJavaScript": {
-      "bytes": 48780,
-      "gzipBytes": 21091,
-      "brotliBytes": 17950
+      "bytes": 63575,
+      "gzipBytes": 25444,
+      "brotliBytes": 21713
     },
     "inlineJavaScript": {
       "bytes": 0,
       "gzipBytes": 0,
       "brotliBytes": 0
     },
-    "structuredDataBytes": 888888,
+    "structuredDataBytes": 898596,
     "fonts": {
       "bytes": 118668,
       "gzipBytes": 118831,
@@ -2426,9 +2520,9 @@
   "routes": {
     "/about": {
       "html": {
-        "bytes": 53706,
-        "gzipBytes": 12696,
-        "brotliBytes": 10629
+        "bytes": 54232,
+        "gzipBytes": 12844,
+        "brotliBytes": 10727
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2438,9 +2532,9 @@
     },
     "/ai-acceptable-use-policy": {
       "html": {
-        "bytes": 70883,
-        "gzipBytes": 17558,
-        "brotliBytes": 14284
+        "bytes": 70891,
+        "gzipBytes": 17567,
+        "brotliBytes": 14300
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2450,9 +2544,9 @@
     },
     "/blog/back-to-school-device-refresh": {
       "html": {
-        "bytes": 47760,
-        "gzipBytes": 12547,
-        "brotliBytes": 10469
+        "bytes": 47806,
+        "gzipBytes": 12540,
+        "brotliBytes": 10473
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2462,9 +2556,9 @@
     },
     "/blog/backup-test-most-businesses-fail": {
       "html": {
-        "bytes": 49858,
-        "gzipBytes": 13234,
-        "brotliBytes": 11080
+        "bytes": 49904,
+        "gzipBytes": 13214,
+        "brotliBytes": 11065
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2474,9 +2568,9 @@
     },
     "/blog/bank-scam-call-one-time-code-trick": {
       "html": {
-        "bytes": 56590,
-        "gzipBytes": 15995,
-        "brotliBytes": 13318
+        "bytes": 56661,
+        "gzipBytes": 15994,
+        "brotliBytes": 13336
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2486,9 +2580,9 @@
     },
     "/blog/best-pc-for-cad-business-buying-guide": {
       "html": {
-        "bytes": 62774,
-        "gzipBytes": 18469,
-        "brotliBytes": 15438
+        "bytes": 62820,
+        "gzipBytes": 18468,
+        "brotliBytes": 15434
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2498,9 +2592,9 @@
     },
     "/blog/business-owners-rate-their-it-support": {
       "html": {
-        "bytes": 50130,
-        "gzipBytes": 13217,
-        "brotliBytes": 11064
+        "bytes": 50176,
+        "gzipBytes": 13195,
+        "brotliBytes": 11044
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2510,9 +2604,9 @@
     },
     "/blog/can-your-team-work-from-anywhere": {
       "html": {
-        "bytes": 49288,
-        "gzipBytes": 13112,
-        "brotliBytes": 10997
+        "bytes": 49334,
+        "gzipBytes": 13102,
+        "brotliBytes": 10973
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2522,9 +2616,9 @@
     },
     "/blog/christmas-2025-it-survival-guide": {
       "html": {
-        "bytes": 48135,
-        "gzipBytes": 12924,
-        "brotliBytes": 10817
+        "bytes": 48181,
+        "gzipBytes": 12912,
+        "brotliBytes": 10835
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2534,9 +2628,9 @@
     },
     "/blog/claude-in-microsoft-365-copilot": {
       "html": {
-        "bytes": 57888,
-        "gzipBytes": 16040,
-        "brotliBytes": 13410
+        "bytes": 57934,
+        "gzipBytes": 16025,
+        "brotliBytes": 13411
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2546,9 +2640,9 @@
     },
     "/blog/copilot-ai-small-business-guide": {
       "html": {
-        "bytes": 47986,
-        "gzipBytes": 12589,
-        "brotliBytes": 10526
+        "bytes": 48032,
+        "gzipBytes": 12583,
+        "brotliBytes": 10543
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2558,9 +2652,9 @@
     },
     "/blog/cyber-essentials-checklist-herefordshire": {
       "html": {
-        "bytes": 50598,
-        "gzipBytes": 13505,
-        "brotliBytes": 11219
+        "bytes": 50604,
+        "gzipBytes": 13467,
+        "brotliBytes": 11202
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2570,9 +2664,9 @@
     },
     "/blog/cyber-essentials-danzell-2026-changes": {
       "html": {
-        "bytes": 52838,
-        "gzipBytes": 14530,
-        "brotliBytes": 12092
+        "bytes": 52884,
+        "gzipBytes": 14503,
+        "brotliBytes": 12049
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2582,9 +2676,21 @@
     },
     "/blog/cyber-essentials-explained": {
       "html": {
-        "bytes": 48673,
-        "gzipBytes": 12916,
-        "brotliBytes": 10794
+        "bytes": 48750,
+        "gzipBytes": 12893,
+        "brotliBytes": 10778
+      },
+      "inlineJavaScript": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "brotliBytes": 0
+      }
+    },
+    "/blog/cyber-essentials-plus-what-it-proves": {
+      "html": {
+        "bytes": 49224,
+        "gzipBytes": 12931,
+        "brotliBytes": 10806
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2594,9 +2700,9 @@
     },
     "/blog/cyber-essentials-vs-plus": {
       "html": {
-        "bytes": 51260,
-        "gzipBytes": 13780,
-        "brotliBytes": 11471
+        "bytes": 51236,
+        "gzipBytes": 13727,
+        "brotliBytes": 11446
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2606,9 +2712,9 @@
     },
     "/blog/cybersecurity-awareness-month-october-2025": {
       "html": {
-        "bytes": 48076,
-        "gzipBytes": 12539,
-        "brotliBytes": 10456
+        "bytes": 48122,
+        "gzipBytes": 12521,
+        "brotliBytes": 10439
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2618,9 +2724,9 @@
     },
     "/blog/data-privacy-day-2026-ai-data": {
       "html": {
-        "bytes": 46969,
-        "gzipBytes": 12147,
-        "brotliBytes": 10175
+        "bytes": 47015,
+        "gzipBytes": 12122,
+        "brotliBytes": 10150
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2630,9 +2736,9 @@
     },
     "/blog/data-privacy-day-small-business-gdpr": {
       "html": {
-        "bytes": 48008,
-        "gzipBytes": 12577,
-        "brotliBytes": 10470
+        "bytes": 48054,
+        "gzipBytes": 12545,
+        "brotliBytes": 10436
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2642,9 +2748,9 @@
     },
     "/blog/edge-vs-chrome-which-browser-for-business": {
       "html": {
-        "bytes": 57442,
-        "gzipBytes": 16086,
-        "brotliBytes": 13419
+        "bytes": 57488,
+        "gzipBytes": 16079,
+        "brotliBytes": 13408
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2654,9 +2760,9 @@
     },
     "/blog/email-security-audit-local-businesses": {
       "html": {
-        "bytes": 47207,
-        "gzipBytes": 12325,
-        "brotliBytes": 10391
+        "bytes": 47253,
+        "gzipBytes": 12302,
+        "brotliBytes": 10393
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2666,9 +2772,9 @@
     },
     "/blog/holiday-cover-payment-fraud": {
       "html": {
-        "bytes": 50686,
-        "gzipBytes": 13734,
-        "brotliBytes": 11490
+        "bytes": 50732,
+        "gzipBytes": 13723,
+        "brotliBytes": 11484
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2678,9 +2784,9 @@
     },
     "/blog/how-to-choose-it-provider-shrewsbury": {
       "html": {
-        "bytes": 49177,
-        "gzipBytes": 13087,
-        "brotliBytes": 10928
+        "bytes": 49223,
+        "gzipBytes": 13070,
+        "brotliBytes": 10918
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2690,9 +2796,9 @@
     },
     "/blog/how-to-spot-phishing-emails": {
       "html": {
-        "bytes": 48517,
-        "gzipBytes": 12812,
-        "brotliBytes": 10732
+        "bytes": 48563,
+        "gzipBytes": 12786,
+        "brotliBytes": 10726
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2702,9 +2808,9 @@
     },
     "/blog": {
       "html": {
-        "bytes": 85944,
-        "gzipBytes": 17476,
-        "brotliBytes": 14518
+        "bytes": 87734,
+        "gzipBytes": 17723,
+        "brotliBytes": 14741
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2714,9 +2820,9 @@
     },
     "/blog/it-challenges-manufacturers-west-midlands": {
       "html": {
-        "bytes": 49605,
-        "gzipBytes": 13155,
-        "brotliBytes": 10896
+        "bytes": 49651,
+        "gzipBytes": 13130,
+        "brotliBytes": 10897
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2726,9 +2832,9 @@
     },
     "/blog/leavers-offboarding-it-checklist": {
       "html": {
-        "bytes": 53153,
-        "gzipBytes": 14682,
-        "brotliBytes": 12273
+        "bytes": 53199,
+        "gzipBytes": 14676,
+        "brotliBytes": 12292
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2738,9 +2844,9 @@
     },
     "/blog/microsoft-365-business-premium": {
       "html": {
-        "bytes": 45732,
-        "gzipBytes": 11904,
-        "brotliBytes": 10029
+        "bytes": 45778,
+        "gzipBytes": 11884,
+        "brotliBytes": 10025
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2750,9 +2856,21 @@
     },
     "/blog/microsoft-365-price-increase-2026": {
       "html": {
-        "bytes": 51832,
-        "gzipBytes": 14036,
-        "brotliBytes": 11817
+        "bytes": 51878,
+        "gzipBytes": 14033,
+        "brotliBytes": 11790
+      },
+      "inlineJavaScript": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "brotliBytes": 0
+      }
+    },
+    "/blog/microsoft-outlook-hotmail-dmarc-bounces": {
+      "html": {
+        "bytes": 49443,
+        "gzipBytes": 13214,
+        "brotliBytes": 11121
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2762,9 +2880,9 @@
     },
     "/blog/new-financial-year-it-priorities": {
       "html": {
-        "bytes": 46853,
-        "gzipBytes": 12310,
-        "brotliBytes": 10310
+        "bytes": 46899,
+        "gzipBytes": 12299,
+        "brotliBytes": 10307
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2774,9 +2892,9 @@
     },
     "/blog/new-year-it-budget-planning-guide": {
       "html": {
-        "bytes": 47687,
-        "gzipBytes": 12537,
-        "brotliBytes": 10489
+        "bytes": 47733,
+        "gzipBytes": 12543,
+        "brotliBytes": 10465
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2786,9 +2904,9 @@
     },
     "/blog/password-security-tips": {
       "html": {
-        "bytes": 45205,
-        "gzipBytes": 11712,
-        "brotliBytes": 9827
+        "bytes": 45334,
+        "gzipBytes": 11724,
+        "brotliBytes": 9852
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2798,9 +2916,9 @@
     },
     "/blog/personal-email-business-breach-case-study": {
       "html": {
-        "bytes": 52089,
-        "gzipBytes": 14018,
-        "brotliBytes": 11695
+        "bytes": 52135,
+        "gzipBytes": 13992,
+        "brotliBytes": 11718
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2810,9 +2928,9 @@
     },
     "/blog/qr-code-scams-quishing-business": {
       "html": {
-        "bytes": 47916,
-        "gzipBytes": 12677,
-        "brotliBytes": 10680
+        "bytes": 47980,
+        "gzipBytes": 12657,
+        "brotliBytes": 10648
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2822,9 +2940,9 @@
     },
     "/blog/ransomware-recovery-what-to-expect": {
       "html": {
-        "bytes": 50138,
-        "gzipBytes": 13349,
-        "brotliBytes": 11128
+        "bytes": 50184,
+        "gzipBytes": 13333,
+        "brotliBytes": 11133
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2834,9 +2952,9 @@
     },
     "/blog/remote-work-security-checklist": {
       "html": {
-        "bytes": 49935,
-        "gzipBytes": 13334,
-        "brotliBytes": 11191
+        "bytes": 49981,
+        "gzipBytes": 13317,
+        "brotliBytes": 11178
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2846,9 +2964,9 @@
     },
     "/blog/repeat-after-me-phone-scam": {
       "html": {
-        "bytes": 49756,
-        "gzipBytes": 13170,
-        "brotliBytes": 10928
+        "bytes": 49802,
+        "gzipBytes": 13151,
+        "brotliBytes": 10936
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2858,9 +2976,9 @@
     },
     "/blog/safer-internet-day-2026-deepfakes": {
       "html": {
-        "bytes": 46891,
-        "gzipBytes": 12219,
-        "brotliBytes": 10194
+        "bytes": 46937,
+        "gzipBytes": 12211,
+        "brotliBytes": 10164
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2870,9 +2988,9 @@
     },
     "/blog/safer-internet-day-small-business-security": {
       "html": {
-        "bytes": 47432,
-        "gzipBytes": 12404,
-        "brotliBytes": 10332
+        "bytes": 47478,
+        "gzipBytes": 12386,
+        "brotliBytes": 10348
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2882,9 +3000,9 @@
     },
     "/blog/signs-it-company-coasting-on-contract": {
       "html": {
-        "bytes": 49280,
-        "gzipBytes": 13158,
-        "brotliBytes": 11029
+        "bytes": 49326,
+        "gzipBytes": 13144,
+        "brotliBytes": 10999
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2894,9 +3012,9 @@
     },
     "/blog/staff-using-ai-at-work-company-data": {
       "html": {
-        "bytes": 53599,
-        "gzipBytes": 14914,
-        "brotliBytes": 12413
+        "bytes": 53663,
+        "gzipBytes": 14904,
+        "brotliBytes": 12418
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2906,9 +3024,9 @@
     },
     "/blog/summer-remote-work-security": {
       "html": {
-        "bytes": 48153,
-        "gzipBytes": 12650,
-        "brotliBytes": 10623
+        "bytes": 48199,
+        "gzipBytes": 12638,
+        "brotliBytes": 10590
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2918,9 +3036,9 @@
     },
     "/blog/that-repair-might-cost-you-thousands": {
       "html": {
-        "bytes": 49542,
-        "gzipBytes": 13210,
-        "brotliBytes": 11054
+        "bytes": 49588,
+        "gzipBytes": 13204,
+        "brotliBytes": 11036
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2930,9 +3048,9 @@
     },
     "/blog/vet-practice-wifi-security": {
       "html": {
-        "bytes": 46543,
-        "gzipBytes": 12117,
-        "brotliBytes": 10112
+        "bytes": 46589,
+        "gzipBytes": 12101,
+        "brotliBytes": 10078
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2942,9 +3060,9 @@
     },
     "/blog/what-printing-really-costs-your-business": {
       "html": {
-        "bytes": 53270,
-        "gzipBytes": 14607,
-        "brotliBytes": 12182
+        "bytes": 53316,
+        "gzipBytes": 14578,
+        "brotliBytes": 12175
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2954,9 +3072,9 @@
     },
     "/blog/where-are-my-files-sharepoint-solved": {
       "html": {
-        "bytes": 46720,
-        "gzipBytes": 12084,
-        "brotliBytes": 10120
+        "bytes": 46766,
+        "gzipBytes": 12079,
+        "brotliBytes": 10115
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2966,9 +3084,9 @@
     },
     "/blog/windows-10-end-of-life-guide": {
       "html": {
-        "bytes": 51542,
-        "gzipBytes": 14077,
-        "brotliBytes": 11776
+        "bytes": 51588,
+        "gzipBytes": 14062,
+        "brotliBytes": 11756
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2978,9 +3096,9 @@
     },
     "/blog/world-backup-day-2026-ransomware-reality": {
       "html": {
-        "bytes": 46835,
-        "gzipBytes": 12022,
-        "brotliBytes": 10059
+        "bytes": 46881,
+        "gzipBytes": 12008,
+        "brotliBytes": 10057
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -2990,9 +3108,9 @@
     },
     "/blog/world-backup-day-tested-backup-strategy": {
       "html": {
-        "bytes": 48383,
-        "gzipBytes": 12634,
-        "brotliBytes": 10553
+        "bytes": 48429,
+        "gzipBytes": 12626,
+        "brotliBytes": 10524
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3002,9 +3120,9 @@
     },
     "/blog/world-password-day-2025-passkeys": {
       "html": {
-        "bytes": 48644,
-        "gzipBytes": 12814,
-        "brotliBytes": 10693
+        "bytes": 48690,
+        "gzipBytes": 12795,
+        "brotliBytes": 10678
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3014,9 +3132,9 @@
     },
     "/blog/world-password-day-2026-post-password-era": {
       "html": {
-        "bytes": 46510,
-        "gzipBytes": 11948,
-        "brotliBytes": 10016
+        "bytes": 46556,
+        "gzipBytes": 11928,
+        "brotliBytes": 9968
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3026,9 +3144,9 @@
     },
     "/blog/would-your-staff-spot-this-fake-email": {
       "html": {
-        "bytes": 49304,
-        "gzipBytes": 13078,
-        "brotliBytes": 10927
+        "bytes": 49221,
+        "gzipBytes": 13013,
+        "brotliBytes": 10877
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3038,9 +3156,9 @@
     },
     "/blog/your-it-invoice-is-lying-to-you": {
       "html": {
-        "bytes": 48848,
-        "gzipBytes": 12887,
-        "brotliBytes": 10874
+        "bytes": 48894,
+        "gzipBytes": 12876,
+        "brotliBytes": 10860
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3050,9 +3168,9 @@
     },
     "/break-fix-vs-managed-it": {
       "html": {
-        "bytes": 89099,
-        "gzipBytes": 20356,
-        "brotliBytes": 15932
+        "bytes": 91861,
+        "gzipBytes": 20548,
+        "brotliBytes": 16083
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3062,9 +3180,9 @@
     },
     "/business-email-compromise": {
       "html": {
-        "bytes": 82170,
-        "gzipBytes": 18847,
-        "brotliBytes": 14834
+        "bytes": 84932,
+        "gzipBytes": 18997,
+        "brotliBytes": 14912
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3074,9 +3192,9 @@
     },
     "/careers": {
       "html": {
-        "bytes": 47066,
-        "gzipBytes": 11922,
-        "brotliBytes": 9940
+        "bytes": 41616,
+        "gzipBytes": 10554,
+        "brotliBytes": 8879
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3086,9 +3204,9 @@
     },
     "/case-studies/accountancy-cloud-migration": {
       "html": {
-        "bytes": 52322,
-        "gzipBytes": 12535,
-        "brotliBytes": 10460
+        "bytes": 52108,
+        "gzipBytes": 12443,
+        "brotliBytes": 10412
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3098,9 +3216,9 @@
     },
     "/case-studies/architects-hybrid-working": {
       "html": {
-        "bytes": 52349,
-        "gzipBytes": 12527,
-        "brotliBytes": 10456
+        "bytes": 52161,
+        "gzipBytes": 12449,
+        "brotliBytes": 10376
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3110,9 +3228,9 @@
     },
     "/case-studies/care-home-digital-transformation": {
       "html": {
-        "bytes": 52808,
-        "gzipBytes": 12653,
-        "brotliBytes": 10553
+        "bytes": 52563,
+        "gzipBytes": 12561,
+        "brotliBytes": 10487
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3122,9 +3240,9 @@
     },
     "/case-studies/charity-microsoft-savings": {
       "html": {
-        "bytes": 52349,
-        "gzipBytes": 12499,
-        "brotliBytes": 10416
+        "bytes": 52124,
+        "gzipBytes": 12407,
+        "brotliBytes": 10355
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3134,9 +3252,9 @@
     },
     "/case-studies/farm-estate-connectivity": {
       "html": {
-        "bytes": 52441,
-        "gzipBytes": 12546,
-        "brotliBytes": 10494
+        "bytes": 52222,
+        "gzipBytes": 12455,
+        "brotliBytes": 10426
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3146,9 +3264,9 @@
     },
     "/case-studies/food-production-uptime": {
       "html": {
-        "bytes": 52228,
-        "gzipBytes": 12487,
-        "brotliBytes": 10416
+        "bytes": 52347,
+        "gzipBytes": 12501,
+        "brotliBytes": 10425
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3158,9 +3276,9 @@
     },
     "/case-studies": {
       "html": {
-        "bytes": 68363,
-        "gzipBytes": 15577,
-        "brotliBytes": 13040
+        "bytes": 64483,
+        "gzipBytes": 14278,
+        "brotliBytes": 12026
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3170,9 +3288,9 @@
     },
     "/case-studies/legal-email-security": {
       "html": {
-        "bytes": 52420,
-        "gzipBytes": 12555,
-        "brotliBytes": 10432
+        "bytes": 52258,
+        "gzipBytes": 12481,
+        "brotliBytes": 10404
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3182,9 +3300,9 @@
     },
     "/case-studies/manufacturing-modernization": {
       "html": {
-        "bytes": 52552,
-        "gzipBytes": 12549,
-        "brotliBytes": 10500
+        "bytes": 52259,
+        "gzipBytes": 12427,
+        "brotliBytes": 10407
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3194,9 +3312,9 @@
     },
     "/case-studies/prep-school-safeguarding": {
       "html": {
-        "bytes": 52344,
-        "gzipBytes": 12499,
-        "brotliBytes": 10433
+        "bytes": 52117,
+        "gzipBytes": 12418,
+        "brotliBytes": 10391
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3206,9 +3324,9 @@
     },
     "/case-studies/renewable-energy-remote-monitoring": {
       "html": {
-        "bytes": 52425,
-        "gzipBytes": 12562,
-        "brotliBytes": 10513
+        "bytes": 52232,
+        "gzipBytes": 12478,
+        "brotliBytes": 10437
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3218,9 +3336,9 @@
     },
     "/case-studies/retail-logistics-upgrade": {
       "html": {
-        "bytes": 52414,
-        "gzipBytes": 12527,
-        "brotliBytes": 10454
+        "bytes": 52135,
+        "gzipBytes": 12404,
+        "brotliBytes": 10364
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3230,9 +3348,9 @@
     },
     "/case-studies/sharepoint-file-shortcuts-automation": {
       "html": {
-        "bytes": 52912,
-        "gzipBytes": 12739,
-        "brotliBytes": 10630
+        "bytes": 52758,
+        "gzipBytes": 12681,
+        "brotliBytes": 10591
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3242,9 +3360,9 @@
     },
     "/case-studies/veterinary-wifi-upgrade": {
       "html": {
-        "bytes": 52137,
-        "gzipBytes": 12423,
-        "brotliBytes": 10397
+        "bytes": 51885,
+        "gzipBytes": 12318,
+        "brotliBytes": 10298
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3254,9 +3372,9 @@
     },
     "/cloud-backup-necessity": {
       "html": {
-        "bytes": 107769,
-        "gzipBytes": 22049,
-        "brotliBytes": 16528
+        "bytes": 107777,
+        "gzipBytes": 22055,
+        "brotliBytes": 16512
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3266,9 +3384,9 @@
     },
     "/co-managed-it": {
       "html": {
-        "bytes": 48195,
-        "gzipBytes": 11421,
-        "brotliBytes": 9583
+        "bytes": 48203,
+        "gzipBytes": 11424,
+        "brotliBytes": 9565
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3278,9 +3396,9 @@
     },
     "/compare": {
       "html": {
-        "bytes": 56173,
-        "gzipBytes": 12167,
-        "brotliBytes": 10204
+        "bytes": 56181,
+        "gzipBytes": 12160,
+        "brotliBytes": 10200
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3290,9 +3408,9 @@
     },
     "/contact": {
       "html": {
-        "bytes": 40762,
-        "gzipBytes": 10451,
-        "brotliBytes": 8788
+        "bytes": 40792,
+        "gzipBytes": 10466,
+        "brotliBytes": 8783
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3302,9 +3420,9 @@
     },
     "/cookie-policy": {
       "html": {
-        "bytes": 37262,
-        "gzipBytes": 9776,
-        "brotliBytes": 8240
+        "bytes": 37270,
+        "gzipBytes": 9779,
+        "brotliBytes": 8232
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3314,9 +3432,9 @@
     },
     "/cyber-essentials-hereford": {
       "html": {
-        "bytes": 46526,
-        "gzipBytes": 12662,
-        "brotliBytes": 10198
+        "bytes": 46442,
+        "gzipBytes": 12657,
+        "brotliBytes": 10193
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3326,9 +3444,9 @@
     },
     "/cyber-essentials-herefordshire": {
       "html": {
-        "bytes": 45667,
-        "gzipBytes": 12439,
-        "brotliBytes": 10090
+        "bytes": 45494,
+        "gzipBytes": 12405,
+        "brotliBytes": 10085
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3338,9 +3456,9 @@
     },
     "/cyber-essentials-kidderminster": {
       "html": {
-        "bytes": 45951,
-        "gzipBytes": 12292,
-        "brotliBytes": 10005
+        "bytes": 45677,
+        "gzipBytes": 12247,
+        "brotliBytes": 10000
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3350,9 +3468,9 @@
     },
     "/cyber-essentials-powys": {
       "html": {
-        "bytes": 45173,
-        "gzipBytes": 12241,
-        "brotliBytes": 10046
+        "bytes": 45025,
+        "gzipBytes": 12227,
+        "brotliBytes": 10039
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3362,9 +3480,9 @@
     },
     "/cyber-essentials-shrewsbury": {
       "html": {
-        "bytes": 46535,
-        "gzipBytes": 12683,
-        "brotliBytes": 10258
+        "bytes": 46347,
+        "gzipBytes": 12676,
+        "brotliBytes": 10269
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3374,9 +3492,9 @@
     },
     "/cyber-essentials-shropshire": {
       "html": {
-        "bytes": 45673,
-        "gzipBytes": 12273,
-        "brotliBytes": 10010
+        "bytes": 45517,
+        "gzipBytes": 12249,
+        "brotliBytes": 10026
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3386,9 +3504,9 @@
     },
     "/cyber-essentials-telford": {
       "html": {
-        "bytes": 46453,
-        "gzipBytes": 12585,
-        "brotliBytes": 10184
+        "bytes": 46267,
+        "gzipBytes": 12538,
+        "brotliBytes": 10144
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3398,9 +3516,9 @@
     },
     "/cyber-essentials-worcester": {
       "html": {
-        "bytes": 46007,
-        "gzipBytes": 12354,
-        "brotliBytes": 10000
+        "bytes": 45810,
+        "gzipBytes": 12314,
+        "brotliBytes": 9976
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3410,9 +3528,9 @@
     },
     "/cyber-essentials-worcestershire": {
       "html": {
-        "bytes": 45894,
-        "gzipBytes": 12352,
-        "brotliBytes": 10101
+        "bytes": 45787,
+        "gzipBytes": 12357,
+        "brotliBytes": 10087
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3422,9 +3540,9 @@
     },
     "/data-breach-discovered": {
       "html": {
-        "bytes": 81856,
-        "gzipBytes": 18897,
-        "brotliBytes": 14679
+        "bytes": 84618,
+        "gzipBytes": 19071,
+        "brotliBytes": 14828
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3434,9 +3552,9 @@
     },
     "/dpa": {
       "html": {
-        "bytes": 48463,
-        "gzipBytes": 13875,
-        "brotliBytes": 11408
+        "bytes": 48471,
+        "gzipBytes": 13883,
+        "brotliBytes": 11413
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3446,9 +3564,9 @@
     },
     "/dpa/v1-0": {
       "html": {
-        "bytes": 48588,
-        "gzipBytes": 13890,
-        "brotliBytes": 11421
+        "bytes": 48596,
+        "gzipBytes": 13899,
+        "brotliBytes": 11417
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3458,9 +3576,9 @@
     },
     "/email-account-hacked": {
       "html": {
-        "bytes": 81786,
-        "gzipBytes": 18788,
-        "brotliBytes": 14759
+        "bytes": 84578,
+        "gzipBytes": 18992,
+        "brotliBytes": 14913
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3470,9 +3588,9 @@
     },
     "/email-security-check": {
       "html": {
-        "bytes": 55371,
-        "gzipBytes": 13255,
-        "brotliBytes": 11123
+        "bytes": 55379,
+        "gzipBytes": 13260,
+        "brotliBytes": 11116
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3482,9 +3600,9 @@
     },
     "/email-security-guide": {
       "html": {
-        "bytes": 76659,
-        "gzipBytes": 19461,
-        "brotliBytes": 16260
+        "bytes": 76667,
+        "gzipBytes": 19467,
+        "brotliBytes": 16253
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3494,9 +3612,9 @@
     },
     "/faq": {
       "html": {
-        "bytes": 82174,
-        "gzipBytes": 19695,
-        "brotliBytes": 14155
+        "bytes": 82438,
+        "gzipBytes": 19787,
+        "brotliBytes": 14138
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3506,9 +3624,9 @@
     },
     "/foundation-monitoring": {
       "html": {
-        "bytes": 46230,
-        "gzipBytes": 11054,
-        "brotliBytes": 9314
+        "bytes": 46238,
+        "gzipBytes": 11053,
+        "brotliBytes": 9337
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3518,9 +3636,9 @@
     },
     "/glossary": {
       "html": {
-        "bytes": 54561,
-        "gzipBytes": 12997,
-        "brotliBytes": 10880
+        "bytes": 54569,
+        "gzipBytes": 13004,
+        "brotliBytes": 10881
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3530,9 +3648,9 @@
     },
     "/guides/engineering": {
       "html": {
-        "bytes": 69389,
-        "gzipBytes": 16594,
-        "brotliBytes": 13776
+        "bytes": 69397,
+        "gzipBytes": 16593,
+        "brotliBytes": 13788
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3542,9 +3660,9 @@
     },
     "/guides/healthcare": {
       "html": {
-        "bytes": 68865,
-        "gzipBytes": 16086,
-        "brotliBytes": 13397
+        "bytes": 68873,
+        "gzipBytes": 16092,
+        "brotliBytes": 13405
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3554,9 +3672,9 @@
     },
     "/guides/legal": {
       "html": {
-        "bytes": 68997,
-        "gzipBytes": 16213,
-        "brotliBytes": 13487
+        "bytes": 69029,
+        "gzipBytes": 16224,
+        "brotliBytes": 13516
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3566,9 +3684,9 @@
     },
     "/guides/manufacturing": {
       "html": {
-        "bytes": 69153,
-        "gzipBytes": 16382,
-        "brotliBytes": 13608
+        "bytes": 69161,
+        "gzipBytes": 16387,
+        "brotliBytes": 13584
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3578,9 +3696,9 @@
     },
     "/guides/renewable-energy": {
       "html": {
-        "bytes": 69799,
-        "gzipBytes": 16535,
-        "brotliBytes": 13699
+        "bytes": 69807,
+        "gzipBytes": 16540,
+        "brotliBytes": 13727
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3590,9 +3708,9 @@
     },
     "/guides/retail-distribution": {
       "html": {
-        "bytes": 69452,
-        "gzipBytes": 16317,
-        "brotliBytes": 13535
+        "bytes": 69460,
+        "gzipBytes": 16319,
+        "brotliBytes": 13549
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3602,9 +3720,9 @@
     },
     "/guides/veterinary": {
       "html": {
-        "bytes": 69034,
-        "gzipBytes": 16104,
-        "brotliBytes": 13426
+        "bytes": 69042,
+        "gzipBytes": 16111,
+        "brotliBytes": 13441
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3614,9 +3732,9 @@
     },
     "/in-house-vs-outsourced-it": {
       "html": {
-        "bytes": 90719,
-        "gzipBytes": 20384,
-        "brotliBytes": 16004
+        "bytes": 93481,
+        "gzipBytes": 20544,
+        "brotliBytes": 16114
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3626,9 +3744,9 @@
     },
     "/": {
       "html": {
-        "bytes": 74245,
-        "gzipBytes": 17884,
-        "brotliBytes": 15066
+        "bytes": 75257,
+        "gzipBytes": 18075,
+        "brotliBytes": 15210
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3638,9 +3756,9 @@
     },
     "/industries/accountants": {
       "html": {
-        "bytes": 45581,
-        "gzipBytes": 11782,
-        "brotliBytes": 9861
+        "bytes": 45631,
+        "gzipBytes": 11839,
+        "brotliBytes": 9906
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3650,9 +3768,9 @@
     },
     "/industries/agriculture": {
       "html": {
-        "bytes": 46255,
-        "gzipBytes": 12130,
-        "brotliBytes": 10099
+        "bytes": 46263,
+        "gzipBytes": 12135,
+        "brotliBytes": 10118
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3662,9 +3780,9 @@
     },
     "/industries/charities": {
       "html": {
-        "bytes": 46024,
-        "gzipBytes": 11919,
-        "brotliBytes": 9894
+        "bytes": 46032,
+        "gzipBytes": 11926,
+        "brotliBytes": 9900
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3674,9 +3792,9 @@
     },
     "/industries/construction": {
       "html": {
-        "bytes": 44896,
-        "gzipBytes": 11470,
-        "brotliBytes": 9600
+        "bytes": 44904,
+        "gzipBytes": 11474,
+        "brotliBytes": 9582
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3686,9 +3804,9 @@
     },
     "/industries/education": {
       "html": {
-        "bytes": 46259,
-        "gzipBytes": 11970,
-        "brotliBytes": 9997
+        "bytes": 46267,
+        "gzipBytes": 11973,
+        "brotliBytes": 9983
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3698,9 +3816,9 @@
     },
     "/industries/estate-agents": {
       "html": {
-        "bytes": 44897,
-        "gzipBytes": 11565,
-        "brotliBytes": 9667
+        "bytes": 44905,
+        "gzipBytes": 11569,
+        "brotliBytes": 9659
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3710,9 +3828,9 @@
     },
     "/industries/financial-advisers": {
       "html": {
-        "bytes": 45173,
-        "gzipBytes": 11618,
-        "brotliBytes": 9690
+        "bytes": 45181,
+        "gzipBytes": 11623,
+        "brotliBytes": 9686
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3722,9 +3840,9 @@
     },
     "/industries/healthcare": {
       "html": {
-        "bytes": 46415,
-        "gzipBytes": 12047,
-        "brotliBytes": 9971
+        "bytes": 46439,
+        "gzipBytes": 12059,
+        "brotliBytes": 9988
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3734,9 +3852,9 @@
     },
     "/industries/hospitality": {
       "html": {
-        "bytes": 44880,
-        "gzipBytes": 11580,
-        "brotliBytes": 9668
+        "bytes": 44888,
+        "gzipBytes": 11586,
+        "brotliBytes": 9680
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3746,9 +3864,9 @@
     },
     "/industries": {
       "html": {
-        "bytes": 46925,
-        "gzipBytes": 11028,
-        "brotliBytes": 9198
+        "bytes": 46933,
+        "gzipBytes": 11033,
+        "brotliBytes": 9212
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3758,9 +3876,9 @@
     },
     "/industries/manufacturing": {
       "html": {
-        "bytes": 46460,
-        "gzipBytes": 12129,
-        "brotliBytes": 10094
+        "bytes": 46451,
+        "gzipBytes": 12127,
+        "brotliBytes": 10081
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3770,9 +3888,9 @@
     },
     "/industries/professional-services": {
       "html": {
-        "bytes": 46439,
-        "gzipBytes": 12059,
-        "brotliBytes": 10085
+        "bytes": 46447,
+        "gzipBytes": 12063,
+        "brotliBytes": 10090
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3782,9 +3900,9 @@
     },
     "/industries/recruitment": {
       "html": {
-        "bytes": 44938,
-        "gzipBytes": 11649,
-        "brotliBytes": 9724
+        "bytes": 44946,
+        "gzipBytes": 11655,
+        "brotliBytes": 9708
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3794,9 +3912,9 @@
     },
     "/industries/renewable-energy": {
       "html": {
-        "bytes": 44582,
-        "gzipBytes": 11366,
-        "brotliBytes": 9548
+        "bytes": 44590,
+        "gzipBytes": 11368,
+        "brotliBytes": 9558
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3806,9 +3924,9 @@
     },
     "/industries/retail-distribution": {
       "html": {
-        "bytes": 44433,
-        "gzipBytes": 11289,
-        "brotliBytes": 9480
+        "bytes": 44441,
+        "gzipBytes": 11293,
+        "brotliBytes": 9485
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3818,9 +3936,9 @@
     },
     "/industries/solicitors": {
       "html": {
-        "bytes": 45936,
-        "gzipBytes": 11853,
-        "brotliBytes": 9902
+        "bytes": 45921,
+        "gzipBytes": 11846,
+        "brotliBytes": 9921
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3830,9 +3948,9 @@
     },
     "/industries/veterinary": {
       "html": {
-        "bytes": 44650,
-        "gzipBytes": 11335,
-        "brotliBytes": 9533
+        "bytes": 44658,
+        "gzipBytes": 11338,
+        "brotliBytes": 9512
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3842,9 +3960,9 @@
     },
     "/it-health-check": {
       "html": {
-        "bytes": 46273,
-        "gzipBytes": 11383,
-        "brotliBytes": 9568
+        "bytes": 46281,
+        "gzipBytes": 11386,
+        "brotliBytes": 9594
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3854,9 +3972,9 @@
     },
     "/it-provider-not-responding": {
       "html": {
-        "bytes": 84503,
-        "gzipBytes": 19804,
-        "brotliBytes": 15589
+        "bytes": 87265,
+        "gzipBytes": 20016,
+        "brotliBytes": 15683
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3866,9 +3984,9 @@
     },
     "/it-security-audit": {
       "html": {
-        "bytes": 80582,
-        "gzipBytes": 18378,
-        "brotliBytes": 14419
+        "bytes": 83344,
+        "gzipBytes": 18555,
+        "brotliBytes": 14527
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3878,9 +3996,9 @@
     },
     "/it-support-hereford": {
       "html": {
-        "bytes": 46156,
-        "gzipBytes": 12461,
-        "brotliBytes": 10027
+        "bytes": 46149,
+        "gzipBytes": 12415,
+        "brotliBytes": 10038
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3890,9 +4008,9 @@
     },
     "/it-support-herefordshire": {
       "html": {
-        "bytes": 45005,
+        "bytes": 45072,
         "gzipBytes": 11950,
-        "brotliBytes": 9794
+        "brotliBytes": 9767
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3902,9 +4020,9 @@
     },
     "/it-support-kidderminster": {
       "html": {
-        "bytes": 45942,
-        "gzipBytes": 12301,
-        "brotliBytes": 10009
+        "bytes": 45832,
+        "gzipBytes": 12253,
+        "brotliBytes": 10052
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3914,9 +4032,9 @@
     },
     "/it-support-ludlow": {
       "html": {
-        "bytes": 46617,
-        "gzipBytes": 12592,
-        "brotliBytes": 10129
+        "bytes": 46521,
+        "gzipBytes": 12581,
+        "brotliBytes": 10135
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3926,9 +4044,9 @@
     },
     "/it-support-powys": {
       "html": {
-        "bytes": 44827,
-        "gzipBytes": 12184,
-        "brotliBytes": 9906
+        "bytes": 44835,
+        "gzipBytes": 12189,
+        "brotliBytes": 9894
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3938,9 +4056,9 @@
     },
     "/it-support-shrewsbury": {
       "html": {
-        "bytes": 45597,
-        "gzipBytes": 12311,
-        "brotliBytes": 9884
+        "bytes": 45605,
+        "gzipBytes": 12313,
+        "brotliBytes": 9888
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3950,9 +4068,9 @@
     },
     "/it-support-shropshire": {
       "html": {
-        "bytes": 45214,
-        "gzipBytes": 12066,
-        "brotliBytes": 9855
+        "bytes": 45222,
+        "gzipBytes": 12069,
+        "brotliBytes": 9861
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3962,9 +4080,9 @@
     },
     "/it-support-telford": {
       "html": {
-        "bytes": 46172,
-        "gzipBytes": 12324,
-        "brotliBytes": 9949
+        "bytes": 46180,
+        "gzipBytes": 12326,
+        "brotliBytes": 9950
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3974,9 +4092,9 @@
     },
     "/it-support-worcester": {
       "html": {
-        "bytes": 45890,
-        "gzipBytes": 12397,
-        "brotliBytes": 9937
+        "bytes": 45780,
+        "gzipBytes": 12352,
+        "brotliBytes": 9903
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3986,9 +4104,9 @@
     },
     "/it-support-worcestershire": {
       "html": {
-        "bytes": 44570,
-        "gzipBytes": 11825,
-        "brotliBytes": 9692
+        "bytes": 44578,
+        "gzipBytes": 11827,
+        "brotliBytes": 9695
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -3998,9 +4116,9 @@
     },
     "/laptop-stolen-lost": {
       "html": {
-        "bytes": 81889,
-        "gzipBytes": 18843,
-        "brotliBytes": 14709
+        "bytes": 84651,
+        "gzipBytes": 19028,
+        "brotliBytes": 14843
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4010,9 +4128,9 @@
     },
     "/locations/bewdley": {
       "html": {
-        "bytes": 38183,
-        "gzipBytes": 10002,
-        "brotliBytes": 8415
+        "bytes": 38201,
+        "gzipBytes": 10009,
+        "brotliBytes": 8404
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4022,9 +4140,9 @@
     },
     "/locations/brecon": {
       "html": {
-        "bytes": 36911,
-        "gzipBytes": 9616,
-        "brotliBytes": 8111
+        "bytes": 36919,
+        "gzipBytes": 9619,
+        "brotliBytes": 8124
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4034,9 +4152,9 @@
     },
     "/locations/bridgnorth": {
       "html": {
-        "bytes": 38302,
-        "gzipBytes": 9939,
-        "brotliBytes": 8381
+        "bytes": 38320,
+        "gzipBytes": 9948,
+        "brotliBytes": 8389
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4046,9 +4164,9 @@
     },
     "/locations/bromsgrove": {
       "html": {
-        "bytes": 37102,
-        "gzipBytes": 9615,
-        "brotliBytes": 8109
+        "bytes": 37110,
+        "gzipBytes": 9619,
+        "brotliBytes": 8115
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4058,9 +4176,9 @@
     },
     "/locations/bromyard": {
       "html": {
-        "bytes": 36905,
-        "gzipBytes": 9567,
-        "brotliBytes": 8069
+        "bytes": 36913,
+        "gzipBytes": 9572,
+        "brotliBytes": 8067
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4070,9 +4188,9 @@
     },
     "/locations/builth-wells": {
       "html": {
-        "bytes": 37021,
-        "gzipBytes": 9579,
-        "brotliBytes": 8081
+        "bytes": 37029,
+        "gzipBytes": 9584,
+        "brotliBytes": 8093
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4082,9 +4200,9 @@
     },
     "/locations/church-stretton": {
       "html": {
-        "bytes": 37147,
-        "gzipBytes": 9667,
-        "brotliBytes": 8160
+        "bytes": 37155,
+        "gzipBytes": 9671,
+        "brotliBytes": 8156
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4094,9 +4212,9 @@
     },
     "/locations/craven-arms": {
       "html": {
-        "bytes": 37160,
-        "gzipBytes": 9691,
-        "brotliBytes": 8168
+        "bytes": 37168,
+        "gzipBytes": 9695,
+        "brotliBytes": 8158
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4106,9 +4224,9 @@
     },
     "/locations/droitwich": {
       "html": {
-        "bytes": 37012,
-        "gzipBytes": 9596,
-        "brotliBytes": 8116
+        "bytes": 37020,
+        "gzipBytes": 9599,
+        "brotliBytes": 8101
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4118,9 +4236,9 @@
     },
     "/locations/evesham": {
       "html": {
-        "bytes": 36739,
-        "gzipBytes": 9493,
-        "brotliBytes": 8039
+        "bytes": 36747,
+        "gzipBytes": 9497,
+        "brotliBytes": 8054
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4130,9 +4248,9 @@
     },
     "/locations/hay-on-wye": {
       "html": {
-        "bytes": 36867,
-        "gzipBytes": 9563,
-        "brotliBytes": 8080
+        "bytes": 36875,
+        "gzipBytes": 9567,
+        "brotliBytes": 8078
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4142,9 +4260,9 @@
     },
     "/locations/hereford": {
       "html": {
-        "bytes": 39258,
+        "bytes": 39276,
         "gzipBytes": 10300,
-        "brotliBytes": 8671
+        "brotliBytes": 8682
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4154,9 +4272,9 @@
     },
     "/locations/herefordshire": {
       "html": {
-        "bytes": 38111,
-        "gzipBytes": 9874,
-        "brotliBytes": 8317
+        "bytes": 38119,
+        "gzipBytes": 9878,
+        "brotliBytes": 8337
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4166,9 +4284,9 @@
     },
     "/locations/kidderminster": {
       "html": {
-        "bytes": 39808,
-        "gzipBytes": 10422,
-        "brotliBytes": 8799
+        "bytes": 39712,
+        "gzipBytes": 10389,
+        "brotliBytes": 8754
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4178,9 +4296,9 @@
     },
     "/locations/kington": {
       "html": {
-        "bytes": 37011,
-        "gzipBytes": 9605,
-        "brotliBytes": 8108
+        "bytes": 37019,
+        "gzipBytes": 9609,
+        "brotliBytes": 8110
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4190,9 +4308,9 @@
     },
     "/locations/knighton": {
       "html": {
-        "bytes": 36638,
-        "gzipBytes": 9501,
-        "brotliBytes": 8028
+        "bytes": 36646,
+        "gzipBytes": 9506,
+        "brotliBytes": 8035
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4202,9 +4320,9 @@
     },
     "/locations/ledbury": {
       "html": {
-        "bytes": 38195,
-        "gzipBytes": 9979,
-        "brotliBytes": 8407
+        "bytes": 38213,
+        "gzipBytes": 9983,
+        "brotliBytes": 8401
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4214,9 +4332,9 @@
     },
     "/locations/leominster": {
       "html": {
-        "bytes": 37187,
-        "gzipBytes": 9663,
-        "brotliBytes": 8161
+        "bytes": 37195,
+        "gzipBytes": 9666,
+        "brotliBytes": 8160
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4226,9 +4344,9 @@
     },
     "/locations/llandrindod-wells": {
       "html": {
-        "bytes": 37112,
-        "gzipBytes": 9586,
-        "brotliBytes": 8094
+        "bytes": 37120,
+        "gzipBytes": 9590,
+        "brotliBytes": 8085
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4238,9 +4356,9 @@
     },
     "/locations/ludlow": {
       "html": {
-        "bytes": 41083,
-        "gzipBytes": 11139,
-        "brotliBytes": 9379
+        "bytes": 40911,
+        "gzipBytes": 11092,
+        "brotliBytes": 9358
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4250,9 +4368,9 @@
     },
     "/locations/machynlleth": {
       "html": {
-        "bytes": 36783,
-        "gzipBytes": 9567,
-        "brotliBytes": 8075
+        "bytes": 36791,
+        "gzipBytes": 9571,
+        "brotliBytes": 8077
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4262,9 +4380,9 @@
     },
     "/locations/malvern": {
       "html": {
-        "bytes": 38243,
-        "gzipBytes": 9992,
-        "brotliBytes": 8411
+        "bytes": 38275,
+        "gzipBytes": 10004,
+        "brotliBytes": 8430
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4274,9 +4392,9 @@
     },
     "/locations/market-drayton": {
       "html": {
-        "bytes": 37080,
-        "gzipBytes": 9549,
-        "brotliBytes": 8055
+        "bytes": 37088,
+        "gzipBytes": 9553,
+        "brotliBytes": 8063
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4286,9 +4404,9 @@
     },
     "/locations/montgomery": {
       "html": {
-        "bytes": 36765,
-        "gzipBytes": 9541,
-        "brotliBytes": 8032
+        "bytes": 36773,
+        "gzipBytes": 9544,
+        "brotliBytes": 8046
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4298,9 +4416,9 @@
     },
     "/locations/much-wenlock": {
       "html": {
-        "bytes": 36811,
-        "gzipBytes": 9513,
-        "brotliBytes": 8027
+        "bytes": 36819,
+        "gzipBytes": 9517,
+        "brotliBytes": 8048
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4310,9 +4428,9 @@
     },
     "/locations/newtown": {
       "html": {
-        "bytes": 36971,
-        "gzipBytes": 9573,
-        "brotliBytes": 8099
+        "bytes": 36979,
+        "gzipBytes": 9577,
+        "brotliBytes": 8089
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4322,9 +4440,9 @@
     },
     "/locations/oswestry": {
       "html": {
-        "bytes": 37016,
-        "gzipBytes": 9590,
-        "brotliBytes": 8077
+        "bytes": 37024,
+        "gzipBytes": 9594,
+        "brotliBytes": 8092
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4334,9 +4452,9 @@
     },
     "/locations/pembridge": {
       "html": {
-        "bytes": 36768,
-        "gzipBytes": 9533,
-        "brotliBytes": 8052
+        "bytes": 36776,
+        "gzipBytes": 9537,
+        "brotliBytes": 8077
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4346,9 +4464,9 @@
     },
     "/locations/pershore": {
       "html": {
-        "bytes": 36709,
-        "gzipBytes": 9480,
-        "brotliBytes": 8023
+        "bytes": 36717,
+        "gzipBytes": 9485,
+        "brotliBytes": 8035
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4358,9 +4476,9 @@
     },
     "/locations/powys": {
       "html": {
-        "bytes": 38058,
-        "gzipBytes": 9982,
-        "brotliBytes": 8416
+        "bytes": 38066,
+        "gzipBytes": 9985,
+        "brotliBytes": 8422
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4370,9 +4488,9 @@
     },
     "/locations/redditch": {
       "html": {
-        "bytes": 36937,
-        "gzipBytes": 9542,
-        "brotliBytes": 8060
+        "bytes": 36945,
+        "gzipBytes": 9547,
+        "brotliBytes": 8059
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4382,9 +4500,9 @@
     },
     "/locations/ross-on-wye": {
       "html": {
-        "bytes": 38216,
-        "gzipBytes": 9940,
-        "brotliBytes": 8385
+        "bytes": 38234,
+        "gzipBytes": 9946,
+        "brotliBytes": 8388
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4394,9 +4512,9 @@
     },
     "/locations/shrewsbury": {
       "html": {
-        "bytes": 39489,
-        "gzipBytes": 10364,
-        "brotliBytes": 8743
+        "bytes": 39509,
+        "gzipBytes": 10369,
+        "brotliBytes": 8753
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4406,9 +4524,9 @@
     },
     "/locations/shropshire": {
       "html": {
-        "bytes": 38334,
-        "gzipBytes": 9973,
-        "brotliBytes": 8405
+        "bytes": 38342,
+        "gzipBytes": 9977,
+        "brotliBytes": 8412
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4418,9 +4536,9 @@
     },
     "/locations/telford": {
       "html": {
-        "bytes": 39324,
-        "gzipBytes": 10334,
-        "brotliBytes": 8714
+        "bytes": 39356,
+        "gzipBytes": 10340,
+        "brotliBytes": 8705
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4430,9 +4548,9 @@
     },
     "/locations/tenbury-wells": {
       "html": {
-        "bytes": 38281,
-        "gzipBytes": 9950,
-        "brotliBytes": 8390
+        "bytes": 38289,
+        "gzipBytes": 9955,
+        "brotliBytes": 8407
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4442,9 +4560,9 @@
     },
     "/locations/upton-upon-severn": {
       "html": {
-        "bytes": 36890,
-        "gzipBytes": 9515,
-        "brotliBytes": 8052
+        "bytes": 36898,
+        "gzipBytes": 9519,
+        "brotliBytes": 8051
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4454,9 +4572,9 @@
     },
     "/locations/welshpool": {
       "html": {
-        "bytes": 37017,
-        "gzipBytes": 9583,
-        "brotliBytes": 8105
+        "bytes": 37025,
+        "gzipBytes": 9587,
+        "brotliBytes": 8108
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4466,9 +4584,9 @@
     },
     "/locations/weobley": {
       "html": {
-        "bytes": 36851,
-        "gzipBytes": 9556,
-        "brotliBytes": 8051
+        "bytes": 36859,
+        "gzipBytes": 9560,
+        "brotliBytes": 8054
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4478,9 +4596,9 @@
     },
     "/locations/whitchurch": {
       "html": {
-        "bytes": 37052,
-        "gzipBytes": 9591,
-        "brotliBytes": 8080
+        "bytes": 37060,
+        "gzipBytes": 9597,
+        "brotliBytes": 8086
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4490,9 +4608,9 @@
     },
     "/locations/worcester": {
       "html": {
-        "bytes": 40177,
-        "gzipBytes": 10606,
-        "brotliBytes": 8927
+        "bytes": 40081,
+        "gzipBytes": 10571,
+        "brotliBytes": 8895
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4502,9 +4620,9 @@
     },
     "/locations/worcestershire": {
       "html": {
-        "bytes": 38342,
-        "gzipBytes": 9901,
-        "brotliBytes": 8354
+        "bytes": 38350,
+        "gzipBytes": 9905,
+        "brotliBytes": 8363
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4514,9 +4632,9 @@
     },
     "/managed-print-guide": {
       "html": {
-        "bytes": 84327,
-        "gzipBytes": 20660,
-        "brotliBytes": 15893
+        "bytes": 84335,
+        "gzipBytes": 20665,
+        "brotliBytes": 15901
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4526,9 +4644,9 @@
     },
     "/microsoft-365-hereford": {
       "html": {
-        "bytes": 46088,
-        "gzipBytes": 12613,
-        "brotliBytes": 10130
+        "bytes": 46138,
+        "gzipBytes": 12621,
+        "brotliBytes": 10143
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4538,8 +4656,8 @@
     },
     "/microsoft-365-herefordshire": {
       "html": {
-        "bytes": 45129,
-        "gzipBytes": 12154,
+        "bytes": 45174,
+        "gzipBytes": 12158,
         "brotliBytes": 9910
       },
       "inlineJavaScript": {
@@ -4550,9 +4668,9 @@
     },
     "/microsoft-365-kidderminster": {
       "html": {
-        "bytes": 46143,
-        "gzipBytes": 12606,
-        "brotliBytes": 10140
+        "bytes": 46151,
+        "gzipBytes": 12610,
+        "brotliBytes": 10131
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4562,9 +4680,9 @@
     },
     "/microsoft-365-plans-compared": {
       "html": {
-        "bytes": 94693,
-        "gzipBytes": 20695,
-        "brotliBytes": 16197
+        "bytes": 97618,
+        "gzipBytes": 20929,
+        "brotliBytes": 16387
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4574,9 +4692,9 @@
     },
     "/microsoft-365-powys": {
       "html": {
-        "bytes": 44928,
-        "gzipBytes": 12171,
-        "brotliBytes": 9907
+        "bytes": 44936,
+        "gzipBytes": 12175,
+        "brotliBytes": 9928
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4586,9 +4704,9 @@
     },
     "/microsoft-365-shrewsbury": {
       "html": {
-        "bytes": 45783,
-        "gzipBytes": 12417,
-        "brotliBytes": 10021
+        "bytes": 45791,
+        "gzipBytes": 12420,
+        "brotliBytes": 10049
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4598,9 +4716,9 @@
     },
     "/microsoft-365-shropshire": {
       "html": {
-        "bytes": 44787,
-        "gzipBytes": 12119,
-        "brotliBytes": 9847
+        "bytes": 44795,
+        "gzipBytes": 12122,
+        "brotliBytes": 9843
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4610,9 +4728,9 @@
     },
     "/microsoft-365-telford": {
       "html": {
-        "bytes": 45829,
-        "gzipBytes": 12441,
-        "brotliBytes": 9998
+        "bytes": 45837,
+        "gzipBytes": 12444,
+        "brotliBytes": 10009
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4622,9 +4740,9 @@
     },
     "/microsoft-365-worcester": {
       "html": {
-        "bytes": 45984,
-        "gzipBytes": 12547,
-        "brotliBytes": 10068
+        "bytes": 45992,
+        "gzipBytes": 12551,
+        "brotliBytes": 10109
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4634,9 +4752,9 @@
     },
     "/microsoft-365-worcestershire": {
       "html": {
-        "bytes": 44707,
-        "gzipBytes": 12049,
-        "brotliBytes": 9822
+        "bytes": 44715,
+        "gzipBytes": 12051,
+        "brotliBytes": 9839
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4646,8 +4764,8 @@
     },
     "/microsoft-business-premium": {
       "html": {
-        "bytes": 49766,
-        "gzipBytes": 11968,
+        "bytes": 49837,
+        "gzipBytes": 12008,
         "brotliBytes": 10086
       },
       "inlineJavaScript": {
@@ -4658,9 +4776,9 @@
     },
     "/new-business-it-setup": {
       "html": {
-        "bytes": 84993,
-        "gzipBytes": 20096,
-        "brotliBytes": 15670
+        "bytes": 87755,
+        "gzipBytes": 20270,
+        "brotliBytes": 15785
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4670,9 +4788,9 @@
     },
     "/office-move-it": {
       "html": {
-        "bytes": 81059,
-        "gzipBytes": 18441,
-        "brotliBytes": 14503
+        "bytes": 83821,
+        "gzipBytes": 18600,
+        "brotliBytes": 14609
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4682,9 +4800,9 @@
     },
     "/office-wifi-problems": {
       "html": {
-        "bytes": 83926,
-        "gzipBytes": 19696,
-        "brotliBytes": 15339
+        "bytes": 86688,
+        "gzipBytes": 19901,
+        "brotliBytes": 15480
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4694,9 +4812,9 @@
     },
     "/onboarding": {
       "html": {
-        "bytes": 50783,
-        "gzipBytes": 12418,
-        "brotliBytes": 10408
+        "bytes": 50791,
+        "gzipBytes": 12422,
+        "brotliBytes": 10403
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4706,9 +4824,9 @@
     },
     "/pricing": {
       "html": {
-        "bytes": 68080,
-        "gzipBytes": 16244,
-        "brotliBytes": 13674
+        "bytes": 69507,
+        "gzipBytes": 16582,
+        "brotliBytes": 13939
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4718,9 +4836,9 @@
     },
     "/privacy-policy": {
       "html": {
-        "bytes": 33837,
-        "gzipBytes": 9395,
-        "brotliBytes": 7866
+        "bytes": 34275,
+        "gzipBytes": 9584,
+        "brotliBytes": 8015
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4730,9 +4848,9 @@
     },
     "/ransomware-recovery": {
       "html": {
-        "bytes": 81071,
-        "gzipBytes": 18430,
-        "brotliBytes": 14500
+        "bytes": 83833,
+        "gzipBytes": 18593,
+        "brotliBytes": 14633
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4742,9 +4860,9 @@
     },
     "/recruitment-privacy": {
       "html": {
-        "bytes": 41741,
-        "gzipBytes": 12086,
-        "brotliBytes": 10093
+        "bytes": 41754,
+        "gzipBytes": 12096,
+        "brotliBytes": 10105
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4754,9 +4872,9 @@
     },
     "/refer": {
       "html": {
-        "bytes": 41566,
-        "gzipBytes": 10506,
-        "brotliBytes": 8924
+        "bytes": 41574,
+        "gzipBytes": 10510,
+        "brotliBytes": 8916
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4766,9 +4884,9 @@
     },
     "/resources": {
       "html": {
-        "bytes": 105050,
-        "gzipBytes": 19617,
-        "brotliBytes": 15811
+        "bytes": 105166,
+        "gzipBytes": 19652,
+        "brotliBytes": 15855
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4778,9 +4896,9 @@
     },
     "/server-end-of-life": {
       "html": {
-        "bytes": 84284,
-        "gzipBytes": 19844,
-        "brotliBytes": 15480
+        "bytes": 87046,
+        "gzipBytes": 20036,
+        "brotliBytes": 15635
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4790,9 +4908,9 @@
     },
     "/service-standards": {
       "html": {
-        "bytes": 44145,
-        "gzipBytes": 11306,
-        "brotliBytes": 9458
+        "bytes": 45012,
+        "gzipBytes": 11440,
+        "brotliBytes": 9581
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4802,9 +4920,9 @@
     },
     "/services/backup-disaster-recovery": {
       "html": {
-        "bytes": 41006,
-        "gzipBytes": 11079,
-        "brotliBytes": 9376
+        "bytes": 41014,
+        "gzipBytes": 11082,
+        "brotliBytes": 9370
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4814,9 +4932,9 @@
     },
     "/services/cloud-phone-systems": {
       "html": {
-        "bytes": 41313,
-        "gzipBytes": 11038,
-        "brotliBytes": 9344
+        "bytes": 41321,
+        "gzipBytes": 11040,
+        "brotliBytes": 9352
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4826,9 +4944,9 @@
     },
     "/services/cloud-solutions": {
       "html": {
-        "bytes": 40815,
-        "gzipBytes": 10983,
-        "brotliBytes": 9252
+        "bytes": 40823,
+        "gzipBytes": 10986,
+        "brotliBytes": 9255
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4838,9 +4956,9 @@
     },
     "/services/cyber-essentials": {
       "html": {
-        "bytes": 40904,
-        "gzipBytes": 10962,
-        "brotliBytes": 9265
+        "bytes": 42320,
+        "gzipBytes": 11382,
+        "brotliBytes": 9573
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4850,9 +4968,9 @@
     },
     "/services/cybersecurity": {
       "html": {
-        "bytes": 41162,
-        "gzipBytes": 11131,
-        "brotliBytes": 9435
+        "bytes": 41660,
+        "gzipBytes": 11339,
+        "brotliBytes": 9577
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4862,9 +4980,9 @@
     },
     "/services/hardware-procurement": {
       "html": {
-        "bytes": 41016,
-        "gzipBytes": 11077,
-        "brotliBytes": 9364
+        "bytes": 41024,
+        "gzipBytes": 11080,
+        "brotliBytes": 9360
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4874,9 +4992,9 @@
     },
     "/services": {
       "html": {
-        "bytes": 41623,
-        "gzipBytes": 10922,
-        "brotliBytes": 9238
+        "bytes": 41629,
+        "gzipBytes": 10921,
+        "brotliBytes": 9231
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4886,9 +5004,9 @@
     },
     "/services/internet-connectivity": {
       "html": {
-        "bytes": 41581,
-        "gzipBytes": 11094,
-        "brotliBytes": 9386
+        "bytes": 41589,
+        "gzipBytes": 11097,
+        "brotliBytes": 9377
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4898,9 +5016,9 @@
     },
     "/services/managed-it-support": {
       "html": {
-        "bytes": 40813,
-        "gzipBytes": 10993,
-        "brotliBytes": 9295
+        "bytes": 40816,
+        "gzipBytes": 10969,
+        "brotliBytes": 9288
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4910,9 +5028,9 @@
     },
     "/services/managed-print": {
       "html": {
-        "bytes": 41086,
-        "gzipBytes": 10994,
-        "brotliBytes": 9314
+        "bytes": 41094,
+        "gzipBytes": 10996,
+        "brotliBytes": 9329
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4922,9 +5040,9 @@
     },
     "/services/strategic-projects": {
       "html": {
-        "bytes": 40651,
-        "gzipBytes": 10960,
-        "brotliBytes": 9254
+        "bytes": 40659,
+        "gzipBytes": 10963,
+        "brotliBytes": 9273
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4934,9 +5052,9 @@
     },
     "/services/structured-cabling": {
       "html": {
-        "bytes": 41298,
-        "gzipBytes": 10956,
-        "brotliBytes": 9271
+        "bytes": 41306,
+        "gzipBytes": 10960,
+        "brotliBytes": 9279
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4946,9 +5064,9 @@
     },
     "/slow-computers": {
       "html": {
-        "bytes": 82341,
-        "gzipBytes": 18777,
-        "brotliBytes": 14751
+        "bytes": 85103,
+        "gzipBytes": 18947,
+        "brotliBytes": 14847
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4958,9 +5076,9 @@
     },
     "/staff-clicking-phishing": {
       "html": {
-        "bytes": 84617,
-        "gzipBytes": 19901,
-        "brotliBytes": 15549
+        "bytes": 87379,
+        "gzipBytes": 20063,
+        "brotliBytes": 15715
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4970,9 +5088,9 @@
     },
     "/sub-processors": {
       "html": {
-        "bytes": 34440,
-        "gzipBytes": 9456,
-        "brotliBytes": 7930
+        "bytes": 34448,
+        "gzipBytes": 9461,
+        "brotliBytes": 7944
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4982,9 +5100,9 @@
     },
     "/support": {
       "html": {
-        "bytes": 44393,
-        "gzipBytes": 11139,
-        "brotliBytes": 9348
+        "bytes": 44401,
+        "gzipBytes": 11141,
+        "brotliBytes": 9314
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -4994,9 +5112,9 @@
     },
     "/support-upgrade": {
       "html": {
-        "bytes": 34614,
-        "gzipBytes": 9291,
-        "brotliBytes": 7847
+        "bytes": 34622,
+        "gzipBytes": 9295,
+        "brotliBytes": 7811
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5006,9 +5124,9 @@
     },
     "/switch-it-provider": {
       "html": {
-        "bytes": 80600,
-        "gzipBytes": 18374,
-        "brotliBytes": 14432
+        "bytes": 83362,
+        "gzipBytes": 18542,
+        "brotliBytes": 14574
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5018,9 +5136,9 @@
     },
     "/team/matt-morgan": {
       "html": {
-        "bytes": 55899,
-        "gzipBytes": 11265,
-        "brotliBytes": 9432
+        "bytes": 55559,
+        "gzipBytes": 11257,
+        "brotliBytes": 9406
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5030,9 +5148,9 @@
     },
     "/team/sam-james": {
       "html": {
-        "bytes": 124010,
-        "gzipBytes": 17099,
-        "brotliBytes": 13807
+        "bytes": 128073,
+        "gzipBytes": 17402,
+        "brotliBytes": 14005
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5042,9 +5160,9 @@
     },
     "/technology/admin-rights": {
       "html": {
-        "bytes": 55278,
-        "gzipBytes": 14303,
-        "brotliBytes": 11716
+        "bytes": 55378,
+        "gzipBytes": 14328,
+        "brotliBytes": 11725
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5054,9 +5172,9 @@
     },
     "/technology/application-control": {
       "html": {
-        "bytes": 54301,
-        "gzipBytes": 13993,
-        "brotliBytes": 11465
+        "bytes": 54401,
+        "gzipBytes": 14017,
+        "brotliBytes": 11481
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5066,9 +5184,9 @@
     },
     "/technology/business-networking": {
       "html": {
-        "bytes": 51705,
-        "gzipBytes": 12842,
-        "brotliBytes": 10867
+        "bytes": 51805,
+        "gzipBytes": 12864,
+        "brotliBytes": 10888
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5078,9 +5196,9 @@
     },
     "/technology/cloud-vs-onpremise": {
       "html": {
-        "bytes": 51535,
-        "gzipBytes": 12869,
-        "brotliBytes": 10880
+        "bytes": 51635,
+        "gzipBytes": 12893,
+        "brotliBytes": 10905
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5090,9 +5208,9 @@
     },
     "/technology/conditional-access": {
       "html": {
-        "bytes": 51420,
-        "gzipBytes": 12829,
-        "brotliBytes": 10842
+        "bytes": 51345,
+        "gzipBytes": 12800,
+        "brotliBytes": 10819
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5102,9 +5220,9 @@
     },
     "/technology/edr-mdr": {
       "html": {
-        "bytes": 56110,
-        "gzipBytes": 14699,
-        "brotliBytes": 11947
+        "bytes": 56210,
+        "gzipBytes": 14722,
+        "brotliBytes": 11973
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5114,9 +5232,9 @@
     },
     "/technology/email-authentication": {
       "html": {
-        "bytes": 56561,
-        "gzipBytes": 14846,
-        "brotliBytes": 12163
+        "bytes": 56661,
+        "gzipBytes": 14871,
+        "brotliBytes": 12162
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5126,9 +5244,9 @@
     },
     "/technology/end-of-life": {
       "html": {
-        "bytes": 51083,
-        "gzipBytes": 12722,
-        "brotliBytes": 10794
+        "bytes": 51183,
+        "gzipBytes": 12746,
+        "brotliBytes": 10803
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5138,9 +5256,9 @@
     },
     "/technology": {
       "html": {
-        "bytes": 51681,
-        "gzipBytes": 12717,
-        "brotliBytes": 10712
+        "bytes": 51968,
+        "gzipBytes": 12791,
+        "brotliBytes": 10788
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5150,9 +5268,9 @@
     },
     "/technology/intune-autopilot": {
       "html": {
-        "bytes": 50969,
-        "gzipBytes": 12661,
-        "brotliBytes": 10741
+        "bytes": 51069,
+        "gzipBytes": 12686,
+        "brotliBytes": 10750
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5162,9 +5280,9 @@
     },
     "/technology/itdr": {
       "html": {
-        "bytes": 55807,
-        "gzipBytes": 14583,
-        "brotliBytes": 11841
+        "bytes": 55907,
+        "gzipBytes": 14608,
+        "brotliBytes": 11864
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5174,9 +5292,9 @@
     },
     "/technology/mfa": {
       "html": {
-        "bytes": 50929,
-        "gzipBytes": 12622,
-        "brotliBytes": 10720
+        "bytes": 51311,
+        "gzipBytes": 12791,
+        "brotliBytes": 10827
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5186,9 +5304,21 @@
     },
     "/technology/ncsc": {
       "html": {
-        "bytes": 51011,
-        "gzipBytes": 12627,
-        "brotliBytes": 10664
+        "bytes": 51111,
+        "gzipBytes": 12655,
+        "brotliBytes": 10686
+      },
+      "inlineJavaScript": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "brotliBytes": 0
+      }
+    },
+    "/technology/password-manager": {
+      "html": {
+        "bytes": 63560,
+        "gzipBytes": 17160,
+        "brotliBytes": 13591
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5198,9 +5328,9 @@
     },
     "/technology/patching": {
       "html": {
-        "bytes": 50897,
-        "gzipBytes": 12613,
-        "brotliBytes": 10710
+        "bytes": 50997,
+        "gzipBytes": 12641,
+        "brotliBytes": 10709
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5210,9 +5340,9 @@
     },
     "/technology/phishing": {
       "html": {
-        "bytes": 50578,
-        "gzipBytes": 12603,
-        "brotliBytes": 10663
+        "bytes": 50678,
+        "gzipBytes": 12629,
+        "brotliBytes": 10688
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5222,9 +5352,9 @@
     },
     "/technology/rmm": {
       "html": {
-        "bytes": 53903,
-        "gzipBytes": 13977,
-        "brotliBytes": 11519
+        "bytes": 54003,
+        "gzipBytes": 14002,
+        "brotliBytes": 11518
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5234,9 +5364,9 @@
     },
     "/technology/vpn": {
       "html": {
-        "bytes": 72418,
-        "gzipBytes": 20238,
-        "brotliBytes": 15691
+        "bytes": 72518,
+        "gzipBytes": 20263,
+        "brotliBytes": 15713
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5246,9 +5376,9 @@
     },
     "/technology/zero-trust": {
       "html": {
-        "bytes": 51021,
-        "gzipBytes": 12649,
-        "brotliBytes": 10709
+        "bytes": 51121,
+        "gzipBytes": 12672,
+        "brotliBytes": 10725
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5258,9 +5388,9 @@
     },
     "/technology-stack": {
       "html": {
-        "bytes": 43729,
-        "gzipBytes": 11324,
-        "brotliBytes": 9477
+        "bytes": 44654,
+        "gzipBytes": 11576,
+        "brotliBytes": 9676
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5270,9 +5400,9 @@
     },
     "/terms-conditions": {
       "html": {
-        "bytes": 35445,
-        "gzipBytes": 9374,
-        "brotliBytes": 7852
+        "bytes": 35453,
+        "gzipBytes": 9378,
+        "brotliBytes": 7861
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5282,9 +5412,9 @@
     },
     "/terms-of-business": {
       "html": {
-        "bytes": 47489,
-        "gzipBytes": 14057,
-        "brotliBytes": 11665
+        "bytes": 47497,
+        "gzipBytes": 14063,
+        "brotliBytes": 11686
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5294,9 +5424,9 @@
     },
     "/terms-of-business/v1-0": {
       "html": {
-        "bytes": 47628,
-        "gzipBytes": 14072,
-        "brotliBytes": 11675
+        "bytes": 47636,
+        "gzipBytes": 14077,
+        "brotliBytes": 11685
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5306,9 +5436,9 @@
     },
     "/upgrade-to-business-premium": {
       "html": {
-        "bytes": 87632,
-        "gzipBytes": 21105,
-        "brotliBytes": 16289
+        "bytes": 87640,
+        "gzipBytes": 21112,
+        "brotliBytes": 16297
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5318,9 +5448,9 @@
     },
     "/why-trust-us": {
       "html": {
-        "bytes": 65964,
-        "gzipBytes": 15174,
-        "brotliBytes": 12732
+        "bytes": 72966,
+        "gzipBytes": 16256,
+        "brotliBytes": 13566
       },
       "inlineJavaScript": {
         "bytes": 0,
@@ -5330,9 +5460,9 @@
     },
     "/windows-10-end-of-life": {
       "html": {
-        "bytes": 84870,
-        "gzipBytes": 19956,
-        "brotliBytes": 15594
+        "bytes": 87680,
+        "gzipBytes": 20150,
+        "brotliBytes": 15747
       },
       "inlineJavaScript": {
         "bytes": 0,

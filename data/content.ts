@@ -5115,8 +5115,8 @@ export const teamMembers = [
         bio: "Sam started Fresh Tech in 2014 to bring enterprise IT to local businesses. A scout leader and Labrador owner, he loves solving complex problems and home brewing.",
         extendedBio: "With over a decade of experience in IT support and business technology, Sam founded Fresh Tech to bridge the gap between enterprise-grade IT and local businesses. He believes every business deserves the same level of protection and efficiency that large corporations enjoy. When not solving tech problems, you'll find him leading scout groups, walking his Labrador, or experimenting with his latest home brew recipe.",
         expertise: ["Strategic IT Planning", "Cybersecurity", "Microsoft 365", "Business Continuity"],
-        imgMasked: "https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/sam-superhero-masked.png?v=2",
-        imgUnmasked: "https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/sam-superhero-unmasked.png?v=2",
+        imgMasked: "/images/team/sam-james-masked-20261208.png",
+        imgUnmasked: "/images/team/sam-james-unmasked-20261208.png",
         linkedin: "https://www.linkedin.com/in/samjamesfresh/"
     },
     {
@@ -5128,8 +5128,8 @@ export const teamMembers = [
         bio: "Matt joined the alliance in 2024. With a background in IT since 2009, he's a master of 3D printing and keeps his project Fiat Panda running as smoothly as our servers.",
         extendedBio: "Matt brings 15+ years of hands-on IT experience to the Fresh Tech team. His methodical approach to problem-solving and deep technical knowledge make him invaluable for complex infrastructure projects and tricky troubleshooting. Outside of work, he's passionate about 3D printing, electronics projects, and keeping his beloved Fiat Panda on the road.",
         expertise: ["Infrastructure", "Networking", "Hardware", "Troubleshooting"],
-        imgMasked: "https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/v1764605780/matt-superhero-masked.png",
-        imgUnmasked: "https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/v1764605890/matt-superhero-unmasked.png",
+        imgMasked: "/images/team/matt-morgan-masked-20261208.png",
+        imgUnmasked: "/images/team/matt-morgan-unmasked-20261208.png",
         linkedin: ""
     }
 ];
