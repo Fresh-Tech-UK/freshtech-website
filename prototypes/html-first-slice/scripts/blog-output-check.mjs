@@ -162,9 +162,16 @@ for (const post of blogPosts) {
   expect(JSON.stringify(tagBadges) === JSON.stringify(post.tags.slice(0, 3)), `${route}: hero tag badges differ from the first three source tags`);
 
   if (post.video) {
-    expect(html.includes(`<video controls preload="none" playsinline poster="${escapeAttr(post.video.poster)}"`) && html.includes(`<source src="${escapeAttr(post.video.src)}" type="video/mp4"`), `${route}: video branch does not match source`);
+    // Click-to-play: a self-hosted poster inside a plain link to the video on
+    // YouTube. No player, iframe or YouTube request is emitted with the page.
+    // A self-hosted poster is emitted as its 720px WebP rendition (restated, not imported).
+    const posterStem = post.video.poster.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1];
+    const posterSrc = posterStem ? `/images/content/${posterStem}.720.webp` : post.video.poster;
+    expect(html.includes(`data-video-embed data-youtube-id="${post.video.youtubeId}" data-video-title="${escapeAttr(post.video.title ?? post.title)}"><a class="blog-video-cover" href="https://www.youtube.com/watch?v=${post.video.youtubeId}"><img src="${escapeAttr(posterSrc)}" alt=""`), `${route}: video branch does not match source`);
+    const markup = html.replace(/<script type="application\/ld\+json"[\s\S]*?<\/script>|<script id="json-ld-schema"[\s\S]*?<\/script>/g, '');
+    expect(!markup.includes('<video') && !markup.includes('youtube-nocookie.com') && !markup.includes('youtube.com/embed/'), `${route}: a video player was emitted before the visitor asked for it`);
     expect(post.video.maxWidth ? html.includes(`style="max-width:${post.video.maxWidth}px"`) : !html.includes('style="max-width:'), `${route}: video maxWidth branch does not match source`);
-    expect(html.includes('<div class="blog-media-frame blog-media-frame-video"><video') && !html.includes('<div class="blog-media-frame blog-media-frame-image">'), `${route}: video frame missing or hero image rendered alongside the video`);
+    expect(html.includes('<div class="blog-media-frame blog-media-frame-video" data-video-embed') && !html.includes('<div class="blog-media-frame blog-media-frame-image">'), `${route}: video frame missing or hero image rendered alongside the video`);
     expect(post.video.caption ? text.includes(normalise(post.video.caption)) : !html.includes('blog-media-caption'), `${route}: video caption branch does not match source`);
   } else if (post.image) {
     // Self-hosted images render their 1200px WebP rendition; other URLs render as stored (restated, not imported).
@@ -174,7 +181,7 @@ for (const post of blogPosts) {
     const srcset = articleImageSrcset(post.image);
     expect(image && (image[2] ? unescape(image[2]) : undefined) === srcset && (image[3] ? unescape(image[3]) : undefined) === (srcset && ARTICLE_IMAGE_SIZES), `${route}: hero image srcset or sizes do not match articleImageSrcset`);
     expect(image && unescape(image[1]) === heroSrc(post.image) && unescape(image[4]) === (post.imageAlt || post.title), `${route}: hero image branch does not match source or lacks the reserving frame`);
-    expect(!html.includes('<video'), `${route}: video rendered without a source video`);
+    expect(!html.includes('<video') && !html.includes('data-video-embed'), `${route}: video rendered without a source video`);
   } else {
     expect(!html.includes('class="blog-media-section"'), `${route}: media section rendered without image or video`);
   }
@@ -226,7 +233,7 @@ for (const post of blogPosts) {
   if (post.video) {
     schemas.push({
       '@context': 'https://schema.org', '@type': 'VideoObject', name: post.video.title || post.title, description: post.video.caption || post.excerpt,
-      thumbnailUrl: [post.video.poster, post.image].filter(Boolean).map(absolute), contentUrl: post.video.src, uploadDate: post.isoDate,
+      thumbnailUrl: [post.video.poster, post.image].filter(Boolean).map(absolute), embedUrl: `https://www.youtube.com/embed/${post.video.youtubeId}`, uploadDate: post.isoDate,
       ...(post.video.duration ? { duration: post.video.duration } : {}), publisher: organizationRef,
     });
   }

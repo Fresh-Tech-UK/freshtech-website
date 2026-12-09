@@ -33,14 +33,14 @@ test('reads records in source order and derives the V2 display values', () => {
 });
 
 test('reads an optional video block and rejects unsafe or malformed media', () => {
-  const video = "{ src: 'https://res.cloudinary.com/demo/video/upload/clip.mp4', poster: 'https://res.cloudinary.com/demo/image/upload/poster.jpg', title: 'Clip', caption: 'Cap', duration: 'PT1M5S', maxWidth: 480 }";
+  const video = "{ youtubeId: 'abcDEF_-123', poster: '/images/content/clip-poster.720.jpg', title: 'Clip', caption: 'Cap', duration: 'PT1M5S', maxWidth: 480 }";
   const [post] = readBlogPosts('fixture.ts', source(record('alpha', { video })));
-  assert.deepEqual(post.video, { src: 'https://res.cloudinary.com/demo/video/upload/clip.mp4', poster: 'https://res.cloudinary.com/demo/image/upload/poster.jpg', title: 'Clip', caption: 'Cap', duration: 'PT1M5S', maxWidth: 480 });
-  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ src: 'http://example.com/clip.mp4', poster: 'https://example.com/p.jpg' }" }))), /safe https URL/);
-  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ src: 'https://example.com/clip.mp4' }" }))), /missing field poster/);
-  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ src: 'https://example.com/clip.mp4', poster: 'https://example.com/p.jpg', duration: '65s' }" }))), /ISO 8601 duration/);
-  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ src: 'https://example.com/clip.mp4', poster: 'https://example.com/p.jpg', maxWidth: '480' }" }))), /positive integer/);
-  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ src: 'https://example.com/clip.mp4', poster: 'https://example.com/p.jpg', embedUrl: 'https://example.com' }" }))), /unexpected field embedUrl/);
+  assert.deepEqual(post.video, { youtubeId: 'abcDEF_-123', poster: '/images/content/clip-poster.720.jpg', title: 'Clip', caption: 'Cap', duration: 'PT1M5S', maxWidth: 480 });
+  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ youtubeId: 'https://youtu.be/abcDEF_-123', poster: 'https://example.com/p.jpg' }" }))), /YouTube video id/);
+  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ youtubeId: 'abcDEF_-123' }" }))), /missing field poster/);
+  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ youtubeId: 'abcDEF_-123', poster: 'https://example.com/p.jpg', duration: '65s' }" }))), /ISO 8601 duration/);
+  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ youtubeId: 'abcDEF_-123', poster: 'https://example.com/p.jpg', maxWidth: '480' }" }))), /positive integer/);
+  assert.throws(() => readBlogPosts('fixture.ts', source(record('alpha', { video: "{ youtubeId: 'abcDEF_-123', poster: 'https://example.com/p.jpg', embedUrl: 'https://example.com' }" }))), /unexpected field embedUrl/);
 });
 
 test('rejects missing, unexpected and malformed fields fail-closed', () => {
@@ -120,8 +120,9 @@ test('reports punctuation conflicts without rewriting the copy', () => {
   assert.equal(initialsOf('sam james smith'), 'SJ');
 });
 
-test('a video poster may be a self-hosted image but the video itself must be https', async () => {
-  const { isSafeImage, isSafeMediaUrl } = await import('./blog-reader.mjs');
+test('a video poster may be a self-hosted image and the video is an 11-character YouTube id', async () => {
+  const { isSafeImage, isYouTubeId } = await import('./blog-reader.mjs');
   assert.equal(isSafeImage('/images/content/clip-poster.720.jpg'), true);
-  assert.equal(isSafeMediaUrl('/videos/clip.mp4'), false);
+  assert.equal(isYouTubeId('abcDEF_-123'), true);
+  for (const bad of ['/videos/clip.mp4', 'abcDEF_-12', 'abcDEF_-1234', 'abc"onload=1', undefined]) assert.equal(isYouTubeId(bad), false);
 });
