@@ -29,8 +29,8 @@ import { loadRetainedReactHead } from './lib/retained-react-head.mjs';
 // Usage: node scripts/problem-output-check.mjs [dist-dir] [--testimonials-fixture]
 // The shared testimonials block is compared exactly in both modes: every
 // review (quote wrapper, name, company, category key), every tab (key, label,
-// count) and every logo (src, srcset, alt under the SmartImage Cloudinary
-// formula) in source order, duplicates included. By default the expectation is
+// count) and every logo (src, srcset, alt under the self-hosted rendition
+// rule) in source order, duplicates included. By default the expectation is
 // the fail-closed source projection read at run time and the reserved fixture
 // attribute must be absent. With --testimonials-fixture or TESTIMONIALS_FIXTURE=1
 // (the extractor's own switch) the expectation is the synthetic fixture and the
@@ -46,7 +46,7 @@ import { loadRetainedReactHead } from './lib/retained-react-head.mjs';
 const FIXTURE_FLAG = '--testimonials-fixture';
 const BASE_URL = 'https://fresh-tech.uk';
 const DEFAULT_IMAGE = DEFAULT_SOCIAL_IMAGE;
-const LOGO_URL = 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png';
+const LOGO_URL = 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png';
 // components/SEO.tsx emits the index directive for every page; the React
 // page passes no robots override, so the port is compared with that formula.
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -80,7 +80,6 @@ const LOGOS_TITLE = 'Powering Businesses Like';
 const ALL_CATEGORY = 'all';
 const LOGO_WIDTH = '130';
 const LOGO_HEIGHT = '40';
-const LOGO_QUALITY = 'eco';
 const CONTACT_HEADING = 'Signal for Help';
 // src/components/SourceContact.astro public business contact contract (the
 // inherited components/Contact.tsx copy). Decorative aria-hidden glyphs beside
@@ -212,21 +211,18 @@ export function checkRichBlock(route, label, block, source) {
   for (const anchor of anchors) expect(!/^\s*(?:javascript|data|vbscript):/i.test(decodeEntities(attr(anchor, 'href') ?? '')), `${route}: ${label} emitted an unsafe link scheme`);
 }
 
-// --- Inline restatement of the LogoCarousel/SmartImage image formula -------------
-// optimizeCloudinaryUrl in components/SmartImage.tsx, restated rather than
-// imported from the display module under test: a URL on res.cloudinary.com
-// with an /upload/ segment gains w_{width},f_auto,q_auto:eco directly after
-// /upload/ (unless that exact segment is already present); any other URL is
-// left untouched. LogoItem renders the 130px candidate as src and pairs it
-// with a 2x (260px) candidate in srcset.
-const cloudinaryLogoUrl = (url, width) => {
-  if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
-  const params = `w_${width},f_auto,q_auto:${LOGO_QUALITY}`;
-  return url.includes(`/${params}/`) ? url : url.replace('/upload/', `/upload/${params}/`);
+// --- Inline restatement of the partner logo image rule -------------------------
+// Restated rather than imported from the display module under test: a
+// self-hosted logo (/images/content/<stem>.<size>.<ext>) is emitted as its
+// WebP rendition at the requested width; any other URL is left untouched. The
+// 130px candidate is the src, paired with a 2x (260px) candidate in srcset.
+const logoUrl = (url, width) => {
+  const stem = url.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1];
+  return stem ? `/images/content/${stem}.${width}.webp` : url;
 };
 export function expectedLogoImage(logo) {
-  const src = cloudinaryLogoUrl(logo.src, Number(LOGO_WIDTH));
-  return { src, srcset: `${src} 1x, ${cloudinaryLogoUrl(logo.src, Number(LOGO_WIDTH) * 2)} 2x`, alt: logo.alt };
+  const src = logoUrl(logo.src, Number(LOGO_WIDTH));
+  return { src, srcset: `${src} 1x, ${logoUrl(logo.src, Number(LOGO_WIDTH) * 2)} 2x`, alt: logo.alt };
 }
 
 // --- Shared testimonials block -------------------------------------------------------

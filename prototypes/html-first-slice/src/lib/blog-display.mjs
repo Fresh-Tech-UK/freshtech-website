@@ -1,4 +1,4 @@
-import { cloudinarySrcset } from './cloudinary-image.mjs';
+import { contentImageSrcset, contentImageVariant } from './content-image.mjs';
 // Listing and article ordering rules copied from pages-v2/BlogPageV2.tsx and
 // pages-v2/BlogPostPageV2.tsx. Input is the generated published record set
 // (already hold- and date-filtered) in source order.
@@ -50,7 +50,9 @@ export const relatedPosts = (posts, slug) => posts.filter(post => post.slug !== 
 export const badgeTextColour = category => ([T.primary, T.accent].includes(colourFor(category)) ? '#0f1923' : '#ffffff');
 
 // Article hero image widths: the image is shown with object-fit: contain, so the
-// browser picks an uncropped Cloudinary width. The src stays the stored URL.
+// browser picks an uncropped width. Self-hosted images use their WebP
+// renditions (src is the 1200px one); any other URL keeps its stored src.
 export const ARTICLE_IMAGE_WIDTHS = Object.freeze([480, 720, 1200, 1600]);
 export const ARTICLE_IMAGE_SIZES = '(min-width: 768px) min(calc(100vw - 64px), 880px), calc(100vw - 40px)';
-export const articleImageSrcset = url => cloudinarySrcset(url, ARTICLE_IMAGE_WIDTHS);
+export const articleImageSrcset = url => contentImageSrcset(url, ARTICLE_IMAGE_WIDTHS) ?? undefined;
+export const articleImageSrc = url => contentImageVariant(url, 1200) ?? url;

@@ -1,4 +1,5 @@
 ---
+import BlogVideo from './BlogVideo.astro';
 // Copy and structure mirror pages-v2/BlogPostPageV2.tsx. Article Markdown is
 // rendered through BlogMarkdown (tokens to elements, never set:html).
 // Hero media sits in a .blog-media-frame whose box is reserved by CSS
@@ -6,9 +7,9 @@
 // hero img also carries presentation width/height (1200x675) for the shared
 // emitted-HTML gate; CSS width/height 100% + object-fit: contain override them.
 import BlogMarkdown from './BlogMarkdown.astro';
-import { ARTICLE_IMAGE_SIZES, articleImageSrcset } from '../lib/blog-display.mjs';
+import { ARTICLE_IMAGE_SIZES, articleImageSrc, articleImageSrcset } from '../lib/blog-display.mjs';
 
-interface Video { src: string; poster: string; title?: string; caption?: string; duration?: string; maxWidth?: number }
+interface Video { youtubeId: string; poster: string; title?: string; caption?: string; duration?: string; maxWidth?: number }
 interface Post {
   slug: string; title: string; excerpt: string; content: string; date: string; readTime: string;
   authorName: string; authorInitials: string; tags: string[]; image?: string; imageAlt?: string; video?: Video;
@@ -34,12 +35,7 @@ const video = post.video;
   {video ? (
     <section class="blog-media-section">
       <div class="blog-post-container" style={video.maxWidth ? `max-width:${video.maxWidth}px` : undefined}>
-        <div class="blog-media-frame blog-media-frame-video">
-          <video controls preload="none" playsinline poster={video.poster}>
-            <source src={video.src} type="video/mp4" />
-            Your browser can't play this video. The full transcript is below.
-          </video>
-        </div>
+        <BlogVideo youtubeId={video.youtubeId} poster={video.poster} title={video.title ?? post.title} />
         {video.caption && <p class="blog-media-caption">{video.caption}</p>}
       </div>
     </section>
@@ -49,7 +45,7 @@ const video = post.video;
         <div class="blog-media-frame blog-media-frame-image">
           {/* width/height are the 16:9 fallback box, not claimed intrinsic dimensions;
               the frame's CSS aspect-ratio and object-fit: contain govern layout. */}
-          <img src={post.image} srcset={articleImageSrcset(post.image)} sizes={articleImageSrcset(post.image) && ARTICLE_IMAGE_SIZES} alt={post.imageAlt || post.title} width="1200" height="675" decoding="async" fetchpriority="high" />
+          <img src={articleImageSrc(post.image)} srcset={articleImageSrcset(post.image)} sizes={articleImageSrcset(post.image) && ARTICLE_IMAGE_SIZES} alt={post.imageAlt || post.title} width="1200" height="675" decoding="async" fetchpriority="high" />
         </div>
       </div>
     </section>

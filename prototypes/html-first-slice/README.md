@@ -193,6 +193,65 @@ Every review links to the Google reviews as its source, and no `Review` or
   per slot on each visit.
 
 
+## Content images
+
+Blog, case study, technology, partner logo and standalone page images are
+self-hosted. One master per image lives in `image-sources/<name>.jpg` (or
+`.png` for artwork with transparency), at most 1600px wide. Pages never link a
+master. They name a rendition, and `scripts/generate-content-images.mjs` cuts
+exactly the renditions a build references into `<output>/images/content/`:
+
+- `/images/content/<name>.<width>.<format>` is scaled to that width.
+- `/images/content/<name>.<width>x<height>.<format>` is centre-cropped to fill.
+
+Formats are `webp` for pages, `jpg` for social cards and the feed, and `png`
+for the logo in structured data. Images are never enlarged. The build fails if
+a page names an image with no master or breaks the naming rule, so a page
+cannot ship pointing at a missing image.
+
+To add an image: save the master as `image-sources/<name>.jpg` (lower-case
+letters, digits and hyphens), then use `/images/content/<name>.1200.jpg` as the
+record's `image` in `data/content.ts`. The templates derive every other size
+from that name (`src/lib/content-image.mjs`). Renditions are build output and
+are not committed.
+
+Team portraits are the exception: they are committed ready-made in
+`public/images/team/`.
+
+## Festive decorations
+
+From 1 December to 5 January, by the visitor's own calendar
+(`src/lib/festive-season.mjs`), `src/scripts/enhance.ts` loads
+`src/scripts/festive.ts` on demand. It adds fairy lights under the header, snow
+over the first screen, a hat on the logo and settled snow on the header button
+and footer. Outside those dates no page fetches the module, so the theme starts
+and retires itself without a release. To change the dates, edit
+`isFestiveSeason` and its test.
+
+The decorations are a progressive enhancement and never part of the emitted
+HTML. Their styles (`src/styles/festive.css`) and artwork
+(`src/assets/festive/`) are bundled into the on-demand script chunk rather than
+inlined into every page, which keeps them out of each page's HTML budget for
+the eleven months they are unused. This is the one place CSS is delivered
+through a script; it is seasonal decoration only and must not carry layout or
+content styles.
+
+Everything added is `aria-hidden` and ignores the pointer, apart from one
+pause button (the bauble at the right of the lights). It stops the snow and
+holds the lights steady, and the choice is kept in `sessionStorage`
+(`ft-festive-motion`) for that browser tab only: a preference the visitor
+asked for, not analytics. Visitors who prefer reduced motion get still lights
+and no snow. Print and forced-colours modes show no decorations. Without
+JavaScript the pages are unchanged.
+
+`npm run verify:festive-browser` pins the browser clock, so it gives the same
+result whatever day it runs: nothing loads out of season, the window opens and
+closes on the right days, the first-screen layout does not move, there is no
+horizontal overflow at 320, 390 and 1366 pixels, open menus paint over the
+decorations, and the pause button works by keyboard, across pages, with
+storage blocked and under reduced motion. The other browser gates use the real
+date, so in December they also run with the decorations active.
+
 ## Why this shape
 
 Astro 7.3.2 was the latest registry release checked on 15 September 2026. Astro
@@ -227,6 +286,9 @@ npm run verify:consent-browser
 PLAYWRIGHT_MODULE=<from private worker profile> \
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=<from private worker profile> \
 npm run verify:consent-ui
+PLAYWRIGHT_MODULE=<local Playwright module> \
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=<local sandboxed browser> \
+npm run verify:festive-browser
 PLAYWRIGHT_MODULE=<local Playwright module> \
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=<local sandboxed browser> \
 npm run verify:fonts

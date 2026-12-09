@@ -7,7 +7,7 @@
 // text on primary-dark rather than the React white-on-primary pair (3.97:1).
 import StandaloneShell from '../layouts/StandaloneShell.astro';
 
-const updated = '15 June 2026';
+const updated = '9 December 2026';
 const seo = { path: '/cookie-policy', title: 'Cookie Policy', description: 'What cookies Fresh Tech uses, why, and how to change your mind. Plain English, no nonsense.', type: 'article' };
 
 const essential = [
@@ -33,7 +33,7 @@ const analytics = [
     <div class="sa-wrap sa-prose" style="--sa-max: 760px">
       <div class="sa-block">
         <h2>The short version</h2>
-        <p>Our site works perfectly fine with zero cookies. We don't use them for advertising and we never sell your data. The only non-essential ones we'd like to set are anonymous analytics, and they only run if you say yes. You can change your mind any time using the button below.</p>
+        <p>Our site works perfectly fine with zero cookies. We don't use them for advertising and we never sell your data. The only non-essential ones we'd like to set are anonymous analytics, and they only run if you say yes. One article has a YouTube video, which loads nothing from YouTube unless you press play. You can change your mind any time using the button below.</p>
         <div class="cookie-manage"><button type="button" data-cookie-settings>🍪 Manage cookie preferences</button></div>
       </div>
 
@@ -69,14 +69,19 @@ const analytics = [
       </div>
 
       <div class="sa-block">
+        <h2>Embedded video (only if you press play)</h2>
+        <p>One of our articles includes a video hosted on YouTube. We show a still image of our own in its place, so opening the page loads nothing from YouTube and sets no YouTube cookies. If you press play, the video loads from YouTube in its privacy-enhanced mode. From then on YouTube, which is part of Google, may store cookies or similar data on your device and receives technical details such as your IP address, under Google's own privacy policy. If you would rather it didn't, don't press play: the article explains the call in writing.</p>
+      </div>
+
+      <div class="sa-block">
         <h2>Changing your mind</h2>
-        <p>Hit the button below to reopen your cookie choices at any time. You can also block or delete cookies in your browser settings; every major browser lets you do this. Turning off analytics here also clears the related cookies from your device.</p>
+        <p>Hit the button below to reopen your cookie choices at any time. You can also block or delete cookies in your browser settings; every major browser lets you do this. Turning off analytics here also clears the related cookies from your device. Anything YouTube stores after you press play on a video is managed in your browser settings, not by this button.</p>
         <div class="cookie-manage"><button type="button" data-cookie-settings>🍪 Manage cookie preferences</button></div>
       </div>
 
       <div class="sa-block">
         <h2>More detail</h2>
-        <p>For how we handle personal data generally, see our <a href="/privacy-policy">privacy policy</a>. Google and Microsoft also publish their own privacy information for the tools above.</p>
+        <p>For how we handle personal data generally, see our <a href="/privacy-policy">privacy policy</a>. Google and Microsoft also publish their own privacy information for the tools above, and Google's covers YouTube.</p>
       </div>
 
       <div class="sa-note">Questions about cookies or your data? Email <a href="mailto:hello@fresh-tech.uk">hello@fresh-tech.uk</a> or call <a href="tel:+441584517234">01584 517 234</a>. We are FRESH PCS CONSULTANCY LTD (Co. No. 09296207), ICO registration ZA136732.</div>

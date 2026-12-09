@@ -1,0 +1,54 @@
+/* Seasonal decorations. This sheet is not part of any page's HTML: it is
+   bundled into src/scripts/festive.ts and added only between 1 December and
+   5 January (src/lib/festive-season.mjs). Everything here is decoration: no
+   layout moves, nothing takes pointer events except the pause button. */
+
+/* Fairy lights strung under the header. Like the pause button they sit in
+   the page just below it (no top offset, so each keeps its place in the flow)
+   and slide away behind the sticky header on scroll, clear of the copy. */
+.festive-lights { position: absolute; z-index: 19; right: 0; left: 0; height: 36px; pointer-events: none; background: url('../assets/festive/lights-base.svg') repeat-x center top; }
+.festive-lights span { position: absolute; inset: 0; background: url('../assets/festive/lights-a.svg') repeat-x center top; animation: festive-twinkle 1.8s ease-in-out infinite alternate; }
+.festive-lights span + span { background-image: url('../assets/festive/lights-b.svg'); animation-delay: -1.8s; }
+@keyframes festive-twinkle { 0%, 15% { opacity: 0; } 85%, 100% { opacity: 1; } }
+
+/* Snow falls over the first screen only, so it never crosses the copy a
+   visitor has scrolled down to read. */
+.festive-snow { position: absolute; z-index: 18; top: 0; left: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; pointer-events: none; contain: strict; }
+.festive-snow i { position: absolute; top: -32px; left: var(--x); width: var(--s); height: var(--s); border: 1.5px solid var(--primary); border-radius: 50%; background: #fff; opacity: 0; animation: festive-fall var(--d) linear var(--w) infinite; will-change: transform; }
+.festive-snow i.festive-crystal { border: 0; border-radius: 0; background: url('../assets/festive/flake.svg') center / contain no-repeat; }
+.festive-snow.festive-idle i { animation-play-state: paused; }
+@keyframes festive-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  6%, 72% { opacity: .92; }
+  100% { transform: translate3d(var(--dx), calc(100vh + 32px), 0) rotate(var(--r)); opacity: 0; }
+}
+
+/* Pause control: a bauble hanging from the lights. */
+.festive-toggle { position: absolute; z-index: 19; right: 8px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.festive-toggle::before { content: ''; position: absolute; top: 0; left: 21px; width: 2px; height: 8px; background: var(--ink); }
+.festive-toggle span { position: absolute; top: 6px; left: 6px; display: grid; width: 32px; height: 32px; place-items: center; border: 2.5px solid var(--ink); border-radius: 50%; background: #d8322a; box-shadow: 3px 3px 0 var(--ink); }
+.festive-toggle span::before { content: ''; width: 3px; height: 11px; border: solid #fff; border-width: 0 4px; }
+.festive-still .festive-toggle span::before { width: 0; height: 0; margin-left: 3px; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; }
+.festive-still .festive-snow { display: none; }
+.festive-still .festive-lights span { animation: none; opacity: 1; }
+
+/* A hat for the logo, and settled snow on the header button and footer. */
+.festive .brand { position: relative; }
+.festive .brand::before { content: ''; position: absolute; top: -9px; left: 2px; width: 27px; height: 23px; background: url('../assets/festive/hat.svg') center / contain no-repeat; transform: rotate(-14deg); pointer-events: none; }
+.festive .nav-cta, .festive .site-footer { position: relative; }
+.festive .nav-cta::before, .festive .site-footer::before { content: ''; position: absolute; top: -7px; right: -3px; left: -3px; height: 18px; background: url('../assets/festive/snow-cap.svg') repeat-x; pointer-events: none; }
+.festive .site-footer::before { top: -6px; right: 0; left: 0; z-index: 1; }
+
+@media (min-width: 1024px) {
+  .festive-toggle { right: 20px; }
+  .festive .brand::before { top: -10px; left: 4px; width: 32px; height: 27px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-snow, .festive-toggle { display: none; }
+  .festive-lights span { animation: none; opacity: 1; }
+}
+
+@media print, (forced-colors: active) {
+  .festive-lights, .festive-snow, .festive-toggle, .festive .brand::before, .festive .nav-cta::before, .festive .site-footer::before { display: none; }
+}

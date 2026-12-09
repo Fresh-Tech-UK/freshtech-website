@@ -338,7 +338,7 @@ try {
   // nor the 9:16 video frame: the reserved box and the article below must not
   // move when it arrives, and the asset is letterboxed rather than cropped.
   // Synthetic SVG fixture only: this proves the frame geometry, not the real
-  // Cloudinary assets, whose dimensions are never fetched here.
+  // images, whose dimensions are never used here.
   const lateStub = { status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><rect width="800" height="1000" fill="#c00"/></svg>' };
   const mediaRoutes = [articleRoutes.find(route => route.post.image && !route.post.video), articleRoutes.find(route => route.post.video)].filter(Boolean);
   const checkLateMedia = async (width, route) => {
@@ -351,7 +351,8 @@ try {
     page.on('pageerror', error => state.errors.push(error.message));
     await page.route('**/*', async gate => {
       const url = new URL(gate.request().url());
-      if (url.hostname === 'res.cloudinary.com' && gate.request().resourceType() === 'image') { await mediaGate; return gate.fulfill(lateStub); }
+      // Article media is self-hosted under /images/content/; a remote image host is held the same way.
+      if ((url.pathname.startsWith('/images/content/') || url.hostname === 'res.cloudinary.com') && gate.request().resourceType() === 'image') { await mediaGate; return gate.fulfill(lateStub); }
       return routeExternal(gate, state);
     });
     const isVideo = Boolean(route.post.video);
@@ -395,6 +396,46 @@ try {
     }
   };
   for (const route of mediaRoutes) for (const width of [390, 1440]) await checkLateMedia(width, route);
+
+  // 4c. Click-to-play video: nothing is requested from YouTube with the page;
+  // the cover is a real link to the video, and a click swaps it for the
+  // privacy-enhanced player inside the same reserved frame. The player origin
+  // is stubbed, so this proves the swap, not playback.
+  for (const route of articleRoutes.filter(candidate => candidate.post.video)) {
+    const label = `${route.name} click-to-play`;
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await context.addInitScript(consentInit);
+    try {
+      const page = await context.newPage();
+      const youtube = [];
+      await page.route(/^https:\/\/([a-z0-9-]+\.)*(youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com)\//, gate => { youtube.push(gate.request().url()); return gate.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>stub</title>' }); });
+      await page.goto(route.url, { waitUntil: 'load' });
+      const id = route.post.video.youtubeId;
+      const frame = page.locator('.blog-media-frame-video');
+      const cover = frame.locator('a.blog-video-cover');
+      check(youtube.length === 0, `${label}: YouTube was contacted before the click (${youtube.join(', ')})`);
+      check(await cover.getAttribute('href') === `https://www.youtube.com/watch?v=${id}`, `${label}: cover does not link to the video`);
+      check(/play video/i.test(await cover.innerText()), `${label}: cover has no visible play label`);
+      // Page coordinates, so scrolling to the focused control does not count as movement.
+      const box = () => page.evaluate(() => { const rect = document.querySelector('.blog-media-frame-video').getBoundingClientRect(); return { y: rect.top + scrollY, width: rect.width, height: rect.height, pageHeight: document.documentElement.scrollHeight }; });
+      const before = await box();
+      await cover.focus();
+      await page.keyboard.press('Enter');
+      const player = frame.locator('iframe');
+      await player.waitFor({ state: 'attached', timeout: 5000 }).catch(() => {});
+      check(await player.count() === 1 && await cover.count() === 0, `${label}: the player did not replace the cover`);
+      if (await player.count() === 1) {
+        check(await player.getAttribute('src') === `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`, `${label}: player address is ${await player.getAttribute('src')}`);
+        check(Boolean(await player.getAttribute('title')), `${label}: player has no title`);
+        check(await page.evaluate(() => document.activeElement?.tagName === 'IFRAME'), `${label}: focus did not move to the player`);
+        const after = await box();
+        check(Math.abs(after.width - before.width) <= .5 && Math.abs(after.height - before.height) <= .5 && Math.abs(after.y - before.y) <= .5 && after.pageHeight === before.pageHeight, `${label}: the frame moved when the player loaded`);
+        check(youtube.length > 0 && youtube.every(url => new URL(url).hostname === 'www.youtube-nocookie.com'), `${label}: unexpected player requests ${youtube.join(', ')}`);
+      }
+    } finally {
+      await context.close();
+    }
+  }
 
   // 5. No JavaScript: full content, hidden chip toolbar, hero links jump to the list, native table and lists.
   const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });

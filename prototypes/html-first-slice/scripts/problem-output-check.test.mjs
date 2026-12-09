@@ -136,9 +136,9 @@ const failsPrivately = (fn, pattern, secrets) => {
   return error;
 };
 const esc = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const CLOUDINARY_LOGO = 'https://res.cloudinary.com/synthetic-cloud/image/upload/v1/synthetic/logo-two.png';
-const CLOUDINARY_1X = 'https://res.cloudinary.com/synthetic-cloud/image/upload/w_130,f_auto,q_auto:eco/v1/synthetic/logo-two.png';
-const CLOUDINARY_2X = 'https://res.cloudinary.com/synthetic-cloud/image/upload/w_260,f_auto,q_auto:eco/v1/synthetic/logo-two.png';
+const HOSTED_LOGO = '/images/content/synthetic-logo-two.260.webp';
+const HOSTED_1X = '/images/content/synthetic-logo-two.130.webp';
+const HOSTED_2X = '/images/content/synthetic-logo-two.260.webp';
 // Index 2 deliberately repeats index 0: repetition is inherited copy the
 // renderer must preserve. Indexes 0, 2 and 3 share one category.
 const syntheticReviews = () => ({
@@ -151,7 +151,7 @@ const syntheticReviews = () => ({
   ],
   partnerLogos: [
     { src: '/synthetic/logos/logo-one.svg', alt: 'Synthetic logo one' },
-    { src: CLOUDINARY_LOGO, alt: 'Synthetic logo two' },
+    { src: HOSTED_LOGO, alt: 'Synthetic logo two' },
   ],
 });
 const figureHtml = (item, index) => `<figure class="source-testimonials-item" data-testimonials-item data-index="${index}" data-category="${item.category}"><blockquote><p class="source-testimonials-quote">"${esc(item.quote)}"</p></blockquote><figcaption><span class="source-testimonials-name">${esc(item.name)}</span><span class="source-testimonials-company">${item.business ? `${esc(item.business)} · ` : ''}<a href="${esc(GOOGLE_REVIEWS_URL)}">Google review</a></span></figcaption></figure>`;
@@ -184,15 +184,13 @@ const reviewSecrets = data => [
   ...data.testimonials.flatMap(item => [item.quote, item.name, ...(item.business ? [item.business] : [])]),
   ...Object.values(data.testimonialCategories),
   ...data.partnerLogos.flatMap(logo => [logo.src, logo.alt]),
-  'res.cloudinary.com',
+  'synthetic-logo-two',
 ];
 
-test('expectedLogoImage restates the SmartImage Cloudinary formula for the 130px and 2x candidates', () => {
-  assert.deepEqual(expectedLogoImage({ src: CLOUDINARY_LOGO, alt: 'Synthetic logo two' }), { src: CLOUDINARY_1X, srcset: `${CLOUDINARY_1X} 1x, ${CLOUDINARY_2X} 2x`, alt: 'Synthetic logo two' });
-  // Non-Cloudinary sources and Cloudinary URLs without /upload/ are untouched; an already-optimised URL is not doubled.
+test('expectedLogoImage restates the self-hosted rendition rule for the 130px and 2x candidates', () => {
+  assert.deepEqual(expectedLogoImage({ src: HOSTED_LOGO, alt: 'Synthetic logo two' }), { src: HOSTED_1X, srcset: `${HOSTED_1X} 1x, ${HOSTED_2X} 2x`, alt: 'Synthetic logo two' });
+  // Any other source is untouched.
   assert.deepEqual(expectedLogoImage({ src: '/synthetic/logos/logo-one.svg', alt: 'one' }), { src: '/synthetic/logos/logo-one.svg', srcset: '/synthetic/logos/logo-one.svg 1x, /synthetic/logos/logo-one.svg 2x', alt: 'one' });
-  assert.equal(expectedLogoImage({ src: 'https://res.cloudinary.com/synthetic-cloud/image/fetch/logo.png', alt: 'x' }).src, 'https://res.cloudinary.com/synthetic-cloud/image/fetch/logo.png');
-  assert.equal(expectedLogoImage({ src: CLOUDINARY_1X, alt: 'x' }).src, CLOUDINARY_1X);
   assert.equal(expectedLogoImage({ src: 'https://cdn.example.test/image/upload/logo.png', alt: 'x' }).src, 'https://cdn.example.test/image/upload/logo.png');
 });
 
@@ -265,18 +263,18 @@ test('category keys, labels, tab order and counts are compared exactly', () => {
   reviewsFail(renderTestimonials(extraTab), data, /testimonial tab count differs/, secrets);
 });
 
-test('logo src, srcset and alt must follow the Cloudinary formula over the projection, in order', () => {
+test('logo src, srcset and alt must follow the rendition rule over the projection, in order', () => {
   const data = syntheticReviews();
   const secrets = [...reviewSecrets(data), 'Reworded synthetic alt'];
   const realt = syntheticReviews(); realt.partnerLogos[1].alt = 'Reworded synthetic alt';
   reviewsFail(renderTestimonials(realt), data, /^\/synthetic-route: logo 1 alt differs from the projection$/, secrets);
-  // Unoptimised Cloudinary src, or a srcset whose 2x candidate is not the 260px URL.
+  // The stored 260px src in place of the 130px rendition, or a srcset whose 2x candidate is not the 260px URL.
   reviewsFail(renderTestimonials(data, { logoImage: logo => ({ src: logo.src, srcset: `${logo.src} 1x, ${logo.src} 2x`, alt: logo.alt }) }), data, /logo 1 src differs from the SmartImage formula/, secrets);
   reviewsFail(renderTestimonials(data, { logoImage: logo => { const image = expectedLogoImage(logo); return { ...image, srcset: `${image.src} 1x, ${image.src} 2x` }; } }), data, /logo 1 srcset differs from the LogoCarousel 1x\/2x formula/, secrets);
-  // Dropping the 2x candidate fails on the first logo, Cloudinary or not.
+  // Dropping the 2x candidate fails on the first logo, self-hosted or not.
   reviewsFail(renderTestimonials(data, { logoImage: logo => { const image = expectedLogoImage(logo); return { ...image, srcset: `${image.src} 1x` }; } }), data, /logo 0 srcset differs/, secrets);
-  // A different quality preset in the formula is not the source formula.
-  reviewsFail(renderTestimonials(data).replaceAll('q_auto:eco', 'q_auto:good'), data, /logo 1 src differs/, secrets);
+  // A different width in the rendition name is not the source rule.
+  reviewsFail(renderTestimonials(data).replaceAll('synthetic-logo-two.130.webp', 'synthetic-logo-two.140.webp'), data, /logo 1 src differs/, secrets);
   const swapped = syntheticReviews(); swapped.partnerLogos.reverse();
   reviewsFail(renderTestimonials(swapped), data, /logo 0 src differs/, secrets);
   const dropped = syntheticReviews(); dropped.partnerLogos.pop();

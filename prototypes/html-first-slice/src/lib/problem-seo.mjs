@@ -16,7 +16,7 @@ export const problemCanonical = slug => `${baseUrl}/${slug}`;
 // Fixed dates copied from the React page's inline articleSchema.
 export const datePublished = '2025-06-01T00:00:00+00:00';
 export const dateModified = '2026-03-04T00:00:00+00:00';
-const logoUrl = 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png';
+const logoUrl = 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png';
 
 export function articleSchema(page) {
   return {

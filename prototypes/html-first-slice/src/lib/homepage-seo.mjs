@@ -74,7 +74,7 @@ const organization = () => ({
     { '@type': 'PropertyValue', propertyID: 'VAT', value: 'GB199976510' },
   ],
   url: BASE_URL,
-  logo: 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png',
+  logo: 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png',
   description: 'Business IT support for SMEs across Shropshire, Herefordshire and the wider UK. Fast remote response, proactive security, and jargon-free service.',
   foundingDate: '2014',
   founders: [{ '@type': 'Person', name: 'Sam James' }],

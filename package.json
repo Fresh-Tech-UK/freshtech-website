@@ -15,7 +15,6 @@
     "deploy:20i": "bash \"$HOME/Library/Application Support/freshtech-deploy/run.sh\""
   },
   "devDependencies": {
-    "cloudinary": "^2.9.0",
     "playwright": "^1.58.2"
   }
 }
