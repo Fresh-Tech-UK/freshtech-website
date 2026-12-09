@@ -48,6 +48,8 @@ PROOF_ENDPOINT = 'server/api/website-proof.php'
 PROOF_ENDPOINT_RULE = 'RewriteRule ^api/website-(metrics|feedback)$ /server/api/website-proof.php [END]'
 GOOGLE_ENDPOINT = 'server/api/google-rating.php'
 GOOGLE_ENDPOINT_RULE = 'RewriteRule ^api/google-rating$ /server/api/google-rating.php [END]'
+BANNER_ENDPOINT = 'server/api/email-banner.php'
+BANNER_ENDPOINT_RULE = 'RewriteRule ^email/(?:banner\\.png|banner-link)$ /server/api/email-banner.php [END]'
 PREVIEW_MARKERS = (b'preview.fresh-tech.uk', b'class="prototype-banner"', b'/.netlify/')
 
 
@@ -67,7 +69,7 @@ def package(source, manifest_path, output, mode='preview'):
     for row in manifest['files']:
         name = row['path']
         relative = PurePosixPath(name)
-        endpoint = mode == 'production' and name in (PRODUCTION_ENDPOINT, PROOF_ENDPOINT, GOOGLE_ENDPOINT)
+        endpoint = mode == 'production' and name in (PRODUCTION_ENDPOINT, PROOF_ENDPOINT, GOOGLE_ENDPOINT, BANNER_ENDPOINT)
         if (relative.is_absolute() or '..' in relative.parts or '\\' in name
                 or ':' in name or str(relative) != name or name in files
                 or (name != '.htaccess' and not endpoint and (relative.suffix.lower() not in allowed
@@ -104,6 +106,8 @@ def package(source, manifest_path, output, mode='preview'):
             raise ValueError('Google rating endpoint and rewrite must ship together')
         if GOOGLE_ENDPOINT in files and PROOF_ENDPOINT not in files:
             raise ValueError('Google rating endpoint requires the public JSON helper')
+        if (BANNER_ENDPOINT in files) != (BANNER_ENDPOINT_RULE in htaccess):
+            raise ValueError('Email banner endpoint and rewrite must ship together')
         if 'X-Robots-Tag' in htaccess or 'preview.fresh-tech.uk' in htaccess:
             raise ValueError('Production routing configuration contains preview settings')
         for name, body in files.items():

@@ -171,6 +171,8 @@ export function compileApacheStaticConfig(source, { mode, previewSendEmail = fal
       '# Anonymous public proof. Fixed paths; PHP never forwards visitor credentials.',
       'RewriteRule ^api/website-(metrics|feedback)$ /server/api/website-proof.php [END]',
       'RewriteRule ^api/google-rating$ /server/api/google-rating.php [END]',
+      '# Seasonal email signature banner and its link. Fixed paths; PHP only redirects.',
+      'RewriteRule ^email/(?:banner\\.png|banner-link)$ /server/api/email-banner.php [END]',
     );
   }
   if (mode === 'preview') {
