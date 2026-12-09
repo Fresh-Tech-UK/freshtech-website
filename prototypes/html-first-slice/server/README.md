@@ -115,3 +115,13 @@ Do these one at a time, with `recipients` set to a test inbox you control:
    failure and no email.
 7. Only then change `recipients` to the real inbox, and set
    `allow_preview_origin` back to `false`.
+
+## Email signature banner (`api/email-banner.php`)
+
+Signatures that cannot schedule banners themselves (the SuperOps reply template)
+use two fixed addresses: `/email/banner.png` redirects to today's banner in
+`public/email/banners/`, and `/email/banner-link` to the page it advertises. The
+schedule matches the Exclaimer signatures and lives in `email_banner_ranges()`:
+UK dates, shortest range wins, Cyber Essentials Plus otherwise. Safer Internet
+Day and World Password Day are worked out each year, so nothing needs re-dating.
+The `.htaccess` rewrite and the release packaging include it automatically.

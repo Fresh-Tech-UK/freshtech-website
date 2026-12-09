@@ -20,6 +20,16 @@ test('Google aggregate has one exact production route and no preview handler', (
   assert.doesNotMatch(compileApacheStaticConfig(source, { mode: 'preview' }), /google-rating/);
 });
 
+test('email signature banner has one exact production route and no preview handler', () => {
+  const production = compileApacheStaticConfig(source, { mode: 'production' });
+  assert.ok(production.includes('RewriteRule ^email/(?:banner\\.png|banner-link)$ /server/api/email-banner.php [END]'));
+  assert.equal((production.match(/email-banner\.php/g) ?? []).length, 1);
+  assert.doesNotMatch(compileApacheStaticConfig(source, { mode: 'preview' }), /email-banner/);
+  const pattern = /^email\/(?:banner\.png|banner-link)$/;
+  for (const path of ['email/banner.png', 'email/banner-link']) assert.match(path, pattern);
+  for (const path of ['email/bannerxpng', 'email/banner.png/', 'email/banners/summer.png', 'email/logo.png']) assert.doesNotMatch(path, pattern);
+});
+
 test('copied fonts receive a bounded cache lifetime without immutable semantics', () => {
   const output = compileApacheStaticConfig(source, { mode: 'preview' });
   assert.ok(output.includes('<If "%{REQUEST_URI} =~ m#^/fonts/.*\\.(woff2?|ttf|otf)$#">\n  Header set Cache-Control "public, max-age=86400, must-revalidate"\n</If>'));
@@ -211,7 +221,7 @@ test('routes the lead endpoint to PHP in production and hides server internals',
   assert.ok(production.includes(deny));
   assert.ok(production.indexOf(deny) < production.indexOf(route));
   assert.ok(production.indexOf(route) < production.indexOf('# Ordered legacy redirects'));
-  assert.equal(production.split('/server/').length, 4);
+  assert.equal(production.split('/server/').length, 5);
   const proof = 'RewriteRule ^api/website-(metrics|feedback)$ /server/api/website-proof.php [END]';
   assert.ok(production.includes(proof));
   assert.ok(production.indexOf(deny) < production.indexOf(proof));
