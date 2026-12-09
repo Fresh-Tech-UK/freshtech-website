@@ -34,6 +34,8 @@ output { min-width: 52px; color: var(--white); font: 400 28px/1 'Bungee', sans-s
 .total .minimum-message { margin-top: 9px; color: var(--yellow); }
 .quote-link { display: block; margin-top: 19px; padding: 12px; background: var(--accent); color: var(--ink); font-weight: 800; text-align: center; text-decoration: none; }
 .pricing-page .fine-print { margin: 9px 0 0; color: #c6cbd0; font-size: 11px; text-align: center; }
+.pricing-page .larger-teams { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.16); color: #e3e6e9; font-size: 13px; line-height: 1.5; text-align: center; }
+.pricing-page .larger-teams a { color: var(--white); font-weight: 700; }
 
 @media (min-width: 768px) {
   .hero { padding: 72px 32px 80px; }
