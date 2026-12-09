@@ -213,6 +213,10 @@ export function compileApacheStaticConfig(source, { mode, previewSendEmail = fal
   if (mode === 'preview') lines.push('Header always set X-Robots-Tag "noindex, nofollow"');
 
   lines.push(
+    '# Email signature images are shown inside other sites (webmail, the helpdesk).',
+    '<If "%{REQUEST_URI} =~ m#^/email/#">',
+    '  Header always set Cross-Origin-Resource-Policy "cross-origin"',
+    '</If>',
     '',
     '# Cache generated HTML conservatively and Vite fingerprinted assets immutably.',
     '<FilesMatch "(^|/)index\\.html$">',
