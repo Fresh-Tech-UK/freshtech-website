@@ -26,7 +26,7 @@ check(JSON.stringify(actualSections) === JSON.stringify(expectedSections), `Pric
 for (const expected of [
   PRICING_H1, 'One plan. No tiers to pick from.', 'What every client gets',
   'What is not in the monthly fee', 'The terms, in plain English', 'Compare the real cost',
-  'The three blockers. Addressed.', "Not sure what you're paying for?", "20 minutes. That's all it takes.",
+  'The elephants in the room', "Not sure what you're paying for?", "20 minutes. That's all it takes.",
 ]) check(hasText(expected), `Pricing output is missing source copy: ${expected}`);
 
 const plan = pricing.plan;

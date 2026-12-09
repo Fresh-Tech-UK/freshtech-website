@@ -114,12 +114,28 @@
   ],
   "objections": [
     {
-      "q": "\"Switching providers sounds like a nightmare.\"",
-      "a": "We coordinate everything with your outgoing IT company. Your staff won't notice a thing; they'll just start getting faster responses. Zero downtime. We've done this dozens of times."
+      "q": "\"You're not the cheapest.\"",
+      "a": "No, and we are not trying to be. The price is what it costs to do the job properly: the backup, the 24/7 monitoring, the secure setup and people who pick up the phone. Compare like for like: all of it is included as standard, and cheaper quotes often leave some of it out. If your budget for IT is nearer £50 a month, we are not the right fit for each other, and we would rather say so now."
+    },
+    {
+      "q": "\"£150 a month is a lot for one or two people.\"",
+      "a": "It is a minimum, and it gives you room to grow. A one-person business can take on a second person, with a computer each, and still pay £150. The only thing that goes up is your Microsoft 365 licences, because Microsoft charges for those per person."
+    },
+    {
+      "q": "\"Will the price jump as we grow?\"",
+      "a": "No. There is no higher tier to be moved onto and no re-quote. Each person you add is £55 and each computer is £15, the same rates as on this page, and the price is fixed for your first year."
     },
     {
       "q": "\"Why can't we leave out the bits we don't need?\"",
-      "a": "Because the parts people want to drop are the ones that matter on a bad day: the backup, the 24/7 monitoring, the secure setup. Compare like for like. This is in as standard, and cheaper quotes often leave it out."
+      "a": "Because the parts people want to drop are the ones that matter on a bad day. We have enough experience to know what a business needs as a minimum, and neither of us wants the stress of finding out the backup was never switched on."
+    },
+    {
+      "q": "\"Twelve months is a commitment.\"",
+      "a": "It is, and it works both ways. The first year is what lets us include your setup and fix your price. It is not there to hold you to poor support. After that it is month to month, and it never locks you in again."
+    },
+    {
+      "q": "\"Switching providers sounds like a nightmare.\"",
+      "a": "We coordinate everything with your outgoing IT company. Your staff won't notice a thing; they'll just start getting faster responses. Zero downtime. We've done this dozens of times."
     },
     {
       "q": "\"How do we know you'll actually respond quickly?\"",
