@@ -49,12 +49,10 @@ const rawText = node => (node.children ?? []).map(child => (child.type === TEXT_
 const decorative = node => byName(node, 'svg').every(svg => attr(svg, 'aria-hidden') === 'true');
 const siteTitle = raw => ((`${raw} | Fresh Tech IT Support`).length <= 65 ? `${raw} | Fresh Tech IT Support` : (`${raw} | Fresh Tech`).length <= 65 ? `${raw} | Fresh Tech` : raw);
 const readingTime = content => `${Math.max(1, Math.ceil(content.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().split(' ').filter(word => word.length > 0).length / 200))} min read`;
-const CLOUDINARY_IMAGE = /^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/(?:f_auto,q_auto\/)?/;
-// Resized delivery must keep the source image path; any other URL (for example
-// a video poster frame under /video/upload/) is emitted unchanged.
-// Self-hosted portraits are emitted as the 256px WebP sibling of the source PNG.
+// Self-hosted portraits are emitted as the 256px WebP sibling of the source
+// PNG; any other URL is emitted unchanged.
 const LOCAL_TEAM_IMAGE = /^(\/images\/team\/[a-z0-9-]+)\.png$/;
-const sameImage = (emitted, source) => (LOCAL_TEAM_IMAGE.test(source) ? emitted === source.replace(LOCAL_TEAM_IMAGE, '$1-256.webp') : CLOUDINARY_IMAGE.test(source) ? emitted.endsWith(`/${source.replace(CLOUDINARY_IMAGE, '')}`) : emitted === source);
+const sameImage = (emitted, source) => (LOCAL_TEAM_IMAGE.test(source) ? emitted === source.replace(LOCAL_TEAM_IMAGE, '$1-256.webp') : emitted === source);
 // Article cards on a profile show the 640x360 WebP crop of a self-hosted post image.
 const sameCardImage = (emitted, source) => { const stem = source.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1]; return stem ? emitted === `/images/content/${stem}.640x360.webp` : sameImage(emitted, source); };
 const absoluteImage = source => (source.startsWith('/') ? `${BASE_URL}${source}` : source);

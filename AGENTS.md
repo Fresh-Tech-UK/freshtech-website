@@ -8,7 +8,7 @@ this file is the operating guide: read it before making changes.
 ## Stack
 - Production is the **Astro 7** static site in `prototypes/html-first-slice/`, served by **Apache with small PHP handlers on 20i**.
 - Pages emit static HTML. PHP handlers live under `server/api/` in that project; private configuration stays outside `public_html`.
-- The repository root holds shared content (`data/`, `content/`), the Apache routing source (`hosting/routing.json`), the sitemap/RSS generators, and the gate, packaging and deploy scripts in `scripts/`. The root `package.json` only provides Playwright for the browser gate and the Cloudinary upload helper.
+- The repository root holds shared content (`data/`, `content/`), the Apache routing source (`hosting/routing.json`), the sitemap/RSS generators, and the gate, packaging and deploy scripts in `scripts/`. The root `package.json` only provides Playwright for the browser gate.
 - The former React/Vite app and its Netlify rollback were retired on 30 October 2026. They remain in this repository's Git history and the private `mrapoc/freshtech-website-archive`.
 
 ## Content is data-driven: this is the most important thing
