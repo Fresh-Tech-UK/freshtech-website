@@ -9,11 +9,18 @@ concurrency:
   cancel-in-progress: true
 jobs:
   workspace-standards:
-    runs-on: ubuntu-latest
+    # A repository that sets CI_RUNS_ON (a JSON runner label or list, such as
+    # ["self-hosted","supporthq-worker"]) runs this on its own runner and pays
+    # no GitHub-hosted minutes; one that does not keeps ubuntu-latest.
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      # setup-python cannot install on a self-hosted Mac (it always writes to
+      # /Users/runner), and check.py is standard library only, so a
+      # self-hosted runner uses its own python3.
+      - if: runner.environment == 'github-hosted'
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.13'
-      - run: python -B .workspace/check.py
+      - run: python3 -B .workspace/check.py
