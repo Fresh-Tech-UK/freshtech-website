@@ -113,7 +113,7 @@ test('emits exact security and cache headers, with preview indexing protection',
     assert.match(output, /Header always set Permissions-Policy "camera=\(\), microphone=\(\), geolocation=\(\), payment=\(\)"/);
     assert.match(output, /Header always set Cross-Origin-Opener-Policy "same-origin"/);
     assert.match(output, /Header always set Cross-Origin-Resource-Policy "same-site"/);
-    assert.ok(output.includes('<If "%{REQUEST_URI} =~ m#^/email/#">\n  Header always set Cross-Origin-Resource-Policy "cross-origin"\n</If>'));
+    assert.ok(output.includes('<If "%{THE_REQUEST} =~ m#^[A-Z]+ /email/#">\n  Header always set Cross-Origin-Resource-Policy "cross-origin"\n</If>'));
     assert.equal(output.match(/Cross-Origin-Resource-Policy "cross-origin"/g).length, 1);
   }
   assert.match(preview, /Header always set X-Robots-Tag "noindex, nofollow"/);

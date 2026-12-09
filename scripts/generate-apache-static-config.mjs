@@ -214,7 +214,8 @@ export function compileApacheStaticConfig(source, { mode, previewSendEmail = fal
 
   lines.push(
     '# Email signature images are shown inside other sites (webmail, the helpdesk).',
-    '<If "%{REQUEST_URI} =~ m#^/email/#">',
+    '# THE_REQUEST is the original request line, so this also covers the banner redirect.',
+    '<If "%{THE_REQUEST} =~ m#^[A-Z]+ /email/#">',
     '  Header always set Cross-Origin-Resource-Policy "cross-origin"',
     '</If>',
     '',
