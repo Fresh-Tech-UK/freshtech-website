@@ -1,13 +1,13 @@
 ---
 title: Sub-processors
-last_updated: "2026-11-16"
+last_updated: "2026-12-09"
 slug: sub-processors
 summary: The third parties Fresh Tech uses to deliver its services, where they process data, and how changes are notified.
 ---
 
 # Sub-processors
 
-Last updated 16 November 2026. This page is Annex 3 to our [Data Processing Terms](/dpa).
+Last updated 9 December 2026. This page is Annex 3 to our [Data Processing Terms](/dpa).
 
 To deliver our services we rely on a small number of third party platforms. Where those platforms process personal data on behalf of our clients, they are sub-processors under Article 28 of the UK GDPR. This page lists them, where they process data, and the legal mechanism that covers any transfer outside the United Kingdom.
 
@@ -36,4 +36,4 @@ If you would like to receive sub-processor notices at an additional address, ema
 | Date | Change |
 |---|---|
 | 14 September 2026 | First published list. |
-| 16 November 2026 | Published with Terms of Business 1.1. Dropsuite added (Microsoft 365 backup). Huntress entry now names security awareness training. |
+| 9 December 2026 | Published with Terms of Business 1.1. Dropsuite added (Microsoft 365 backup). Huntress entry now names security awareness training. |
