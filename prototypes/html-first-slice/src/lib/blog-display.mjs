@@ -1,4 +1,3 @@
-import { cloudinarySrcset } from './cloudinary-image.mjs';
 import { contentImageSrcset, contentImageVariant } from './content-image.mjs';
 // Listing and article ordering rules copied from pages-v2/BlogPageV2.tsx and
 // pages-v2/BlogPostPageV2.tsx. Input is the generated published record set
@@ -55,5 +54,5 @@ export const badgeTextColour = category => ([T.primary, T.accent].includes(colou
 // renditions (src is the 1200px one); any other URL keeps its stored src.
 export const ARTICLE_IMAGE_WIDTHS = Object.freeze([480, 720, 1200, 1600]);
 export const ARTICLE_IMAGE_SIZES = '(min-width: 768px) min(calc(100vw - 64px), 880px), calc(100vw - 40px)';
-export const articleImageSrcset = url => contentImageSrcset(url, ARTICLE_IMAGE_WIDTHS) ?? cloudinarySrcset(url, ARTICLE_IMAGE_WIDTHS);
+export const articleImageSrcset = url => contentImageSrcset(url, ARTICLE_IMAGE_WIDTHS) ?? undefined;
 export const articleImageSrc = url => contentImageVariant(url, 1200) ?? url;

@@ -73,14 +73,9 @@ test('fixed copy is frozen, complete, and matches the React source strings', () 
   assert.deepEqual(explainerCopy.ctaSecondary, { label: 'View All Services', href: '/services' });
 });
 
-test('hero images are served as 2:1 Cloudinary crops at fixed widths; other URLs pass through', async () => {
+test('hero images that are not self-hosted pass through unchanged', async () => {
   const { heroImageSources } = await import('./technology-display.mjs');
-  const base = 'https://res.cloudinary.com/djkmeg5se/image/upload/';
-  const sources = heroImageSources(`${base}f_auto,q_auto/vpn-hero.jpg`);
-  assert.equal(sources.src, `${base}w_1200,c_fill,ar_2:1,f_auto,q_auto/vpn-hero.jpg`);
-  assert.equal(sources.srcset, [480, 720, 1200, 1600].map(width => `${base}w_${width},c_fill,ar_2:1,f_auto,q_auto/vpn-hero.jpg ${width}w`).join(', '));
-  assert.match(sources.sizes, /1100px/);
-  for (const other of [`${base}v1/f_auto,q_auto/x.jpg`, 'https://example.com/f_auto,q_auto/x.jpg', `${base}f_auto,q_auto/x.jpg?y=1`]) {
+  for (const other of ['https://example.com/x.jpg', '/images/other/x.jpg']) {
     assert.deepEqual(heroImageSources(other), { src: other, srcset: undefined, sizes: undefined });
   }
 });

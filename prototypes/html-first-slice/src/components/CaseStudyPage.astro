@@ -1,9 +1,8 @@
 ---
-import { cloudinarySrcset } from '../lib/cloudinary-image.mjs';
 import { contentImageSrcset, contentImageVariant } from '../lib/content-image.mjs';
 const CASE_STUDY_IMAGE_WIDTHS = [480, 720, 1100, 1600];
 // Self-hosted images use their WebP renditions; any other URL keeps its stored src.
-const imageSrcset = (url: string) => contentImageSrcset(url, CASE_STUDY_IMAGE_WIDTHS) ?? cloudinarySrcset(url, CASE_STUDY_IMAGE_WIDTHS);
+const imageSrcset = (url: string) => contentImageSrcset(url, CASE_STUDY_IMAGE_WIDTHS) ?? undefined;
 const imageSrc = (url: string) => contentImageVariant(url, 1100) ?? url;
 // Structure and copy mirror pages-v2/CaseStudyDetailPageV2.tsx. The React page
 // passes outcome, challenge, solution and related outcomes through its small

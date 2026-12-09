@@ -52,33 +52,16 @@ export function categoryTabs(testimonials, categories) {
   }));
 }
 
-// optimizeCloudinaryUrl in SmartImage.tsx, verbatim: inject
-// w_{width},f_auto,q_auto:{preset} (or q_{number}) after /upload/ and leave
-// non-Cloudinary URLs untouched.
-export function optimizeCloudinaryUrl(url, width, quality = 'good') {
-  if (!url) return '';
-  if (!url.includes('res.cloudinary.com')) return url;
-  if (!url.includes('/upload/')) return url;
-  const isAuto = ['good', 'eco', 'best', 'low'].includes(quality);
-  const qParam = isAuto ? `q_auto:${quality}` : `q_${quality}`;
-  const params = ['f_auto', qParam];
-  if (width) params.unshift(`w_${width}`);
-  const paramStr = params.join(',');
-  if (url.includes(`/${paramStr}/`)) return url;
-  return url.replace('/upload/', `/upload/${paramStr}/`);
-}
-
-// LogoItem in LogoCarousel.tsx: 130px display width, 2x for retina, eco
-// quality, fixed 130x40 box, lazy and async.
+// Partner logos: 130px display width, 2x for retina, fixed 130x40 box, lazy
+// and async.
 export const LOGO_WIDTH = 130;
 export const LOGO_HEIGHT = 40;
-export const LOGO_QUALITY = 'eco';
 
 export function logoImage(logo) {
   if (!logo || typeof logo.src !== 'string' || !logo.src || typeof logo.alt !== 'string') throw new Error('Partner logo requires src and alt strings');
-  // Self-hosted logos use their WebP renditions at 1x and 2x; other URLs keep the Cloudinary rule.
-  const src = contentImageVariant(logo.src, LOGO_WIDTH) ?? optimizeCloudinaryUrl(logo.src, LOGO_WIDTH, LOGO_QUALITY);
-  const src2x = contentImageVariant(logo.src, LOGO_WIDTH * 2) ?? optimizeCloudinaryUrl(logo.src, LOGO_WIDTH * 2, LOGO_QUALITY);
+  // Self-hosted logos use their WebP renditions at 1x and 2x; any other URL is used as stored.
+  const src = contentImageVariant(logo.src, LOGO_WIDTH) ?? logo.src;
+  const src2x = contentImageVariant(logo.src, LOGO_WIDTH * 2) ?? logo.src;
   return {
     src,
     srcSet: `${src} 1x, ${src2x} 2x`,
