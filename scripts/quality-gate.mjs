@@ -45,6 +45,7 @@ for (const command of [
   'npm run test:standalone',
   'php -n server/tests/website-proof-test.php',
   'php -n server/tests/google-rating-test.php',
+  'php -n server/tests/email-banner-test.php',
   'php -n server/tests/send-email-test.php',
   'npm run build',
 ]) run(slice, command);
@@ -80,6 +81,7 @@ for (const command of [
   'npm run verify:pricing-browser',
   'npm run verify:case-studies-browser',
   'npm run verify:consent-ui',
+  'npm run verify:festive-browser',
   'npm run verify:fonts',
 ]) run(slice, command, browserEnv);
 

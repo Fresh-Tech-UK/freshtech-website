@@ -68,7 +68,7 @@ export function postSeo(post) {
   const { organization } = sharedSchemas();
   const article = {
     '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.excerpt,
-    ...(post.image ? { image: post.image } : {}),
+    ...(post.image ? { image: absoluteImage(post.image) } : {}),
     url: canonical, author: organizationRef, publisher: organizationRef, mainEntityOfPage: canonical,
     datePublished: post.isoDate, dateModified: post.isoDate,
   };
@@ -78,8 +78,8 @@ export function postSeo(post) {
       '@context': 'https://schema.org', '@type': 'VideoObject',
       name: post.video.title || post.title,
       description: post.video.caption || post.excerpt,
-      thumbnailUrl: [post.video.poster, post.image].filter(Boolean),
-      contentUrl: post.video.src,
+      thumbnailUrl: [post.video.poster, post.image].filter(Boolean).map(absoluteImage),
+      embedUrl: `https://www.youtube.com/embed/${post.video.youtubeId}`,
       uploadDate: post.isoDate,
       ...(post.video.duration ? { duration: post.video.duration } : {}),
       publisher: organizationRef,

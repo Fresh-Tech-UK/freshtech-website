@@ -65,15 +65,6 @@ const failures = [];
 const findings = [];
 const coverage = [];
 const requestedExternalHosts = new Set();
-const mockedImageUrls = new Set();
-const mockedMediaUrls = new Set();
-// Cloudinary fixtures, strictly scoped by resource type (mirrors the focused
-// blog-browser-check stubs). Anything else from that host is still an
-// unexpected external request and fails the run.
-const cloudinaryFixtures = {
-  image: { status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"/>' },
-  media: { status: 200, contentType: 'video/mp4', body: '' },
-};
 const vendorHosts = new Set(['www.googletagmanager.com', 'www.google-analytics.com', 'analytics.google.com', 'www.clarity.ms', 'c.clarity.ms']);
 let assertions = 0;
 let resolvedContrastCandidates = 0;
@@ -105,15 +96,12 @@ const report = async status => {
     },
     network: {
       externalHostsObserved: [...requestedExternalHosts].sort(),
-      mockedExternalImageCount: mockedImageUrls.size,
-      mockedExternalMediaCount: mockedMediaUrls.size,
-      note: 'External Cloudinary image responses are local SVG mocks and Cloudinary media (video) responses are empty video/mp4 mocks. Results prove element semantics and intrinsic layout only, not remote availability.',
+      note: 'Images are self-hosted and load from the served build. No external image or media host is allowed.',
     },
     findings,
     failures,
     limitations: [
       'Contrast uses computed colours and ancestor solid backgrounds; text over background images or gradients is reported as unresolved instead of guessed.',
-      'Image and video availability are not tested because external Cloudinary images and media are mocked.',
       'The 200% pass doubles every element computed font size after load. It models WCAG text-only enlargement, not page zoom or operating-system magnification.',
       'No-JavaScript and route-specific interactions remain covered by the existing focused browser gates, not repeated across every route here.',
     ],
@@ -147,12 +135,6 @@ const installNetworkPolicy = async page => {
     if (url.origin === baseUrl) return route.continue();
     if (route.request().method() === 'GET' && isBlockmarkBadge(url)) return route.fulfill(BLOCKMARK_STUB);
     requestedExternalHosts.add(url.hostname);
-    if (url.hostname === 'res.cloudinary.com') {
-      const resourceType = route.request().resourceType();
-      if (resourceType === 'image') { mockedImageUrls.add(url.href); return route.fulfill(cloudinaryFixtures.image); }
-      if (resourceType === 'media') { mockedMediaUrls.add(url.href); return route.fulfill(cloudinaryFixtures.media); }
-      // Any other Cloudinary resource type falls through to the unexpected-request failure below.
-    }
     if (url.hostname === 'helpdesk.fresh-tech.uk') {
       return route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
     }

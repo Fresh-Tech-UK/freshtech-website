@@ -1,4 +1,5 @@
 ---
+import { contentImageVariant } from '../lib/content-image.mjs';
 // Port of pages/ResourceCentrePage.tsx. Learning-path, essential-guide,
 // technology-explainer, crisis-help and quick-access card copy is literal
 // from that file (not data/content.ts), copied verbatim. Guides, blog posts
@@ -21,9 +22,8 @@ import { caseStudies } from '../generated/case-studies-data.mjs';
 
 const seo = { path: '/resources', title: 'Resource Centre', description: 'Guides, case studies, and FAQs to help your business master its technology. 10+ years of IT expertise in one place.' };
 
-// Mirrors components/SmartImage.tsx's optimizeCloudinaryUrl for the default
-// "good" quality preset used throughout this page.
-const cld = (url: string, transform: string) => url.replace('/upload/', `/upload/${transform},f_auto,q_auto:good/`);
+// A cropped rendition of a self-hosted content image; any other URL is used as stored.
+const crop = (url: string, width: number, height: number) => contentImageVariant(url, width, height) ?? url;
 
 const totalBlogPosts = blogPosts.length;
 const totalCaseStudies = caseStudies.length;
@@ -286,7 +286,7 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="cur
       <div class="rc-posts-grid">
         {latestPosts.map(post => (
           <a href={`/blog/${post.slug}`} class="rc-post-card">
-            <img src={cld(post.image, 'w_256,h_192,c_fill')} alt={post.title} width="128" height="96" loading="lazy" decoding="async" />
+            <img src={crop(post.image, 256, 192)} alt={post.title} width="128" height="96" loading="lazy" decoding="async" />
             <div>
               <div class="rc-post-date">{post.date}</div>
               <h3>{post.title}</h3>
@@ -305,7 +305,7 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="cur
             <a href={`/case-studies/${spotlightStudy.slug}`} class="rc-spotlight-cta">Read Full Mission Report</a>
           </div>
           <div class="rc-spotlight-image">
-            <img src={cld(spotlightStudy.image, 'w_800,h_600,c_fill')} alt={spotlightStudy.client} width="800" height="600" loading="lazy" decoding="async" />
+            <img src={crop(spotlightStudy.image, 800, 600)} alt={spotlightStudy.client} width="800" height="600" loading="lazy" decoding="async" />
           </div>
         </div>
       )}
@@ -322,7 +322,7 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="cur
   <section class="rc-buyers">
     <div class="sa-wrap rc-buyers-card">
       <div class="rc-buyers-book">
-        <img src="https://res.cloudinary.com/djkmeg5se/image/upload/w_320,f_auto,q_auto/Buyers-Guide.png" alt="The 2025 IT Services Buyer's Guide" width="320" height="427" loading="lazy" decoding="async" />
+        <img src="/images/content/buyers-guide.320.webp" srcset="/images/content/buyers-guide.320.webp 1x, /images/content/buyers-guide.640.webp 2x" alt="The 2025 IT Services Buyer's Guide" width="320" height="427" loading="lazy" decoding="async" />
         <div class="rc-buyers-flag">FREE COPY!</div>
       </div>
       <div class="rc-buyers-content">

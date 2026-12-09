@@ -12,7 +12,7 @@ import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
 // - the representative detail route and listing checked at 320px, 200% text,
 //   keyboard FAQ toggle, contrast, painted Bungee, slow-font same-document and no-JS.
 // Owned static server, explicit Chromium executable, sandbox on, and all
-// non-local requests blocked (Cloudinary stubbed) so no provider write can occur.
+// non-local requests blocked so no provider write can occur.
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
@@ -46,7 +46,6 @@ const routes = [listingRoute, ...detailRoutes];
 const representative = detailRoutes.reduce((longest, route) => route.h1.length > longest.h1.length ? route : longest);
 // Top frame only: init scripts also run in the sandboxed Cyber Essentials badge frame, which has no storage.
 const consentInit = () => window === window.top && localStorage.setItem('ft-cookie-consent-v1', JSON.stringify({ analytics: false, ts: Date.now() }));
-const stubImage = { status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="72" />' };
 
 // Declared outside the try so a Playwright exception mid-run still closes the
 // browser (and its connections) before the server is closed; otherwise
@@ -65,7 +64,6 @@ try {
       const url = new URL(route.request().url());
       if (url.hostname === '127.0.0.1') route.continue();
       else if (isBlockmarkBadge(url)) route.fulfill(BLOCKMARK_STUB);
-      else if (url.hostname === 'res.cloudinary.com') { state.external.push(url.hostname); route.fulfill(stubImage); }
       else { state.external.push(url.hostname); route.abort(); }
     });
     return state;
@@ -131,7 +129,7 @@ try {
         check(await page.locator('.industry-related-links a').count() === 4, `${viewport.name}/${route.name}: related links`);
       }
     }
-    check(state.external.every(host => host === 'res.cloudinary.com'), `${viewport.name}: unexpected external hosts ${state.external.join(',')}`);
+    check(state.external.length === 0, `${viewport.name}: unexpected external hosts ${state.external.join(',')}`);
     await context.close();
   }
 
@@ -226,7 +224,6 @@ try {
       const url = new URL(gate.request().url());
       if (url.hostname === '127.0.0.1') { if (url.pathname.startsWith('/fonts/')) await fontGate; await gate.continue(); }
       else if (isBlockmarkBadge(url)) await gate.fulfill(BLOCKMARK_STUB);
-      else if (url.hostname === 'res.cloudinary.com') await gate.fulfill(stubImage);
       else await gate.abort();
     });
     const geometry = () => page.evaluate(() => ({

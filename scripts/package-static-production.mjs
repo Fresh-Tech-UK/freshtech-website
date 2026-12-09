@@ -14,7 +14,7 @@ import { basename, resolve } from 'node:path';
 const repoRoot = resolve(import.meta.dirname, '..');
 const sliceDir = resolve(repoRoot, 'prototypes', 'html-first-slice');
 const distDir = resolve(sliceDir, 'dist-production');
-const ENDPOINT_PATHS = ['server/api/send-email.php', 'server/api/website-proof.php', 'server/api/google-rating.php'];
+const ENDPOINT_PATHS = ['server/api/send-email.php', 'server/api/website-proof.php', 'server/api/google-rating.php', 'server/api/email-banner.php'];
 const preserveEndpoints = process.argv.includes('--preserve-existing-endpoints');
 
 function run(command, args) {

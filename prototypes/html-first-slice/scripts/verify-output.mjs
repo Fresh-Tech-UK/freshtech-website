@@ -246,6 +246,8 @@ console.log(`/services listing verified: ${listingAssertions} assertions across 
 // Assertions are representative rather than a mirror of every rendered value;
 // record content is never printed, only slugs.
 let caseStudyAssertions = 0;
+// Self-hosted case study images render their 1100px WebP rendition (restated, not imported).
+const caseStudyImageSrc = url => { const stem = url.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1]; return stem ? `/images/content/${stem}.1100.webp` : url; };
 const csExpect = (condition, message) => { caseStudyAssertions++; if (!condition) throw new Error(message); };
 const caseStudySlugs = caseStudies.map(study => study.slug);
 const builtCaseStudySlugs = [];
@@ -298,7 +300,7 @@ const studies = displayStudies(caseStudies);
 for (const value of [
   'Client stories', 'From the businesses we support', 'Real jobs.', 'Real fixes.',
   'Stories from jobs we have done. Where a client is named, the story is theirs. Where the client is not named, the story is based on a real job and some details are illustrative.',
-  'Book a call', 'See pricing', 'Published case studies', 'Based on real jobs', '2014', 'Supporting businesses since', 'Based in Ludlow',
+  'Book a call', 'See pricing', 'Published case studies', 'Based on real jobs', '2014', 'Supporting businesses since', 'Founded in Ludlow',
   'Reviews', 'Customer feedback', 'Selected client stories', 'Support', 'Contact our helpdesk', 'Mon–Fri, 9am–5pm',
   'Featured stories', 'All case studies', `${studies.length} stories`, "Sectors we've worked in", "Don't see your sector? Call us anyway.",
   "We support any business with 5–50 staff across Shropshire, Herefordshire and the Welsh Borders. If we're not the right fit we'll say so.", 'Book a 20-min call',
@@ -354,7 +356,7 @@ for (const study of caseStudies) {
   }
   csExpect(study.testimonial ? html.includes('class="cs-testimonial"') && text.includes(decodeText(study.testimonial)) : !html.includes('class="cs-testimonial"'), `${label}: testimonial branch does not match source`);
   csExpect(study.disclosure ? html.includes('class="cs-disclosure"') && text.includes(decodeText(study.disclosure)) : !html.includes('class="cs-disclosure"'), `${label}: disclosure branch does not match source`);
-  csExpect(study.image ? html.includes(`<img src="${study.image}"`) : !html.includes('class="content-section cs-image-section"'), `${label}: image branch does not match source`);
+  csExpect(study.image ? html.includes(`<img src="${caseStudyImageSrc(study.image)}"`) : !html.includes('class="content-section cs-image-section"'), `${label}: image branch does not match source`);
   const stackItems = (html.match(/<ul class="cs-stack"[^>]*>([\s\S]*?)<\/ul>/)?.[1].match(/<li>/g) || []).length;
   csExpect(stackItems === (study.techStack?.length ?? 0), `${label}: techStack tags do not match source`);
   const relatedHrefs = [...html.matchAll(/<a class="cs-related-card" href="\/case-studies\/([^"]+)"/g)].map(match => match[1]);

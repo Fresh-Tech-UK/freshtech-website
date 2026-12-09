@@ -1,3 +1,4 @@
+import { contentImageSrcset, contentImageVariant } from './content-image.mjs';
 // Fixed copy and display rules of the technology family, copied verbatim from
 // pages/TechnologyLandingPage.tsx and pages/TechExplainerPage.tsx. Nothing here
 // is new editorial content; the strings are the current React output.
@@ -52,18 +53,15 @@ export function otherTechPages(directory, slug) {
   return directory.filter(page => page.slug !== slug);
 }
 
-// Hero image delivery. The source URLs are full-size Cloudinary originals
-// (`/upload/f_auto,q_auto/<id>`); the VPN original is about 740KB and was the
-// mobile LCP. The native frame is a 2:1 box at most 1100px wide, so the
-// same image is requested as 2:1 crops at a few widths and the browser picks
-// one. The crop matches the frame's `aspect-ratio: 2 / 1; object-fit: cover`,
+// Hero image delivery. The native frame is a 2:1 box at most 1100px wide, so
+// the self-hosted master is cut as 2:1 crops at a few widths and the browser
+// picks one. The crop matches the frame's `aspect-ratio: 2 / 1; object-fit: cover`,
 // so what is visible does not change. Any other URL is left untouched.
 export const HERO_IMAGE_WIDTHS = Object.freeze([480, 720, 1200, 1600]);
 export const HERO_IMAGE_SIZES = '(min-width: 768px) min(calc(100vw - 64px), 1100px), calc(100vw - 40px)';
-const CLOUDINARY_HERO = /^(https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/)f_auto,q_auto\/([^/?#]+)$/;
 export function heroImageSources(url) {
-  const match = typeof url === 'string' ? url.match(CLOUDINARY_HERO) : null;
-  if (!match) return { src: url, srcset: undefined, sizes: undefined };
-  const at = width => `${match[1]}w_${width},c_fill,ar_2:1,f_auto,q_auto/${match[2]}`;
-  return { src: at(1200), srcset: HERO_IMAGE_WIDTHS.map(width => `${at(width)} ${width}w`).join(', '), sizes: HERO_IMAGE_SIZES };
+  // Self-hosted masters: the same 2:1 crops as WebP renditions.
+  const local = contentImageSrcset(url, HERO_IMAGE_WIDTHS, [2, 1]);
+  if (local) return { src: contentImageVariant(url, 1200, 600), srcset: local, sizes: HERO_IMAGE_SIZES };
+  return { src: url, srcset: undefined, sizes: undefined };
 }

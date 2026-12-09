@@ -5,7 +5,7 @@ import { extname, relative, resolve, sep } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { parse } from 'ultrahtml';
 import { inspectMarker } from './lib/problem-inventory.mjs';
-import { CLARITY_URL, CLOUDINARY_ORIGIN, GA_URL, classifyRequest, describeRequestFailure, formatRequestFailures } from './lib/problem-browser-network.mjs';
+import { CLARITY_URL, GA_URL, classifyRequest, describeRequestFailure, formatRequestFailures } from './lib/problem-browser-network.mjs';
 import { TESTIMONIALS_FIXTURE_ATTRIBUTE } from './lib/testimonial-fixture.mjs';
 import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
 
@@ -34,8 +34,8 @@ import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
 //     a fallback snapshot is taken; H1, main and table geometry must not move
 //     after the fonts arrive (0.75px) and nothing may overflow.
 // Owned read-only 127.0.0.1 server, explicit Chromium, sandbox on, and the
-// Problem gate's unit-tested network policy (served origin only; Cloudinary
-// and, under accept only, the two exact vendor URLs stubbed; everything else
+// Problem gate's unit-tested network policy (served origin only; under
+// accept only, the two exact vendor URLs stubbed; everything else
 // aborted and recorded as a failure).
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -53,7 +53,6 @@ const GEOMETRY_TOLERANCE_PX = 0.75;
 const NETWORK_SETTLE_TIMEOUT_MS = 10000;
 const vendorHosts = new Set(['www.googletagmanager.com', 'www.google-analytics.com', 'analytics.google.com', 'www.clarity.ms', 'c.clarity.ms']);
 const isVendor = href => vendorHosts.has(new URL(href).hostname);
-const isCloudinary = href => new URL(href).origin === CLOUDINARY_ORIGIN;
 
 // 1. Discovery: marker-owned, fixture-marked pages only.
 const ELEMENT = 1;
@@ -152,7 +151,7 @@ try {
     check(state.errors.length === 0, `${label}: browser errors ${state.errors.join('; ')}`);
     check(state.blocked.length === 0, `${label}: blocked requests ${state.blocked.join(', ')}`);
     check(state.failed.length === 0, `${label}: failed requests ${formatRequestFailures(state.failed)}`);
-    check(state.external.every(href => isCloudinary(href) || (vendors && (href === GA_URL || href === CLARITY_URL))), `${label}: unexpected external requests ${state.external.join(', ')}`);
+    check(state.external.every(href => vendors && (href === GA_URL || href === CLARITY_URL)), `${label}: unexpected external requests ${state.external.join(', ')}`);
   };
   const closeContext = async (context, page, label) => { await settleNetwork(page, label); await context.close(); };
   const settle = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));

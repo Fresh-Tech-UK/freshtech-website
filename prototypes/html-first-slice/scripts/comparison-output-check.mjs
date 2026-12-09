@@ -31,7 +31,7 @@ const FAMILY = 'comparisons';
 const FIXTURE_FLAG = '--testimonials-fixture';
 const BASE_URL = 'https://fresh-tech.uk';
 const DEFAULT_IMAGE = DEFAULT_SOCIAL_IMAGE;
-const LOGO_URL = 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png';
+const LOGO_URL = 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png';
 const STATIC_METADATA = {
   robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   'og:image': DEFAULT_IMAGE, 'og:image:width': '1200', 'og:image:height': '630', 'og:type': 'website', 'og:site_name': 'Fresh Tech IT Support', 'og:locale': 'en_GB',

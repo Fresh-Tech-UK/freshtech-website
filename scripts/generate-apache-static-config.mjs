@@ -10,8 +10,7 @@ const PUBLIC_EXTENSIONS = new Set([
 
 // The site needs no inline script: every executable script is an external same-origin module (enforced by
 // prototypes/html-first-slice/scripts/production-output-check.mjs), so
-// script-src omits 'unsafe-inline'. Third parties are limited to Cloudinary
-// media, consent-gated GA4 and Clarity, the helpdesk metrics feed and Google
+// script-src omits 'unsafe-inline'. Third parties are limited to consent-gated GA4 and Clarity, the helpdesk metrics feed and Google
 // DNS-over-HTTPS for the email checker, and frames only from Blockmark's
 // certificate registry (the Cyber Essentials badge). Inline styles remain allowed: pages
 // inline their stylesheets and use style attributes for layout tokens.
@@ -21,10 +20,10 @@ export const STATIC_SITE_HEADERS = Object.freeze({
     "script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
-    "img-src 'self' data: blob: https://res.cloudinary.com https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com",
+    "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com",
     "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://helpdesk.fresh-tech.uk https://dns.google",
-    "media-src 'self' https://res.cloudinary.com",
-    "frame-src https://registry.blockmarktech.com",
+    "media-src 'self'",
+    "frame-src https://registry.blockmarktech.com https://www.youtube-nocookie.com",
     "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -171,6 +170,8 @@ export function compileApacheStaticConfig(source, { mode, previewSendEmail = fal
       '# Anonymous public proof. Fixed paths; PHP never forwards visitor credentials.',
       'RewriteRule ^api/website-(metrics|feedback)$ /server/api/website-proof.php [END]',
       'RewriteRule ^api/google-rating$ /server/api/google-rating.php [END]',
+      '# Seasonal email signature banner and its link. Fixed paths; PHP only redirects.',
+      'RewriteRule ^email/(?:banner\\.png|banner-link)$ /server/api/email-banner.php [END]',
     );
   }
   if (mode === 'preview') {

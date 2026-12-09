@@ -26,7 +26,7 @@ test('guide graph: verbatim page Article, then Organization, then the auto bread
     headline: 'Test Sector IT Guide',
     description: guide.metaDesc,
     author: { '@type': 'Organization', name: 'Fresh Tech IT Support', '@id': 'https://fresh-tech.uk/#organization', url: 'https://fresh-tech.uk' },
-    publisher: { '@type': 'Organization', name: 'Fresh Tech IT Support', logo: { '@type': 'ImageObject', url: 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png' } },
+    publisher: { '@type': 'Organization', name: 'Fresh Tech IT Support', logo: { '@type': 'ImageObject', url: 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png' } },
     articleSection: 'Industry Guides',
     inLanguage: 'en-GB',
     isAccessibleForFree: true,

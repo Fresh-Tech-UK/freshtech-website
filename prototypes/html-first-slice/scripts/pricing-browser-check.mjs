@@ -63,7 +63,6 @@ try {
     const parsed = new URL(url);
     if (parsed.hostname === '127.0.0.1') return route.continue();
     if (isBlockmarkBadge(parsed)) return route.fulfill(BLOCKMARK_STUB);
-    if (parsed.hostname === 'res.cloudinary.com') return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="60"/>' });
     externalRequests.push(url);
     return route.abort();
   };

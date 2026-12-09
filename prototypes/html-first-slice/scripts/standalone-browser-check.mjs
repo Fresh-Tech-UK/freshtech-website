@@ -26,7 +26,7 @@ import { assessNoJsForms } from './lib/standalone-forms.mjs';
 //     visible review links to the Google reviews with visible keyboard focus,
 //     hidden ones cannot take focus, and no card overflows.
 // Owned 127.0.0.1 server, sandboxed Chromium, the shared network policy (served
-// origin only; Cloudinary images stubbed; everything else aborted and recorded).
+// origin only; everything else aborted and recorded).
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
@@ -265,7 +265,6 @@ try {
     });
     const linksOk = pool => pool.slots.every(slot => slot.links.every(links => links.length === 1 && links[0] === GOOGLE_REVIEWS_URL));
     const poolRoutes = [];
-    const baselineHeights = new Map();
     for (const route of routes) {
       for (const viewport of [narrow, phone, desktop]) {
         const context = await browser.newContext({ viewport, javaScriptEnabled: false });
@@ -277,7 +276,6 @@ try {
         const pool = await poolState(page);
         if (pool) {
           if (!poolRoutes.includes(route)) poolRoutes.push(route);
-          baselineHeights.set(`${route}/${viewport.name}`, pool.height);
           check(pool.slots.length >= 1 && pool.slots.some(slot => slot.total > 1), `${label}: pool must have a slot with more than one review`);
           check(pool.slots.every(slot => slot.shown.length === 1 && slot.shown[0] === 0 && slot.hiddenOk), `${label}: default must show the first review in every slot and hide the rest`);
           check(linksOk(pool), `${label}: a visible review does not link to the Google reviews`);
@@ -302,7 +300,19 @@ try {
         await page.waitForFunction(() => [...document.querySelectorAll('[data-review-pool-slot]')].every(slot => { const items = slot.querySelectorAll('[data-review-pool-item]'); return !items[items.length - 1].inert; }), null, { timeout: 5000 }).catch(() => {});
         const pool = await poolState(page);
         check(pool.slots.every(slot => slot.shown.length === 1 && slot.shown[0] === slot.total - 1 && slot.hiddenOk), `${label}: JavaScript did not swap in the random review per slot`);
-        check(Math.abs(pool.height - baselineHeights.get(`${route}/${viewport.name}`)) <= .5, `${label}: the swap changed the pool height (${pool.height} vs ${baselineHeights.get(`${route}/${viewport.name}`)} without JavaScript)`);
+        // Compare against the no-JS default in this same page load. The site's
+        // fonts use font-display: optional, so two separate loads can paint in
+        // different fonts and differ in height for reasons unrelated to the swap.
+        const defaultHeight = await page.evaluate(() => {
+          const pool = document.querySelector('[data-review-pool]');
+          const slots = [...pool.querySelectorAll('[data-review-pool-slot]')].map(slot => [...slot.querySelectorAll('[data-review-pool-item]')]);
+          const show = (items, index) => items.forEach((item, i) => { item.inert = i !== index; if (i === index) item.removeAttribute('aria-hidden'); else item.setAttribute('aria-hidden', 'true'); });
+          slots.forEach(items => show(items, 0));
+          const height = pool.getBoundingClientRect().height;
+          slots.forEach(items => show(items, items.length - 1));
+          return height;
+        });
+        check(Math.abs(pool.height - defaultHeight) <= .5, `${label}: the swap changed the pool height (${pool.height} vs ${defaultHeight} with the default reviews)`);
         check(linksOk(pool), `${label}: a visible review does not link to the Google reviews`);
         check(pool.fits, `${label}: a review card overflows`);
         check(await noOverflow(page), `${label}: page overflow`);

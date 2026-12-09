@@ -79,9 +79,11 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // 20i), added on 29 October 2026 at Sam's request; later sections renumber.
   '/privacy-policy': {
     text: [
-      [BASELINE_UPDATED, 'Last updated: 29 October 2026'],
+      [BASELINE_UPDATED, 'Last updated: 9 December 2026'],
       ['4. Security', '4. Who we share it with When you send a message through our website, it is delivered to our inbox by SMTP2GO, an email delivery service using servers in the UK and EU, and our website is hosted by 20i in the United Kingdom. Both act only on our instructions under a data processing agreement. We do not share your details with anyone else unless you ask us to or the law requires it. 5. Security'],
       ['5. Cookies', '6. Cookies'],
+      // 9 December 2026: one article plays a YouTube video on request.
+      ['unless you opt in via our cookie banner.', 'unless you opt in via our cookie banner. One article includes a YouTube video, which loads from YouTube only if you press play.'],
       ['6. Controlling', '7. Controlling'],
     ],
     headings: headings => headings.flatMap(([level, heading]) => {
@@ -91,7 +93,26 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       return [[level, renumbered ?? heading]];
     }),
   },
-  '/cookie-policy': { text: [[BASELINE_UPDATED, 'Last updated: 15 June 2026']] },
+  // 9 December 2026: one article plays a YouTube video on request (click to
+  // play), so both policies say what loads and when.
+  '/cookie-policy': {
+    text: [
+      [BASELINE_UPDATED, 'Last updated: 9 December 2026'],
+      ['The only non-essential ones we\'d like to set are anonymous analytics, and they only run if you say yes. You can change your mind any time using the button below.', 'The only non-essential ones we\'d like to set are anonymous analytics, and they only run if you say yes. One article has a YouTube video, which loads nothing from YouTube unless you press play. You can change your mind any time using the button below.'],
+      ['Changing your mind', 'Embedded video (only if you press play) One of our articles includes a video hosted on YouTube. We show a still image of our own in its place, so opening the page loads nothing from YouTube and sets no YouTube cookies. If you press play, the video loads from YouTube in its privacy-enhanced mode. From then on YouTube, which is part of Google, may store cookies or similar data on your device and receives technical details such as your IP address, under Google\'s own privacy policy. If you would rather it didn\'t, don\'t press play: the article explains the call in writing. Changing your mind'],
+      ['Turning off analytics here also clears the related cookies from your device.', 'Turning off analytics here also clears the related cookies from your device. Anything YouTube stores after you press play on a video is managed in your browser settings, not by this button.'],
+      ['for the tools above.', 'for the tools above, and Google\'s covers YouTube.'],
+    ],
+    headings: headings => headings.flatMap(h => (h[0] === 2 && h[1] === 'Changing your mind' ? [[2, 'Embedded video (only if you press play)'], h] : [h])),
+  },
+  // Keeper added on 27 November 2026 as an optional extra (resold, not part of
+  // every plan), so the hero line no longer says every client has the same stack.
+  '/technology-stack': {
+    text: [
+      ['This is the same stack across every client.', 'This is the same core stack across every client, with optional extras such as Keeper where they fit.'],
+      ['Microsoft 365 Productivity & Identity', 'Keeper Password Management (optional extra) An encrypted business password vault. Teams share logins through permissioned folders, staff can sign in with autofill without being shown the password, and audits flag weak and reused passwords across the business. Why we chose it We run our own business on it. Its zero-knowledge design means Keeper cannot read your passwords, and it makes starters and leavers far simpler to handle. Microsoft 365 Productivity & Identity'],
+    ],
+  },
   // The React breadcrumb repeats "Home" (component Home link plus the page's own
   // Home item); the native breadcrumb shows it once.
   '/support': {
@@ -446,11 +467,54 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // is inserted here after each team member's "power" line.
   '/about': {
     text: [
+      // Cyber Essentials Plus awarded 3 December 2026 (audited by Predatech).
+      ["We're certified Cyber Essentials + MS Partner.", "We're certified Cyber Essentials Plus and Microsoft Partner."],
+      ['now a core part of what we offer. 2026 Twelve years in', 'now a core part of what we offer. 2026 Cyber Essentials Plus Passed the independent technical audit, so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in'],
+      ['🛡️ Cyber Essentials Certified NCSC-approved scheme', '🛡️ Cyber Essentials Plus Certified UK government-backed scheme, independently audited'],
       ['Sam James Founder & Director Uptime Avenger Matthew Morgan',
         "Sam James Founder & Director Uptime Avenger Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee. Matthew Morgan"],
       ['Matthew Morgan Senior Engineer Network Whisperer The origin',
-        "Matthew Morgan Senior Engineer Network Whisperer Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you've finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel. The origin"],
+        "Matthew Morgan Senior Engineer Network Whisperer Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you've finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel. Sean Harris Senior Engineer Glitch Hunter Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym. A few more technicians Roxy and Teddy, Sam's sidekicks Roxy Head of Morale A gentle Labrador with a superpower for spotting when Sam could do with a screen break and a walk. Teddy Junior Lab Technician Our youngest recruit takes a paws-on approach to IT support. He's already mastered sit and stay. Fetching a support ticket is still a work in progress. The origin"],
+      // Sean Harris joined on 8 December 2026: a third team card and a timeline entry.
+      ['so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in', 'so our own security is tested by an outsider, not just self-declared. 2026 Sean joins the team Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience to the helpdesk. 2026 Twelve years in'],
+      // December 2026: engineers now in Ludlow, Leominster and Hereford, so the
+      // page leads with both counties rather than Ludlow alone. Sam owns and
+      // runs the business; the team has a say in how it works.
+      ["We're a small team of engineers based in Ludlow, Shropshire. Locally owned, employee-led, no call centres.",
+        "We're a team of engineers in Shropshire and Herefordshire, with our office in Ludlow. Locally owned and run, with the whole team shaping how we work, and no call centres."],
+      ['Still locally owned, still based in Ludlow, still answering the phone ourselves.',
+        'Still locally owned, now with engineers in Ludlow, Leominster and Hereford, and still answering the phone ourselves.'],
     ],
+    head: [
+      ['About Us: Locally-Owned IT Support in Ludlow', 'About Us: Shropshire and Herefordshire IT Support'],
+      ['Locally-owned IT support in Ludlow since 2014. No call centres, no ticket queues, just real engineers who know your business. Serving Shropshire and Herefordshire.',
+        'Locally owned IT support from Ludlow since 2014, with engineers in Shropshire and Herefordshire. No call centres or ticket queues, just people who know you.'],
+    ],
+    // Sam's dogs, Roxy and Teddy, have a small block under the team cards.
+    headings: headings => headings.flatMap(h => (h[0] === 2 && h[1] === 'How we got here' ? [[3, 'A few more technicians'], h] : [h])),
+    // December 2026: team card portraits are self-hosted in public/images/team
+    // (new suits), and Sean's pair follows Matthew's.
+    images: images => {
+      const card = (stem, alt) => [`/images/team/${stem}-20261208-card-330.webp`, alt];
+      const swaps = {
+        'sam-superhero-masked.png': 'sam-james-masked', 'sam-superhero-unmasked.png': 'sam-james-unmasked',
+        'matt-superhero-masked.png': 'matt-morgan-masked', 'matt-superhero-unmasked.png': 'matt-morgan-unmasked',
+      };
+      let swapped = 0;
+      const out = images.flatMap(([src, alt]) => {
+        // The hero photo is the homepage's self-hosted team photo (public/images/home-team-*).
+        if (src.includes('team-photo-1.jpg')) return [['/images/home-team-v1778511802-900.jpg', alt]];
+        const key = Object.keys(swaps).find(name => src.includes(name));
+        if (!key) return [[src, alt]];
+        swapped += 1;
+        const entry = card(swaps[key], alt);
+        return key === 'matt-superhero-unmasked.png' ? [entry, card('sean-harris-masked', 'Sean Harris, masked'), card('sean-harris-unmasked', 'Sean Harris'),
+          // Sam's dogs, Roxy and Teddy, follow the team cards.
+          ['/images/team/roxy-teddy-20261208-360.webp', 'Roxy, a golden Labrador, and Teddy, a black Labrador puppy, wearing blue capes']] : [entry];
+      });
+      if (swapped !== 4) throw new Error(`/about difference: expected 4 baseline team portraits, found ${swapped}`);
+      return out;
+    },
   },
   // WhyTrustUsPageV2.tsx shows three live helpdesk figures (response, call
   // wait, resolution). The shared live-metrics script (src/scripts/
@@ -458,6 +522,14 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // "response" and "callWait": there is no native key for average resolution
   // time, so rather than fake a permanently-"Loading…" figure, that stat is
   // dropped entirely.
+  // Team wording made headcount-free for the third engineer starting
+  // 8 December 2026, so it stays true as the team changes.
+  '/compare': {
+    text: [
+      ['Two engineers, you talk to one of us, directly', 'A named engineer you talk to directly'],
+      ['Two of us means continuous cover', 'A team, so you never depend on one person'],
+    ],
+  },
   '/why-trust-us': {
     text: [
       ['Loading… Avg resolution Last 30 days Reviews', 'Reviews'],
@@ -467,6 +539,12 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       // contrast against its background. aria-hidden subtrees are excluded
       // from the parity text, dropping the glyph from the native extraction.
       ['See guarantees ↓ 👤 Sam James', 'See guarantees ↓ Sam James'],
+      // Cyber Essentials Plus awarded 3 December 2026 (audited by Predatech).
+      ['Cyber Essentials Certified Microsoft Partner', 'Cyber Essentials Plus Certified Microsoft Partner'],
+      ['Cyber Essentials Certified NCSC-backed security standard: we hold it and help you get it', 'Cyber Essentials Plus Certified Independently audited against the UK government-backed standard: we hold it and help you get it'],
     ],
+    // December 2026: the page now speaks for both counties, not Ludlow alone.
+    head: [['Helpdesk performance, 30-day money-back guarantee, Cyber Essentials accreditation and real client stories. Locally-owned IT support in Ludlow since 2014.',
+      'Helpdesk figures, a 30-day money-back guarantee, Cyber Essentials Plus and real client stories from a local IT team in Shropshire and Herefordshire.']],
   },
 });

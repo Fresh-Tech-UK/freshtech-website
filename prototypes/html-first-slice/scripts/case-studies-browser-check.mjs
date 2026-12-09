@@ -46,7 +46,7 @@ if (!representative) throw new Error('The case-study browser gate requires a rep
 const filterSector = sectors.slice(1).find(sector => studies.some(study => study.industry !== sector)) ?? sectors[1];
 if (!filterSector) throw new Error('The generated case-study data contains no sector to filter on');
 const viewports = [{ name: 'phone', width: 390, height: 844 }, { name: 'desktop', width: 1440, height: 1000 }];
-const allowedHosts = new Set(['127.0.0.1', 'fonts.googleapis.com', 'fonts.gstatic.com', 'res.cloudinary.com']);
+const allowedHosts = new Set(['127.0.0.1', 'fonts.googleapis.com', 'fonts.gstatic.com']);
 
 const server = suppliedBaseUrl ? null : spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   cwd: projectDir,

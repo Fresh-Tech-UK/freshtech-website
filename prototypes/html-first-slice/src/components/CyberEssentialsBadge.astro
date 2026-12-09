@@ -7,14 +7,16 @@
 // with allow-same-origin: the frame stays an opaque origin that cannot reach
 // our page, cookies or storage. Popups only so its link opens a new tab.
 // CSP frame-src allows exactly https://registry.blockmarktech.com.
+// Certificate ID updated for the upgraded certificate, 3 Dec 2026; hover=t
+// turns on Blockmark's own hover effect inside the frame.
 // 132 x 132 is Blockmark's minimum size; the fixed size avoids layout shift.
 const { theme = 'transparent', class: className } = Astro.props;
-const src = `https://registry.blockmarktech.com/certificates/d814fc98-ac12-42d2-803a-ba214816fd98/widget/?tooltip_position=bottom&theme=${theme}`;
+const src = `https://registry.blockmarktech.com/certificates/f3087c23-9063-48b5-83aa-40cc03d5bc29/widget/?tooltip_position=bottom&theme=${theme}&hover=t`;
 ---
 <iframe
   class:list={['ce-badge', className]}
   src={src}
-  title="Fresh Tech's Cyber Essentials certificate, verified by Blockmark"
+  title="Fresh Tech's Cyber Essentials Plus certificate, on Blockmark"
   width="132"
   height="132"
   loading="lazy"

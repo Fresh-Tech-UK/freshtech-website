@@ -31,7 +31,7 @@
         {
           "step": "03",
           "title": "You call. We answer",
-          "desc": "One number. A real person in Ludlow picks up. We don't use scripts, we use common sense."
+          "desc": "One number. A real person from our team picks up. We don't use scripts, we use common sense."
         },
         {
           "step": "04",
@@ -141,11 +141,15 @@
         [
           "Don't users hate having to ask for admin rights?",
           "They would, so we automate it. We allow the specific app (e.g. Zoom) to update, without giving the user full admin power. They get the prompt-free experience, you keep the security."
+        ],
+        [
+          "Do you offer a password manager?",
+          "Yes, as an optional extra. We supply and manage Keeper Enterprise, the password manager we use ourselves. Teams can share logins without passing passwords around, keep MFA codes for accounts that only allow one login, audit weak and reused passwords and hand over cleanly when someone leaves. See [how a business password manager works](/technology/password-manager)."
         ]
       ]
     },
     "cyber-essentials": {
-      "tagline": "The Gold Standard for UK business security.",
+      "tagline": "We passed Cyber Essentials Plus ourselves, and we prepare clients for the same audit.",
       "heroStat": {
         "num": "80%",
         "label": "Of common cyber attacks blocked by the controls"
@@ -158,7 +162,7 @@
         "Policy pack: ready-made password, access and mobile-device policies",
         "Included cyber liability cover through the IASME scheme for eligible UK organisations under £20m turnover that certify the whole organisation",
         "Blockmark digital trust badge for your website + email footer",
-        "Cyber Essentials Plus available: hands-on technical audit by external assessor",
+        "Cyber Essentials Plus: we prepare you for the hands-on audit by an independent assessor, the same audit we passed ourselves",
         "Annual re-certification managed for you"
       ],
       "howItWorks": [
@@ -213,6 +217,14 @@
         [
           "What if we fail?",
           "We prepare you alongside our certification partner and only submit when you're ready to pass. If anything is still flagged, we work with you on the fix."
+        ],
+        [
+          "Do you hold Cyber Essentials yourselves?",
+          "Yes. We first gained Cyber Essentials in 2022, and in December 2026 we passed Cyber Essentials Plus, audited by Predatech, an independent assessor. An outside tester checked a sample of our own laptops and accounts, not just our answers on a form. We put clients through the same preparation we went through."
+        ],
+        [
+          "Should we go for Cyber Essentials or Plus?",
+          "Cyber Essentials is the baseline, and for UK organisations under £20m turnover that certify the whole organisation, it comes with cyber liability cover. Go for Plus when a customer, insurer or tender asks for it, or when you want independent proof rather than your own word. Plus has to follow your Cyber Essentials certificate within three months, so we plan the two together. We can help with either."
         ]
       ]
     },

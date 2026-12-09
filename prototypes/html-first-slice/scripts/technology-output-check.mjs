@@ -31,7 +31,7 @@ const seoConstants = {
   noIndexRobots: 'noindex, nofollow', siteName: 'Fresh Tech IT Support', locale: 'en_GB', twitterCard: 'summary_large_image', twitterHandle: '@fresh_tech_',
   organizationId: `${baseUrl}/#organization`, localBusinessId: `${baseUrl}/#localbusiness`,
   legalName: 'Fresh PCS Consultancy Ltd', companiesHouse: '09296207', email: 'hello@fresh-tech.uk', telephone: '+441584517234', postalCode: 'SY8 1HN',
-  publisherLogo: 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png',
+  publisherLogo: 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png',
 };
 // pages/TechnologyLandingPage.tsx: <SEO>, <PageHeader> and section copy.
 const listingCopy = {
@@ -347,12 +347,13 @@ for (const explainer of techExplainers) {
   if (explainer.heroImage) {
     // Documented deviation: React paints the image behind the text with
     // alt={data.h1}; the native hero shows the same source image decoratively
-    // in its own 2:1 frame after the hero text, requested as 2:1 Cloudinary
-    // crops at 480/800/1200/1600px (restated here, not imported).
-    const cloudinary = explainer.heroImage.match(/^(https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/)f_auto,q_auto\/([^/?#]+)$/);
-    const crop = width => `${cloudinary[1]}w_${width},c_fill,ar_2:1,f_auto,q_auto/${cloudinary[2]}`;
-    const image = cloudinary
-      ? `<img src="${escapeAttr(crop(1200))}" srcset="${escapeAttr([480, 720, 1200, 1600].map(width => `${crop(width)} ${width}w`).join(', '))}" sizes="(min-width: 768px) min(calc(100vw - 64px), 1100px), calc(100vw - 40px)" alt="" width="1200" height="600"`
+    // in its own 2:1 frame after the hero text. Self-hosted masters are
+    // requested as 2:1 WebP crops at 480/720/1200/1600px (restated here, not
+    // imported); any other URL is emitted as stored.
+    const localStem = explainer.heroImage.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1];
+    const localCrop = width => `/images/content/${localStem}.${width}x${width / 2}.webp`;
+    const image = localStem
+      ? `<img src="${localCrop(1200)}" srcset="${[480, 720, 1200, 1600].map(width => `${localCrop(width)} ${width}w`).join(', ')}" sizes="(min-width: 768px) min(calc(100vw - 64px), 1100px), calc(100vw - 40px)" alt="" width="1200" height="600"`
       : `<img src="${escapeAttr(explainer.heroImage)}" alt="" width="1200" height="600"`;
     expect(hero.includes(image), `${route}: hero image differs from the source image crops or lacks decorative alt and reserved dimensions`);
     expect(hero.indexOf('tech-hero-media') > hero.indexOf('</h1>') && hero.indexOf('tech-hero-media') > hero.indexOf('tech-actions'), `${route}: hero image frame is not placed after the hero text`);

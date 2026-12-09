@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { GOOGLE_REVIEWS_URL, categoryIcon, categoryTabs, filterTestimonials, logoImage, logoImages, optimizeCloudinaryUrl, reviewCaption, reviewCaptionPrefix, testimonialCount } from './testimonial-display.mjs';
+import { GOOGLE_REVIEWS_URL, categoryIcon, categoryTabs, filterTestimonials, logoImage, logoImages, reviewCaption, reviewCaptionPrefix, testimonialCount } from './testimonial-display.mjs';
 
 // Synthetic records only.
 const categories = { all: 'Every Test Review', alpha: 'Alpha Tab', beta: 'Beta Tab', gamma: 'Gamma Tab' };
@@ -12,7 +12,7 @@ const testimonials = [
   review('First.', 'alpha'),
   review('Fifth.', 'beta'),
 ];
-const cloudinary = 'https://res.cloudinary.com/demo/image/upload/v1/logos/test-logo.png';
+const external = 'https://example.test/logos/test-logo.png';
 
 test('filtering mirrors the filteredTestimonials memo and preserves order', () => {
   const all = filterTestimonials(testimonials, 'all', categories);
@@ -57,24 +57,11 @@ test('counts and tabs follow the category key order with the all total first', (
   assert.equal(categoryIcon('unknown'), 'star');
 });
 
-test('optimizeCloudinaryUrl matches the SmartImage formula exactly', () => {
-  assert.equal(optimizeCloudinaryUrl(cloudinary, 130, 'eco'), 'https://res.cloudinary.com/demo/image/upload/w_130,f_auto,q_auto:eco/v1/logos/test-logo.png');
-  assert.equal(optimizeCloudinaryUrl(cloudinary, 260, 'eco'), 'https://res.cloudinary.com/demo/image/upload/w_260,f_auto,q_auto:eco/v1/logos/test-logo.png');
-  assert.equal(optimizeCloudinaryUrl(cloudinary), 'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto:good/v1/logos/test-logo.png');
-  assert.equal(optimizeCloudinaryUrl(cloudinary, 400, '25'), 'https://res.cloudinary.com/demo/image/upload/w_400,f_auto,q_25/v1/logos/test-logo.png');
-  assert.equal(optimizeCloudinaryUrl(optimizeCloudinaryUrl(cloudinary, 130, 'eco'), 130, 'eco'), optimizeCloudinaryUrl(cloudinary, 130, 'eco'));
-  assert.equal(optimizeCloudinaryUrl('https://example.test/logo.png', 130, 'eco'), 'https://example.test/logo.png');
-  assert.equal(optimizeCloudinaryUrl('/images/logos/local.svg', 130, 'eco'), '/images/logos/local.svg');
-  assert.equal(optimizeCloudinaryUrl('https://res.cloudinary.com/demo/image/fetch/x.png', 130, 'eco'), 'https://res.cloudinary.com/demo/image/fetch/x.png');
-  assert.equal(optimizeCloudinaryUrl(''), '');
-  assert.equal(optimizeCloudinaryUrl(undefined), '');
-});
-
 test('logo images mirror LogoItem with 1x/2x srcset and fixed box', () => {
-  const image = logoImage({ src: cloudinary, alt: 'Test Logo' });
+  const image = logoImage({ src: external, alt: 'Test Logo' });
   assert.deepEqual(image, {
-    src: 'https://res.cloudinary.com/demo/image/upload/w_130,f_auto,q_auto:eco/v1/logos/test-logo.png',
-    srcSet: 'https://res.cloudinary.com/demo/image/upload/w_130,f_auto,q_auto:eco/v1/logos/test-logo.png 1x, https://res.cloudinary.com/demo/image/upload/w_260,f_auto,q_auto:eco/v1/logos/test-logo.png 2x',
+    src: external,
+    srcSet: `${external} 1x, ${external} 2x`,
     alt: 'Test Logo',
     width: 130,
     height: 40,
@@ -84,10 +71,10 @@ test('logo images mirror LogoItem with 1x/2x srcset and fixed box', () => {
   const local = logoImage({ src: '/images/logos/local.svg', alt: 'Local' });
   assert.equal(local.src, '/images/logos/local.svg');
   assert.equal(local.srcSet, '/images/logos/local.svg 1x, /images/logos/local.svg 2x');
-  assert.deepEqual(logoImages([{ src: cloudinary, alt: 'A' }, { src: cloudinary, alt: 'B' }]).map(item => item.alt), ['A', 'B']);
+  assert.deepEqual(logoImages([{ src: external, alt: 'A' }, { src: external, alt: 'B' }]).map(item => item.alt), ['A', 'B']);
   assert.throws(() => logoImage({ alt: 'No src' }), /requires src and alt/);
   assert.throws(() => logoImage({ src: '', alt: 'Empty' }), /requires src and alt/);
-  assert.throws(() => logoImage({ src: cloudinary }), /requires src and alt/);
+  assert.throws(() => logoImage({ src: external }), /requires src and alt/);
 });
 
 test('helpers return data only and never build markup', () => {
@@ -95,7 +82,14 @@ test('helpers return data only and never build markup', () => {
   const [item] = filterTestimonials([hostile], 'alpha', categories);
   assert.equal(item.quote, '<b>"quoted"</b> & more');
   assert.equal(item.name, '<script>alert(1)</script>');
-  const image = logoImage({ src: cloudinary, alt: '"><img src=x onerror=alert(1)>' });
+  const image = logoImage({ src: external, alt: '"><img src=x onerror=alert(1)>' });
   assert.equal(image.alt, '"><img src=x onerror=alert(1)>');
   assert.equal(categoryTabs([hostile], { all: 'All <em>x</em>', alpha: 'A' })[0].label, 'All <em>x</em>');
+});
+
+test('self-hosted partner logos use their 1x and 2x WebP renditions', async () => {
+  const { logoImage } = await import('./testimonial-display.mjs');
+  const logo = logoImage({ src: '/images/content/acme.260.webp', alt: 'Acme' });
+  assert.equal(logo.src, '/images/content/acme.130.webp');
+  assert.equal(logo.srcSet, '/images/content/acme.130.webp 1x, /images/content/acme.260.webp 2x');
 });

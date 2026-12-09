@@ -1,0 +1,18 @@
+---
+// Click-to-play video frame. Only the self-hosted poster loads with the page.
+// The cover is a plain link to the video on YouTube, so it works without
+// JavaScript; video-embed.ts plays it in place in the privacy-enhanced player.
+import { contentImageVariant } from '../lib/content-image.mjs';
+
+interface Props { youtubeId: string; poster: string; title: string }
+const { youtubeId, poster, title } = Astro.props;
+// A self-hosted poster is served as its 720px WebP rendition.
+const posterSrc = contentImageVariant(poster, 720) ?? poster;
+---
+<div class="blog-media-frame blog-media-frame-video" data-video-embed data-youtube-id={youtubeId} data-video-title={title}>
+  <a class="blog-video-cover" href={`https://www.youtube.com/watch?v=${youtubeId}`}>
+    <img src={posterSrc} alt="" width="720" height="1280" fetchpriority="high" decoding="async" />
+    <span class="blog-video-play"><span class="blog-video-play-icon" aria-hidden="true"></span>Play video<span class="blog-video-play-note">on YouTube</span></span>
+  </a>
+</div>
+<script src="../scripts/video-embed.ts"></script>

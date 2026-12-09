@@ -9,8 +9,8 @@ import StandaloneShell from '../layouts/StandaloneShell.astro';
 
 const seo = {
   path: '/about',
-  title: 'About Us: Locally-Owned IT Support in Ludlow',
-  description: 'Locally-owned IT support in Ludlow since 2014. No call centres, no ticket queues, just real engineers who know your business. Serving Shropshire and Herefordshire.',
+  title: 'About Us: Shropshire and Herefordshire IT Support',
+  description: 'Locally owned IT support from Ludlow since 2014, with engineers in Shropshire and Herefordshire. No call centres or ticket queues, just people who know you.',
   type: 'profile',
 };
 
@@ -18,7 +18,7 @@ const values = [
   { label: 'We answer', stat: 'By name. Not a bot.' },
   { label: 'Talk to us', stat: 'Discuss your support.' },
   { label: "We're local", stat: 'Ludlow, since 2014.' },
-  { label: "We're certified", stat: 'Cyber Essentials + MS Partner.' },
+  { label: "We're certified", stat: 'Cyber Essentials Plus and Microsoft Partner.' },
 ];
 
 const timeline = [
@@ -26,29 +26,46 @@ const timeline = [
   { year: '2017', title: 'Moved to managed services', desc: 'Switched from break-fix to a subscription model: better for clients (predictable costs, things prevented not just fixed), better for us (we could plan ahead).' },
   { year: '2020', title: 'Remote-first pivot', desc: 'Within two weeks of the first lockdown, every client was securely working from home. Not one lost a working day.' },
   { year: '2022', title: 'Cyber Essentials certified', desc: 'Became certified practitioners and started helping clients achieve the accreditation, now a core part of what we offer.' },
-  { year: '2026', title: 'Twelve years in', desc: "Still locally owned, still based in Ludlow, still answering the phone ourselves. We're proud of that." },
+  { year: '2026', title: 'Cyber Essentials Plus', desc: 'Passed the independent technical audit, so our own security is tested by an outsider, not just self-declared.' },
+  { year: '2026', title: 'Sean joins the team', desc: 'Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience to the helpdesk.' },
+  { year: '2026', title: 'Twelve years in', desc: "Still locally owned, now with engineers in Ludlow, Leominster and Hereford, and still answering the phone ourselves. We're proud of that." },
 ];
 
 const badges = [
-  { emoji: '🛡️', label: 'Cyber Essentials Certified', sub: 'NCSC-approved scheme' },
+  { emoji: '🛡️', label: 'Cyber Essentials Plus Certified', sub: 'UK government-backed scheme, independently audited' },
   { emoji: '🔷', label: 'Microsoft Partner', sub: 'Cloud & productivity solutions' },
   { emoji: '⭐', label: 'Customer reviews', sub: 'Read feedback on Google' },
   { emoji: '📅', label: 'Since November 2014', sub: '12 years serving Shropshire' },
 ];
 
+// Self-hosted card portraits (public/images/team): 330px for the 300px card, 660px for sharp screens.
+const cardImage = stem => ({ src: `/images/team/${stem}-card-330.webp`, srcset: `/images/team/${stem}-card-330.webp 330w, /images/team/${stem}-card-660.webp 660w` });
+
 const team = [
   {
     name: 'Sam James', role: 'Founder & Director', power: 'Uptime Avenger',
-    masked: 'https://res.cloudinary.com/djkmeg5se/image/upload/w_500,f_auto,q_auto:good/f_auto,q_auto/sam-superhero-masked.png?v=2',
-    unmasked: 'https://res.cloudinary.com/djkmeg5se/image/upload/w_500,f_auto,q_auto:good/f_auto,q_auto/sam-superhero-unmasked.png?v=2',
+    masked: cardImage('sam-james-masked-20261208'),
+    unmasked: cardImage('sam-james-unmasked-20261208'),
     bio: "Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee.",
   },
   {
     name: 'Matthew Morgan', role: 'Senior Engineer', power: 'Network Whisperer',
-    masked: 'https://res.cloudinary.com/djkmeg5se/image/upload/w_500,f_auto,q_auto:good/f_auto,q_auto/matt-superhero-masked.png?v=2',
-    unmasked: 'https://res.cloudinary.com/djkmeg5se/image/upload/w_500,f_auto,q_auto:good/f_auto,q_auto/matt-superhero-unmasked.png?v=2',
+    masked: cardImage('matt-morgan-masked-20261208'),
+    unmasked: cardImage('matt-morgan-unmasked-20261208'),
     bio: 'Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you\'ve finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel.',
   },
+  {
+    name: 'Sean Harris', role: 'Senior Engineer', power: 'Glitch Hunter',
+    masked: cardImage('sean-harris-masked-20261208'),
+    unmasked: cardImage('sean-harris-unmasked-20261208'),
+    bio: 'Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym.',
+  },
+];
+
+// Sam's dogs. Self-hosted cut-out (public/images/team), shown at up to 340px wide.
+const sidekicks = [
+  { name: 'Roxy', role: 'Head of Morale', bio: 'A gentle Labrador with a superpower for spotting when Sam could do with a screen break and a walk.' },
+  { name: 'Teddy', role: 'Junior Lab Technician', bio: "Our youngest recruit takes a paws-on approach to IT support. He's already mastered sit and stay. Fetching a support ticket is still a work in progress." },
 ];
 ---
 
@@ -58,12 +75,12 @@ const team = [
       <div>
         <p class="sa-tag">Est. November 2014</p>
         <h1 class="sa-display sa-display-light" style="--sa-size: 46px; --sa-size-mobile: 34px; margin-bottom: 20px">The IT team you wish you'd hired five years ago.</h1>
-        <p class="sa-lead">We're a small team of engineers based in Ludlow, Shropshire. Locally owned, employee-led, no call centres. We fix things fast, explain things plainly, and answer the phone ourselves.</p>
+        <p class="sa-lead">We're a team of engineers in Shropshire and Herefordshire, with our office in Ludlow. Locally owned and run, with the whole team shaping how we work, and no call centres. We fix things fast, explain things plainly, and answer the phone ourselves.</p>
         <a class="sa-button" href="/contact">Book a 20-min call →</a>
       </div>
       <div class="sa-photo-wrap">
         <div class="sa-photo-card">
-          <img src="https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_900/v1778511802/team-photo-1.jpg" srcset="https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_480/v1778511802/team-photo-1.jpg 480w, https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_640/v1778511802/team-photo-1.jpg 640w, https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_720/v1778511802/team-photo-1.jpg 720w, https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_900/v1778511802/team-photo-1.jpg 900w, https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_1280/v1778511802/team-photo-1.jpg 1280w" sizes="(min-width: 768px) min(calc(50vw - 60px), 560px), calc(100vw - 68px)" alt="Sam James and Matthew Morgan, Fresh Tech engineers, Ludlow" width="900" height="600" fetchpriority="high" />
+          <img src="/images/home-team-v1778511802-900.jpg" srcset="/images/home-team-v1778511802-480.webp 480w, /images/home-team-v1778511802-640.webp 640w, /images/home-team-v1778511802-720.webp 720w, /images/home-team-v1778511802-900.jpg 900w, /images/home-team-v1778511802-1280.webp 1280w" sizes="(min-width: 768px) min(calc(50vw - 60px), 560px), calc(100vw - 68px)" alt="Sam James and Matthew Morgan, Fresh Tech engineers, Ludlow" width="900" height="600" fetchpriority="high" />
           <div class="sa-photo-caption">The Fresh Tech Team</div>
         </div>
         <span class="sa-photo-tag">Ludlow, SY8</span>
@@ -99,8 +116,8 @@ const team = [
       <div class="sa-team-row">
         {team.map(t => (
           <div class="sa-team-card">
-            <img class="sa-team-photo sa-team-photo-masked" src={t.masked} alt={`${t.name}, masked`} width="500" height="750" loading="lazy" decoding="async" />
-            <img class="sa-team-photo sa-team-photo-unmasked" src={t.unmasked} alt={t.name} width="500" height="750" loading="lazy" decoding="async" />
+            <img class="sa-team-photo sa-team-photo-masked" src={t.masked.src} srcset={t.masked.srcset} sizes="300px" alt={`${t.name}, masked`} width="330" height="440" loading="lazy" decoding="async" />
+            <img class="sa-team-photo sa-team-photo-unmasked" src={t.unmasked.src} srcset={t.unmasked.srcset} sizes="300px" alt={t.name} width="330" height="440" loading="lazy" decoding="async" />
             <div class="sa-team-info">
               <div class="sa-team-top">
                 <div><div class="sa-team-name">{t.name}</div><div class="sa-team-role">{t.role}</div></div>
@@ -110,6 +127,21 @@ const team = [
             </div>
           </div>
         ))}
+      </div>
+      <div class="sa-sidekicks">
+        <img class="sa-sidekicks-photo" src="/images/team/roxy-teddy-20261208-360.webp" srcset="/images/team/roxy-teddy-20261208-360.webp 360w, /images/team/roxy-teddy-20261208-720.webp 720w" sizes="(min-width: 768px) 340px, min(calc(100vw - 68px), 340px)" alt="Roxy, a golden Labrador, and Teddy, a black Labrador puppy, wearing blue capes" width="360" height="364" loading="lazy" decoding="async" />
+        <div>
+          <h3 class="sa-sidekicks-title">A few more technicians</h3>
+          <p class="sa-sidekicks-sub">Roxy and Teddy, Sam's sidekicks</p>
+          <dl class="sa-sidekicks-list">
+            {sidekicks.map(d => (
+              <div>
+                <dt><span class="sa-sidekicks-name">{d.name}</span> <span class="sa-sidekicks-role">{d.role}</span></dt>
+                <dd>{d.bio}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </div>
   </section>
@@ -196,6 +228,7 @@ const team = [
   .sa-body-strong { color: var(--ink); font-weight: 600; margin-bottom: 0; }
   .sa-sub2 { color: rgba(15,25,35,0.62); font-size: 16px; max-width: 52ch; margin: 0; line-height: 1.6; }
   .sa-team-row { display: flex; gap: 28px; flex-wrap: wrap; }
+  @media (max-width: 767px) { .sa-team-row { justify-content: center; } .sa-sidekicks-photo { margin: 0 auto; } }
   .sa-team-card { position: relative; width: 300px; height: 440px; border: 2px solid var(--ink); overflow: hidden; box-shadow: 3px 3px 0 0 var(--ink); background: var(--primary); }
   .sa-team-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: opacity 300ms; }
   .sa-team-photo-unmasked { opacity: 0; }
@@ -207,6 +240,16 @@ const team = [
   .sa-team-role { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; margin-top: 4px; }
   .sa-team-power { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); padding: 4px 9px; font: 400 10px 'SA Bungee', sans-serif; height: fit-content; }
   .sa-team-bio { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.6; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; }
+  .sa-sidekicks { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--hairline); }
+  @media (min-width: 768px) { .sa-sidekicks { grid-template-columns: 340px 1fr; gap: 56px; } }
+  .sa-sidekicks-photo { width: 100%; max-width: 340px; height: auto; display: block; }
+  .sa-sidekicks-title { color: var(--ink); font: 400 24px/1.15 'SA Bungee', 'SA Archivo', system-ui, sans-serif; margin: 0 0 8px; }
+  .sa-sidekicks-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary-dark); font-weight: 700; margin: 0 0 20px; }
+  .sa-sidekicks-list { margin: 0; display: grid; gap: 18px; max-width: 56ch; }
+  .sa-sidekicks-list dt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .sa-sidekicks-name { font: 400 18px 'SA Bungee', sans-serif; color: var(--ink); }
+  .sa-sidekicks-role { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); padding: 3px 9px; font: 400 10px 'SA Bungee', sans-serif; }
+  .sa-sidekicks-list dd { margin: 0; font-size: 15px; line-height: 1.65; color: rgba(15,25,35,0.72); }
   .sa-origin { display: grid; grid-template-columns: 1fr; gap: 40px; }
   @media (min-width: 768px) { .sa-origin { grid-template-columns: 1fr 1fr; gap: 64px; } }
   .sa-timeline { position: relative; padding-left: 26px; border-left: 3px solid var(--primary); display: flex; flex-direction: column; gap: 28px; }

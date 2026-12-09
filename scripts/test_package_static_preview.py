@@ -214,6 +214,15 @@ class ProductionArchiveTests(unittest.TestCase):
         with ZipFile(self.output) as archive:
             self.assertEqual(archive.read(module.GOOGLE_ENDPOINT), b'<?php // synthetic Google aggregate')
 
+    def test_email_banner_requires_its_rule(self):
+        self.write(module.BANNER_ENDPOINT, b'<?php // synthetic banner redirect')
+        with self.assertRaisesRegex(ValueError, 'ship together'):
+            self.run_package()
+        self.write('.htaccess', (module.PRODUCTION_ENDPOINT_RULE + '\n' + module.BANNER_ENDPOINT_RULE + '\n').encode())
+        self.assertEqual(self.run_package()['files'], 4)
+        with ZipFile(self.output) as archive:
+            self.assertEqual(archive.read(module.BANNER_ENDPOINT), b'<?php // synthetic banner redirect')
+
     def test_endpoint_and_rewrite_required(self):
         self.rows = [row for row in self.rows if row['path'] != module.PRODUCTION_ENDPOINT]
         with self.assertRaisesRegex(ValueError, 'send-email endpoint'):
