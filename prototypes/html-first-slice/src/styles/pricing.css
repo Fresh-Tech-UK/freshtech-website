@@ -157,6 +157,7 @@ output { min-width: 52px; color: var(--white); font: 400 28px/1 'Bungee', sans-s
   .pricing-page .inclusion-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pricing-page .comparison-grid { grid-template-columns: 1fr 1fr 1.2fr; }
   .pricing-page .objection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pricing-page .objection-grid > :first-child { grid-column: 1 / -1; }
   .pricing-page .review-grid { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
