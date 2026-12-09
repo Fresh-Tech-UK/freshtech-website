@@ -46,10 +46,7 @@ try {
       const url = new URL(route.request().url());
       if (url.hostname === '127.0.0.1') route.continue();
       else if (isBlockmarkBadge(url)) route.fulfill(BLOCKMARK_STUB);
-      else if (url.hostname === 'res.cloudinary.com') {
-        state.external.push(url.hostname);
-        route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="72" />' });
-      } else { state.external.push(url.hostname); route.abort(); }
+      else { state.external.push(url.hostname); route.abort(); }
     });
     return state;
   };
@@ -109,8 +106,6 @@ try {
         await route.continue();
       } else if (isBlockmarkBadge(url)) {
         await route.fulfill(BLOCKMARK_STUB);
-      } else if (url.hostname === 'res.cloudinary.com') {
-        await route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="72" />' });
       } else await route.abort();
     });
     const geometry = () => page.evaluate(() => {
@@ -166,7 +161,7 @@ try {
     const ratios = await contrast(page, '.location-badge, .location-hero-copy, .location-primary-button, .location-review-panel span, .location-eyebrow, .location-feature-card p, .location-faq-list details > div');
     check(ratios.length >= 7 && ratios.every(ratio => ratio >= 4.5), `${viewport.name}: representative contrast ${ratios.join(',')}`);
     check(state.errors.length === 0, `${viewport.name}: browser errors ${state.errors.join('; ')}`);
-    check(state.external.every(host => host === 'res.cloudinary.com'), `${viewport.name}: unexpected external hosts ${state.external.join(',')}`);
+    check(state.external.length === 0, `${viewport.name}: unexpected external hosts ${state.external.join(',')}`);
     if (viewport.name === 'phone') {
       const cdp = await context.newCDPSession(page);
       await cdp.send('DOM.enable'); await cdp.send('CSS.enable');

@@ -18,7 +18,7 @@ import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
 // - the first image article and first video article with late, non-matching
 //   synthetic hero media to prove the reserved media box does not move.
 // Owned static server, explicit Chromium executable, sandbox on, and all
-// non-local requests blocked (Cloudinary images and media stubbed) so no
+// non-local requests blocked so no
 // provider write can occur.
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -61,8 +61,6 @@ const representativeHasTable = hasTable(representative.post.content);
 const tableCount = page => page.locator('.blog-article table').count();
 // Top frame only: init scripts also run in the sandboxed Cyber Essentials badge frame, which has no storage.
 const consentInit = () => window === window.top && localStorage.setItem('ft-cookie-consent-v1', JSON.stringify({ analytics: false, ts: Date.now() }));
-const stubImage = { status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" />' };
-const stubMedia = { status: 200, contentType: 'video/mp4', body: '' };
 
 let browser;
 try {
@@ -75,7 +73,6 @@ try {
     if (url.hostname === '127.0.0.1') return route.continue();
     if (isBlockmarkBadge(url)) return route.fulfill(BLOCKMARK_STUB);
     state?.external.push(url.hostname);
-    if (url.hostname === 'res.cloudinary.com') return route.fulfill(route.request().resourceType() === 'media' ? stubMedia : stubImage);
     return route.abort();
   };
   const configurePage = async page => {
@@ -170,7 +167,7 @@ try {
         check(await page.locator('.blog-filters').isVisible(), `${viewport.name}/${route.name}: enhanced filter toolbar revealed`);
       }
     }
-    check(state.external.every(host => host === 'res.cloudinary.com'), `${viewport.name}: unexpected external hosts ${state.external.join(',')}`);
+    check(state.external.length === 0, `${viewport.name}: unexpected external hosts ${state.external.join(',')}`);
     await context.close();
   }
 
@@ -352,7 +349,7 @@ try {
     await page.route('**/*', async gate => {
       const url = new URL(gate.request().url());
       // Article media is self-hosted under /images/content/; a remote image host is held the same way.
-      if ((url.pathname.startsWith('/images/content/') || url.hostname === 'res.cloudinary.com') && gate.request().resourceType() === 'image') { await mediaGate; return gate.fulfill(lateStub); }
+      if (url.pathname.startsWith('/images/content/') && gate.request().resourceType() === 'image') { await mediaGate; return gate.fulfill(lateStub); }
       return routeExternal(gate, state);
     });
     const isVideo = Boolean(route.post.video);

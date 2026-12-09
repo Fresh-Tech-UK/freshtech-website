@@ -26,7 +26,7 @@ import { assessNoJsForms } from './lib/standalone-forms.mjs';
 //     visible review links to the Google reviews with visible keyboard focus,
 //     hidden ones cannot take focus, and no card overflows.
 // Owned 127.0.0.1 server, sandboxed Chromium, the shared network policy (served
-// origin only; Cloudinary images stubbed; everything else aborted and recorded).
+// origin only; everything else aborted and recorded).
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;

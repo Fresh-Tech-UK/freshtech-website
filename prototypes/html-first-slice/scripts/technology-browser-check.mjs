@@ -20,9 +20,8 @@ import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
 // - no-JavaScript on the representative and the listing: native FAQ, inline
 //   links, related and more grids, categories, cards, shared contact links.
 // Owned read-only static server, explicit Chromium executable, sandbox on.
-// Non-local requests: GET Cloudinary image requests (any number, each one
-// recorded) and exactly one GET helpdesk report endpoint are mocked; every
-// other external request, and any non-GET request to those, is denied and
+// Non-local requests: exactly one GET helpdesk report endpoint is mocked;
+// every other external request, and any non-GET request to it, is denied and
 // fails the run. "Local" means the
 // exact served origin, not every 127.0.0.1 port. Every failed request on every
 // page is recorded, none are suppressed. Nothing is written anywhere but
@@ -76,17 +75,15 @@ const consentInit = () => window === window.top && localStorage.setItem('ft-cook
 const phone = { name: 'phone', width: 390, height: 844 };
 const desktop = { name: 'desktop', width: 1440, height: 1000 };
 
-// Network policy: exact mocks for the two known non-local requests, deny the rest.
-const cloudinaryImage = { status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"/>' };
+// Network policy: an exact mock for the one known non-local request, deny the rest.
 const helpdeskReportPrefix = 'https://helpdesk.fresh-tech.uk/api/ReportData/';
 const isLocal = url => url.origin === baseUrl;
-const network = { mockedImages: new Set(), metricsStubbed: new Set(), denied: [] };
+const network = { metricsStubbed: new Set(), denied: [] };
 const policy = (route, state) => {
   const request = route.request();
   const url = new URL(request.url());
   if (isLocal(url)) return route.continue();
   if (request.method() === 'GET' && isBlockmarkBadge(url)) return route.fulfill(BLOCKMARK_STUB);
-  if (request.method() === 'GET' && url.hostname === 'res.cloudinary.com' && request.resourceType() === 'image') { network.mockedImages.add(url.href); return route.fulfill(cloudinaryImage); }
   if (request.method() === 'GET' && url.href.startsWith(helpdeskReportPrefix)) { network.metricsStubbed.add(url.href); return route.fulfill({ status: 503, contentType: 'application/json', body: '{}' }); }
   const entry = `${request.method()} ${url.href}`;
   network.denied.push(entry);
@@ -109,11 +106,10 @@ const report = async () => {
     expectations: { categories: expectedCategories, listingCards: expectedCards.length, directoryEntries: technologyDirectory.length, source: 'src/generated/technology-data.mjs only' },
     assertions, failures, screenshots, fontObservations,
     network: {
-      mockedCloudinaryImages: [...network.mockedImages].sort(), metricsStubbed: [...network.metricsStubbed].sort(), denied: network.denied,
-      note: `GET Cloudinary image responses are a local 1200x600 SVG mock; GET ${helpdeskReportPrefix}* (the retired metrics feed) is stubbed 503. No other external request, and no non-GET request, is allowed.`,
+      metricsStubbed: [...network.metricsStubbed].sort(), denied: network.denied,
+      note: `Hero images are self-hosted and load from the served build. GET ${helpdeskReportPrefix}* (the retired metrics feed) is stubbed 503. No other external request, and no non-GET request, is allowed.`,
     },
     limitations: [
-      'Hero images are mocked, so real image payload, decoding cost and Cloudinary availability are not measured here.',
       'Fonts use font-display: optional. The delayed-font pass proves the fallback layout does not move when the file arrives; it does not expect a swap to the web font.',
       'The 200% pass doubles every computed font size after load. It models text-only enlargement, not page zoom.',
       'Contrast is measured against solid ancestor background colours; the hero dot pattern is a low-alpha overlay and is not modelled.',

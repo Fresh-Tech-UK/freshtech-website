@@ -68,7 +68,7 @@ try {
   const serviceScripts = new Map();
   let serviceInlineScripts = [];
   let assertionCount = 0;
-  const allowedHosts = new Set(['127.0.0.1', 'fonts.googleapis.com', 'fonts.gstatic.com', 'res.cloudinary.com']);
+  const allowedHosts = new Set(['127.0.0.1', 'fonts.googleapis.com', 'fonts.gstatic.com']);
   const vendorUrls = new Set([
     'https://www.googletagmanager.com/gtag/js?id=G-XB492EFNKW',
     'https://www.clarity.ms/tag/urhwe2bbi1',
