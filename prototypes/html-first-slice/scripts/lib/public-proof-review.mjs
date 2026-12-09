@@ -15,6 +15,8 @@ const claimReview = {
     ["Absolutely. We handle the entire process from gap analysis to certification. We guarantee you'll pass first time.", "Yes. We handle the process from gap analysis to certification. We prepare you alongside our certification partner and only submit when you're ready to pass."],
     ['Then, we work with our assessment partner who will only submit your application once a pass is guaranteed.', "Then we work with our certification partner and only submit your application when they confirm you're ready to pass."],
     ["You won't. Our process is designed so that the final submission only happens after a 'pre-marking' stage. If there are issues, we fix them before the official submission.", "Our process is designed to avoid it. The final submission only happens after a 'pre-marking' stage, and if that finds issues, we fix them before the official submission."],
+    // December 2026: new agreements run for 12 months, then month to month.
+    ["Our contracts are typically 12 months. If you're unhappy in the first 30 days, talk to us - we'll make it right or let you go.", "The plan runs for 12 months, then month to month with 90 days' notice. The first year is what lets us include setup and fix your price; it is not there to hold you to poor support. If something is not right, tell us and we will put it right."],
     ['We have a standard 1-hour response SLA for critical issues, but our average is under 15 minutes.', 'We do not write a response target into the agreement. When figures are available, we publish our real helpdesk averages on our pricing and contact pages, so you can judge us on what we actually do.'],
   ],
   '/microsoft-business-premium': [

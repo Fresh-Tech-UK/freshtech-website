@@ -7,7 +7,8 @@ test('homepage static inventories retain their bounded source shape', () => {
   assert.deepEqual([services.length, comparison.length, pricingPlan.includes.length, processSteps.length, industries.length, serviceAreas.length, countyLinks.length, faqs.length], [5, 5, 7, 5, 6, 10, 4, 5]);
   assert.ok(!comparison.some(item => /15 min|response time/i.test(`${item.row} ${item.us}`)), 'unapproved response claim must not return');
   assert.ok(!JSON.stringify(pricingPlan).match(/included onsite|onsite visits included|monthly.*visits/i));
-  assert.equal(comparison.find(item => item.row === 'Contract length').href, '/terms-of-business');
+  assert.equal(comparison.find(item => item.row === 'Contract length').href, '/pricing#agreement');
+  assert.ok(!JSON.stringify({ comparison, faqs }).match(/30-day rolling|money.back|refund the first month/i), 'withdrawn 30-day terms must not return');
   assert.ok(!JSON.stringify({ comparison, faqs }).includes('12-month standard agreement'));
 });
 

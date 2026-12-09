@@ -108,8 +108,14 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   '/support': {
     // The live chat was removed from the site (Sam, 16 September 2026): the
     // warning card and the "Use our live chat" sentence are gone from the page.
-    text: [['Home Home Support', 'Home Support'], [" Live chat is for new enquiries The chat widget on our website is for prospective customers. For support, use the channels above so we have your account context.", ''], ["Use our live chat or get in touch to discuss your needs.", 'Get in touch to discuss your needs.']],
-    headings: headings => headings.filter(([level, heading]) => !(level === 3 && heading === 'Live chat is for new enquiries')),
+    // December 2026: "SLA" is jargon and there is no contractual response
+    // target, so the page says in plain words that a request must be logged.
+    text: [
+      ['Recommended - SLA starts immediately', 'Recommended - logged straight away'],
+      ['SLA timer starts the moment you submit', 'Your request is logged the moment you submit'],
+      ['SLA only starts when logged Our response time guarantees only apply once a ticket exists in our system.', 'We can only start once it is logged We can only pick up a request once it exists as a ticket in our system.'],
+      ['Home Home Support', 'Home Support'], [" Live chat is for new enquiries The chat widget on our website is for prospective customers. For support, use the channels above so we have your account context.", ''], ["Use our live chat or get in touch to discuss your needs.", 'Get in touch to discuss your needs.']],
+    headings: headings => headings.filter(([level, heading]) => !(level === 3 && heading === 'Live chat is for new enquiries')).map(([level, heading]) => [level, heading === 'SLA only starts when logged' ? 'We can only start once it is logged' : heading]),
     links: links => { const index = links.findIndex(([href, text]) => href === '/' && text === 'Home'); return [...links.slice(0, index), ...links.slice(index + 1)]; },
   },
   // The onboarding FAQ accordion is native <details>/<summary> so it works
@@ -119,6 +125,8 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // a JS-gated one), so each answer is inserted after its question here.
   '/onboarding': {
     text: [
+      // December 2026: the 30-day money-back wording went with the 12-month plan.
+      ['30-day money-back guarantee · Zero downtime switch', 'Setup included · Zero downtime switch'],
       ['Can you handle it?+ Our current IT company', "Can you handle it?+ Yes. Complex setups are the norm, not the exception. We audit everything upfront so we know exactly what we're dealing with before we make any commitments. If something is genuinely outside our scope we'll tell you in the first week. Our current IT company"],
       ['awkward?+ What if our staff', "awkward?+ It's a business relationship, not a friendship. You're entitled to choose your IT provider. We handle the professional side of the transition, including formal notice, credential requests, and licence transfers, so you don't have to have that conversation yourself. What if our staff"],
       ['current provider?+ Can we talk to you', "current provider?+ We'll match anything that's working and improve what isn't. We introduce ourselves to the whole team in the first week: quick briefing, new contact details, and that's it. Most staff say the main difference is their calls get answered faster. Can we talk to you"],
@@ -567,9 +575,20 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       // Cyber Essentials Plus awarded 3 December 2026 (audited by Predatech).
       ['Cyber Essentials Certified Microsoft Partner', 'Cyber Essentials Plus Certified Microsoft Partner'],
       ['Cyber Essentials Certified NCSC-backed security standard: we hold it and help you get it', 'Cyber Essentials Plus Certified Independently audited against the UK government-backed standard: we hold it and help you get it'],
+      // December 2026: new agreements run for 12 months, then month to month on
+      // 90 days' notice, with setup included and the price fixed for year one.
+      ["30-day money-back guarantee If we're not the right fit in your first 30 days, you pay nothing. No questions, no argument. We'll even help you transition away if needed.",
+        "Price fixed for a year Your price is fixed for your first 12 months. After that there is at most one rise a year, with 60 days' notice and a cap, and you can leave at the anniversary if you do not accept it."],
+      ["12-month terms so we can invest in setting you up properly. But if it's not working, we'll part ways fairly.",
+        "The first 12 months are what let us include your setup and fix your price. After that it is month to month on 90 days' notice, and it never locks you in again."],
+      ['✓Flat per-user fee (onsite billed separately)', '✓One published monthly price (onsite billed separately)'],
+      ['✓No setup fee', '✓Included with the 12-month plan'],
+      ['✓30-day notice, clean exit', '✓Month to month after year one, clean exit'],
+      ['See pricing 30-day money-back guarantee · 01584 517 234', 'See pricing Setup included · 01584 517 234'],
     ],
-    // December 2026: the page now speaks for both counties, not Ludlow alone.
+    // December 2026: the page now speaks for both counties, not Ludlow alone,
+    // and follows the 12-month plan in place of the 30-day money-back wording.
     head: [['Helpdesk performance, 30-day money-back guarantee, Cyber Essentials accreditation and real client stories. Locally-owned IT support in Ludlow since 2014.',
-      'Helpdesk figures, a 30-day money-back guarantee, Cyber Essentials Plus and real client stories from a local IT team in Shropshire and Herefordshire.']],
+      'Helpdesk figures, a price fixed for your first year, Cyber Essentials Plus and real client stories from a local IT team in Shropshire and Herefordshire.']],
   },
 });

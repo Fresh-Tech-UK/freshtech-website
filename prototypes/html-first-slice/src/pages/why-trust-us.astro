@@ -9,17 +9,17 @@ import { GOOGLE_REVIEWS_URL, REVIEW_SOURCE_LABEL, reviewCaptionPrefix } from '..
 const seo = {
   path: '/why-trust-us',
   title: 'Why Trust Fresh Tech: Guarantees, Stats & Real Clients',
-  description: 'Helpdesk figures, a 30-day money-back guarantee, Cyber Essentials Plus and real client stories from a local IT team in Shropshire and Herefordshire.',
+  description: 'Helpdesk figures, a price fixed for your first year, Cyber Essentials Plus and real client stories from a local IT team in Shropshire and Herefordshire.',
   type: 'profile',
 };
 
 const badges = ['Cyber Essentials Plus Certified', 'Microsoft Partner', 'Dell Premier Partner', 'Huntress SOC Partner', 'Customer reviews'];
 
 const guarantees = [
-  { icon: '🛡️', sticker: 'In writing', title: '30-day money-back guarantee', body: "If we're not the right fit in your first 30 days, you pay nothing. No questions, no argument. We'll even help you transition away if needed." },
+  { icon: '🛡️', sticker: 'In writing', title: 'Price fixed for a year', body: "Your price is fixed for your first 12 months. After that there is at most one rise a year, with 60 days' notice and a cap, and you can leave at the anniversary if you do not accept it." },
   { icon: '🔄', title: 'Zero downtime switching', body: 'We run both IT systems in parallel during handover. Your team keeps working. Most clients never notice the change happened. They just start getting faster responses.' },
   { icon: '⚡', title: 'Measured response times', body: 'When available, the figures show historic support queue wait and answer rates. Contact us to discuss the response commitments for your business.' },
-  { icon: '📋', title: 'No lock-in tricks', body: "12-month terms so we can invest in setting you up properly. But if it's not working, we'll part ways fairly. We keep clients by being good at the job, not by trapping them." },
+  { icon: '📋', title: 'No lock-in tricks', body: "The first 12 months are what let us include your setup and fix your price. After that it is month to month on 90 days' notice, and it never locks you in again. We keep clients by being good at the job, not by trapping them." },
 ];
 
 const managed = ['Email & Microsoft 365', 'Servers & networks', 'Printers & peripherals', 'Backups & disaster recovery', 'Antivirus & endpoint security', 'Domain names & DNS', 'Internet & phone lines', 'Software licences & renewals', 'Staff onboarding & offboarding', 'Vendor management (we deal with BT)'];
@@ -52,11 +52,11 @@ const reviewSlots = Array.from({ length: REVIEW_SLOTS }, (_, slot) => reviewPool
 
 const comparison = [
   { label: 'Who answers your call', them: 'Call centre. Ticket queue.', us: 'Sam. Or Matt. By name.' },
-  { label: 'Pricing model', them: 'Hours + callouts + extras', us: 'Flat per-user fee (onsite billed separately)' },
-  { label: 'Onboarding cost', them: '£1,500–5,000 setup fee', us: 'No setup fee' },
+  { label: 'Pricing model', them: 'Hours + callouts + extras', us: 'One published monthly price (onsite billed separately)' },
+  { label: 'Onboarding cost', them: '£1,500–5,000 setup fee', us: 'Included with the 12-month plan' },
   { label: 'New user setup', them: '£150–300 per user', us: 'Included' },
   { label: 'Security training', them: '£500+/year extra', us: 'Included' },
-  { label: 'Leaving', them: 'Export fee, awkward handover', us: '30-day notice, clean exit' },
+  { label: 'Leaving', them: 'Export fee, awkward handover', us: 'Month to month after year one, clean exit' },
 ];
 ---
 
@@ -187,7 +187,7 @@ const comparison = [
         <a class="sa-button" href="/contact">Book a 20-min call →</a>
         <a class="sa-button sa-button-outline" href="/pricing">See pricing</a>
       </div>
-      <div class="sa-fine">30-day money-back guarantee · 01584 517 234 · Mon–Fri 9am–5pm</div>
+      <div class="sa-fine">Setup included · 01584 517 234 · Mon–Fri 9am–5pm</div>
     </div>
   </section>
 </StandaloneShell>
