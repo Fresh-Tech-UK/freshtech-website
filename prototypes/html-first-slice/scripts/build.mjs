@@ -54,6 +54,8 @@ if (siteMode === 'production') {
   const productionDist = resolve(projectDir, 'dist-production');
   run('node_modules/astro/bin/astro.mjs', ['build', '--outDir', productionDist]);
   run('scripts/production-root-files.mjs', [productionDist]);
+  // After the root files, so images named in rss.xml are cut as well as those in pages.
+  run('scripts/generate-content-images.mjs', [productionDist]);
   run('scripts/recruitment-output-check.mjs', [productionDist]);
   run('scripts/production-output-check.mjs', [productionDist]);
   run('scripts/check-emitted-html-quality.mjs', [productionDist]);
@@ -74,6 +76,8 @@ const { teamSlugs } = await import('../src/generated/team-data.mjs');
 const started = performance.now();
 run('node_modules/astro/bin/astro.mjs', ['build']);
 const buildMilliseconds = Math.round((performance.now() - started) * 10) / 10;
+// Cut the self-hosted image renditions the emitted pages reference, before any check reads them.
+run('scripts/generate-content-images.mjs', [resolve(projectDir, 'dist')]);
 run('scripts/verify-output.mjs');
 run('scripts/verify-pricing-output.mjs');
 run('scripts/contact-output-check.mjs');

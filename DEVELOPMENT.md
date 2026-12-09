@@ -12,8 +12,7 @@ npm ci
 npm ci --prefix prototypes/html-first-slice
 ```
 
-The root install provides Playwright for the browser checks and the Cloudinary upload
-helper; `npm test` at the root runs the `.htaccess` generator and deploy unit tests.
+The root install provides Playwright for the browser checks; `npm test` at the root runs the `.htaccess` generator and deploy unit tests.
 New worktrees need dependency installation and explicit local service configuration.
 
 ## Full quality gate
@@ -24,6 +23,16 @@ contact and synthetic fixture journeys. It takes about 25 minutes; `--quick` sto
 the build. The `Static site quality` workflow runs the same steps on every pull request,
 and the `Deploy to 20i` workflow runs the quick gate (or the full one for a commit that did
 not come through a passing pull request) before every release. Keep the step lists in sync.
+
+## Where the checks run
+
+All three workflows run on GitHub's own standard runners (`ubuntu-22.04`, `ubuntu-latest`).
+Those are free for a public repository, in the Fresh-Tech-UK organisation as on a personal
+account, and do not draw on the organisation's Actions budget. Do not point them at the
+organisation's self-hosted Mac runners: on a public repository anyone can open a pull request,
+and its code would then run on that Mac. If the repository is ever made private, hosted
+minutes become chargeable and the workflows need a private runner first; the deploy also
+loses its `production` environment rules unless the plan covers them.
 
 ## Astro checks
 
@@ -71,6 +80,7 @@ npm run verify:service-locations-browser
 npm run verify:technology-browser
 npm run verify:guides-browser
 npm run verify:consent-ui
+npm run verify:festive-browser
 npm run verify:fonts
 ```
 

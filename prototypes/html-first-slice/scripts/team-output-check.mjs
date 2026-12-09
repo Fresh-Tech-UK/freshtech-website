@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { access, readFile, readdir } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'ultrahtml';
@@ -49,10 +49,13 @@ const rawText = node => (node.children ?? []).map(child => (child.type === TEXT_
 const decorative = node => byName(node, 'svg').every(svg => attr(svg, 'aria-hidden') === 'true');
 const siteTitle = raw => ((`${raw} | Fresh Tech IT Support`).length <= 65 ? `${raw} | Fresh Tech IT Support` : (`${raw} | Fresh Tech`).length <= 65 ? `${raw} | Fresh Tech` : raw);
 const readingTime = content => `${Math.max(1, Math.ceil(content.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().split(' ').filter(word => word.length > 0).length / 200))} min read`;
-const CLOUDINARY_IMAGE = /^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/(?:f_auto,q_auto\/)?/;
-// Resized delivery must keep the source image path; any other URL (for example
-// a video poster frame under /video/upload/) is emitted unchanged.
-const sameImage = (emitted, source) => (CLOUDINARY_IMAGE.test(source) ? emitted.endsWith(`/${source.replace(CLOUDINARY_IMAGE, '')}`) : emitted === source);
+// Self-hosted portraits are emitted as the 256px WebP sibling of the source
+// PNG; any other URL is emitted unchanged.
+const LOCAL_TEAM_IMAGE = /^(\/images\/team\/[a-z0-9-]+)\.png$/;
+const sameImage = (emitted, source) => (LOCAL_TEAM_IMAGE.test(source) ? emitted === source.replace(LOCAL_TEAM_IMAGE, '$1-256.webp') : emitted === source);
+// Article cards on a profile show the 640x360 WebP crop of a self-hosted post image.
+const sameCardImage = (emitted, source) => { const stem = source.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/)?.[1]; return stem ? emitted === `/images/content/${stem}.640x360.webp` : sameImage(emitted, source); };
+const absoluteImage = source => (source.startsWith('/') ? `${BASE_URL}${source}` : source);
 
 const distDir = resolve(process.argv[2] ?? 'dist');
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -97,6 +100,15 @@ for (const member of members) {
   const h1s = byName(document, 'h1');
   expect(h1s.length === 1 && textOf(h1s[0]) === normalise(member.name), `${route}: H1 is not the single member name`);
   const portrait = only(byName(only(byClass(main, 'team-portrait'), `${route}: portrait missing`), 'img'), `${route}: portrait image missing`);
+  // Every self-hosted file the page, its srcset and its social card point at must be in the output.
+  for (const field of ['imgMasked', 'imgUnmasked']) {
+    const local = member[field].match(LOCAL_TEAM_IMAGE);
+    if (!local) continue;
+    for (const file of field === 'imgUnmasked' ? [member[field], `${local[1]}-256.webp`, `${local[1]}-512.webp`] : [member[field]]) {
+      expect(await access(resolve(distDir, `.${file}`)).then(() => true, () => false), `${route}: ${file} is missing from the output`);
+    }
+  }
+  if (LOCAL_TEAM_IMAGE.test(member.imgUnmasked)) expect(attr(portrait, 'srcset') === member.imgUnmasked.replace(LOCAL_TEAM_IMAGE, '$1-256.webp 256w, $1-512.webp 512w'), `${route}: portrait srcset is not the two self-hosted sizes`);
   expect(attr(portrait, 'alt') === member.name && sameImage(decodeEntities(attr(portrait, 'src') ?? ''), member.imgUnmasked) && attr(portrait, 'width') === '256' && attr(portrait, 'height') === '256', `${route}: portrait is not imgUnmasked with the name as alt and reserved dimensions`);
   expect(textOf(only(byClass(main, 'team-power'), `${route}: power missing`)) === normalise(member.power), `${route}: power differs`);
   expect(textOf(only(byClass(main, 'team-role'), `${route}: role missing`)) === normalise(member.role), `${route}: role differs`);
@@ -122,7 +134,7 @@ for (const member of members) {
     expect((only(byClass(link, 'team-tags'), `${route}: card ${index} tags missing`).children ?? []).filter(child => tagName(child) === 'span').map(textOf).join('|') === post.tags.slice(0, 2).map(normalise).join('|'), `${route}: card ${index} tags differ from the first two source tags`);
     expect((only(byClass(link, 'team-meta'), `${route}: card ${index} meta missing`).children ?? []).filter(child => tagName(child) === 'span').map(textOf).join('|') === [normalise(post.date), readingTime(post.content), 'Read'].join('|') && decorative(link), `${route}: card ${index} date, reading time or read label differs`);
     const images = byName(link, 'img');
-    if (post.image) expect(images.length === 1 && attr(images[0], 'alt') === post.title && sameImage(decodeEntities(attr(images[0], 'src') ?? ''), post.image) && attr(images[0], 'loading') === 'lazy', `${route}: card ${index} image differs from the post image`);
+    if (post.image) expect(images.length === 1 && attr(images[0], 'alt') === post.title && sameCardImage(decodeEntities(attr(images[0], 'src') ?? ''), post.image) && attr(images[0], 'loading') === 'lazy', `${route}: card ${index} image differs from the post image`);
     else expect(images.length === 0, `${route}: card ${index} renders an image the post does not have`);
   });
 
@@ -139,13 +151,13 @@ for (const member of members) {
   expect(textOf(only(byName(document, 'title'), `${route}: title missing`)) === normalise(title), `${route}: title differs`);
   const canonicals = byName(document, 'link').filter(link => attr(link, 'rel') === 'canonical');
   expect(canonicals.length === 1 && attr(canonicals[0], 'href') === canonical, `${route}: canonical differs`);
-  for (const [key, value] of Object.entries({ description, robots: PREVIEW_ROBOTS, 'og:type': 'profile', 'og:title': title, 'og:description': description, 'og:url': canonical, 'og:image': member.imgUnmasked, 'twitter:image': member.imgUnmasked })) {
+  for (const [key, value] of Object.entries({ description, robots: PREVIEW_ROBOTS, 'og:type': 'profile', 'og:title': title, 'og:description': description, 'og:url': canonical, 'og:image': absoluteImage(member.imgUnmasked), 'twitter:image': absoluteImage(member.imgUnmasked) })) {
     expect(meta[key] === value, `${route}: metadata ${key} differs`);
   }
   const schemaScript = only(byName(document, 'script').filter(script => attr(script, 'type') === 'application/ld+json'), `${route}: JSON-LD missing`);
   const expectedSchemas = [
     {
-      '@context': 'https://schema.org', '@type': 'Person', name: member.name, jobTitle: member.role, description: member.extendedBio, image: member.imgUnmasked, url: canonical,
+      '@context': 'https://schema.org', '@type': 'Person', name: member.name, jobTitle: member.role, description: member.extendedBio, image: absoluteImage(member.imgUnmasked), url: canonical,
       worksFor: { '@type': 'Organization', name: 'Fresh Tech IT Support', url: BASE_URL }, knowsAbout: member.expertise,
       ...(member.linkedin && { sameAs: [member.linkedin] }),
     },

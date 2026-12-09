@@ -14,7 +14,7 @@ import { substituteRetainedHead } from './lib/retained-react-head.mjs';
 //   - robots is the preview noindex default;
 //   - main headings, links, images and normalised visible text are equal after
 //     applying only the documented per-route differences in standalone-differences.mjs.
-// Images compare by Cloudinary asset path so resized delivery is allowed.
+// Images compare by master image, so any sized rendition of it is allowed.
 // Routes not yet ported are listed, never silently passed.
 // Usage: node scripts/standalone-output-check.mjs [dist-dir]
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,7 +23,15 @@ const MARKER = 'data-standalone-page';
 let assertions = 0;
 const failures = [];
 const expect = (condition, message) => { assertions++; if (!condition) failures.push(message); };
-const assetPath = src => src.replace(/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/(?:[a-z]_[^/]*\/)*/, '');
+// The baselines were captured with Cloudinary URLs; the native pages use the
+// self-hosted renditions of the same masters (image-sources/<stem>). Both are
+// reduced to the master's stem, so any rendition of the same image matches.
+const assetPath = src => {
+  const local = src.match(/^\/images\/content\/([a-z0-9-]+)\.\d+(?:x\d+)?\.(?:webp|jpg|png)$/);
+  if (local) return local[1];
+  const remote = src.match(/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/(?:[a-z]{1,2}_[^/]*\/)*(?:v\d+\/)?([^/?#]+)\.[a-z0-9]+(?:\?.*)?$/);
+  return remote ? remote[1].toLowerCase().replaceAll('_', '-') : src;
+};
 const firstDifference = (a, b) => {
   const index = [...Array(Math.max(a.length, b.length)).keys()].find(i => JSON.stringify(a[i]) !== JSON.stringify(b[i]));
   return index === undefined ? null : `at ${index}: native ${JSON.stringify(a[index])} vs baseline ${JSON.stringify(b[index])}`;
@@ -54,6 +62,16 @@ for (const entry of STANDALONE_ROUTES) {
     baseline.content.text = baseline.content.text.replace(from, to);
   }
   for (const key of ['headings', 'links', 'images']) if (differences[key]) baseline.content[key] = differences[key](baseline.content[key]);
+  // Head pairs apply to every head field, JSON-LD included, so a changed meta
+  // description is documented once and also matches the page's schema.
+  if (differences.head) {
+    let head = JSON.stringify(baseline.head);
+    for (const [from, to] of differences.head) {
+      expect(head.includes(JSON.stringify(from).slice(1, -1)), `${route}: documented head difference no longer matches the baseline: "${from.slice(0, 60)}"`);
+      head = head.replaceAll(JSON.stringify(from).slice(1, -1), JSON.stringify(to).slice(1, -1));
+    }
+    baseline.head = JSON.parse(head);
+  }
   applyPublicProofReview(route, baseline);
 
   for (const key of ['title', 'description', 'canonical', 'ogType', 'ogImage']) expect(native.head[key] === baseline.head[key], `${route}: head ${key} "${native.head[key]}" differs from production "${baseline.head[key]}"`);

@@ -57,7 +57,7 @@ export function guideArticleSchema(guide) {
       name: 'Fresh Tech IT Support',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png',
+        url: 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png',
       },
     },
     articleSection: 'Industry Guides',

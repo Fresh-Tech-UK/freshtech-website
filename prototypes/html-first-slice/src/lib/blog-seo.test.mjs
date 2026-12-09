@@ -15,7 +15,7 @@ test('listing head: collection graph, Blog breadcrumb and the uncapped raw title
   assert.deepEqual(seo.schemas[2].itemListElement.map(item => [item.name, item.item]), [['Home', 'https://fresh-tech.uk/'], ['Blog', 'https://fresh-tech.uk/blog']]);
 });
 
-test('article head with image: Article carries raw image and both dates; og:image is the post image', () => {
+test('article head with image: Article carries the absolute image and both dates; og:image is the post image', () => {
   const seo = postSeo({ slug: 'test-post', title: 'Test Post Title', excerpt: 'Excerpt.', isoDate: '2026-08-11', image: '/images/test.webp' });
   assert.equal(seo.title, 'Test Post Title | Fresh Tech IT Support');
   assert.equal(seo.description, 'Excerpt.');
@@ -24,7 +24,7 @@ test('article head with image: Article carries raw image and both dates; og:imag
   assert.equal(seo.ogType, 'article');
   assert.deepEqual(seo.schemas.map(schema => schema['@type']), ['Article', 'Organization', 'BreadcrumbList']);
   assert.deepEqual(seo.schemas[0], {
-    '@context': 'https://schema.org', '@type': 'Article', headline: 'Test Post Title', description: 'Excerpt.', image: '/images/test.webp',
+    '@context': 'https://schema.org', '@type': 'Article', headline: 'Test Post Title', description: 'Excerpt.', image: 'https://fresh-tech.uk/images/test.webp',
     url: seo.canonical, author: { '@id': 'https://fresh-tech.uk/#organization' }, publisher: { '@id': 'https://fresh-tech.uk/#organization' },
     mainEntityOfPage: seo.canonical, datePublished: '2026-08-11', dateModified: '2026-08-11',
   });
@@ -41,16 +41,16 @@ test('article head without image: Article.image absent, default social image use
 });
 
 test('article head with video: VideoObject sits between Article and Organization', () => {
-  const video = { src: 'https://cdn.example.com/v/clip.mp4', poster: 'https://cdn.example.com/i/poster.jpg', caption: 'Caption', duration: 'PT2M' };
+  const video = { youtubeId: 'abcDEF_-123', poster: 'https://cdn.example.com/i/poster.jpg', caption: 'Caption', duration: 'PT2M' };
   const seo = postSeo({ slug: 'video-post', title: 'Video Post', excerpt: 'E.', isoDate: '2026-05-05', image: 'https://cdn.example.com/i/hero.jpg', video });
   assert.deepEqual(seo.schemas.map(schema => schema['@type']), ['Article', 'VideoObject', 'Organization', 'BreadcrumbList']);
   assert.deepEqual(seo.schemas[1], {
     '@context': 'https://schema.org', '@type': 'VideoObject', name: 'Video Post', description: 'Caption',
-    thumbnailUrl: ['https://cdn.example.com/i/poster.jpg', 'https://cdn.example.com/i/hero.jpg'], contentUrl: video.src,
+    thumbnailUrl: ['https://cdn.example.com/i/poster.jpg', 'https://cdn.example.com/i/hero.jpg'], embedUrl: 'https://www.youtube.com/embed/abcDEF_-123',
     uploadDate: '2026-05-05', duration: 'PT2M', publisher: { '@id': 'https://fresh-tech.uk/#organization' },
   });
-  assert.equal('embedUrl' in seo.schemas[1], false);
-  const untitled = postSeo({ slug: 'v', title: 'T', excerpt: 'E.', isoDate: '2026-05-05', video: { src: video.src, poster: video.poster } });
+  assert.equal('contentUrl' in seo.schemas[1], false);
+  const untitled = postSeo({ slug: 'v', title: 'T', excerpt: 'E.', isoDate: '2026-05-05', video: { youtubeId: video.youtubeId, poster: video.poster } });
   assert.equal(untitled.schemas[1].name, 'T');
   assert.equal(untitled.schemas[1].description, 'E.');
   assert.deepEqual(untitled.schemas[1].thumbnailUrl, [video.poster]);

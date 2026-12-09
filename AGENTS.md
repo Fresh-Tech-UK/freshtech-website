@@ -8,7 +8,7 @@ this file is the operating guide: read it before making changes.
 ## Stack
 - Production is the **Astro 7** static site in `prototypes/html-first-slice/`, served by **Apache with small PHP handlers on 20i**.
 - Pages emit static HTML. PHP handlers live under `server/api/` in that project; private configuration stays outside `public_html`.
-- The repository root holds shared content (`data/`, `content/`), the Apache routing source (`hosting/routing.json`), the sitemap/RSS generators, and the gate, packaging and deploy scripts in `scripts/`. The root `package.json` only provides Playwright for the browser gate and the Cloudinary upload helper.
+- The repository root holds shared content (`data/`, `content/`), the Apache routing source (`hosting/routing.json`), the sitemap/RSS generators, and the gate, packaging and deploy scripts in `scripts/`. The root `package.json` only provides Playwright for the browser gate.
 - The former React/Vite app and its Netlify rollback were retired on 30 October 2026. They remain in this repository's Git history and the private `mrapoc/freshtech-website-archive`.
 
 ## Content is data-driven: this is the most important thing
@@ -41,8 +41,10 @@ get a green check. A passed build is not a Google score or a production deployme
 Use the public proof integration and update workflow, kept privately at
 `~/Context/FreshTech/Website/internal-docs/docs/seo/public-website-proof.md`, for this feature. Updating an existing site must preserve its live email handler,
 private configuration and logs; the initial DNS cutover runbook is historical.
-Releases deploy automatically from GitHub Actions once merged to `main`
+The repository is `Fresh-Tech-UK/freshtech-website`. Releases deploy automatically from
+GitHub Actions once merged to `main`
 (`.github/workflows/deploy-20i.yml`; one-off setup in `scripts/setup-20i-deploy-github.sh`).
+The team's route for any change is in the README, "Updating the website".
 The Mac deploy (`scripts/deploy-20i-local.mjs`) remains a manual fallback only; keep its
 schedule off so the two never race. Never upload to 20i by hand: the next deploy stops on
 the unrecorded change until it is on `main`.
@@ -71,7 +73,10 @@ the unrecorded change until it is on `main`.
 1. Draft and agree the copy outside this repository (in chat or `~/Context/FreshTech/Website/`),
    with the independent review the content rules require. Nothing goes into Git until it is approved.
 2. Add the approved post as one record at the top of `blogPosts` in `data/content.ts`, dated the
-   day it should appear. Posts dated after today (UK) are held back from the build.
+   day it should appear. Posts dated after today (UK) are held back from the build. Its image is
+   self-hosted: save the master in `prototypes/html-first-slice/image-sources/` and reference it as
+   `/images/content/<name>.1200.jpg` (see "Content images" in the subproject README). Only use
+   images we have the right to publish.
 3. In `prototypes/html-first-slice/`, run `npm test` and `npm run build`. Browser checks read `dist`,
    so run `npm run verify:blog-browser` after that build, not after the production build.
    `/resources` follows the post count and newest two posts automatically.

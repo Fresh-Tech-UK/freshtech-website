@@ -17,6 +17,8 @@ export const RETAINED_COPY_SUBSTITUTIONS = Object.freeze([
   // October 2026 positioning change: onsite visits are billed separately, so
   // "Fast onsite response" is no longer true on the React or the native page.
   ['Fast onsite response', 'Fast remote response'],
+  // December 2026: the Organization logo is self-hosted (image-sources/fresh-tech-logo.png).
+  ['https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png', 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png'],
 ]);
 
 // Applies the documented substitutions to the fixture's serialised JSON. The

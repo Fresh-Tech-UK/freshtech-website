@@ -38,7 +38,7 @@ test('head follows the SEO call with ComparisonPage\'s own Article object', () =
   assert.deepEqual(seo.schemas[0], {
     '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, description: page.metaDesc,
     author: { '@type': 'Organization', name: 'Fresh Tech' },
-    publisher: { '@type': 'Organization', name: 'Fresh Tech', logo: { '@type': 'ImageObject', url: 'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/fresh-tech-logo.png' } },
+    publisher: { '@type': 'Organization', name: 'Fresh Tech', logo: { '@type': 'ImageObject', url: 'https://fresh-tech.uk/images/content/fresh-tech-logo.625.png' } },
   });
   assert.equal(seo.schemas[1].mainEntity[0].acceptedAnswer.text, 'See pricing and **B**.');
   assert.deepEqual(seo.schemas[3].itemListElement.map(item => item.item), ['https://fresh-tech.uk/', 'https://fresh-tech.uk/a-vs-b']);
