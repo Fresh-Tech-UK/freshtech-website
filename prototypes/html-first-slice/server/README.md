@@ -125,3 +125,7 @@ schedule matches the Exclaimer signatures and lives in `email_banner_ranges()`:
 UK dates, shortest range wins, Cyber Essentials Plus otherwise. Safer Internet
 Day and World Password Day are worked out each year, so nothing needs re-dating.
 The `.htaccess` rewrite and the release packaging include it automatically.
+
+`public/email/logo-light.png` is the signature logo on a built-in white card, so
+it stays readable when a mail app switches to dark mode (apps recolour the email
+but not its images). Regenerate it from `logo.png` if the logo changes.
