@@ -9,6 +9,9 @@ import { gbp, monthlyPrice } from '../lib/pricing-display.mjs';
 const plan = pricing.plan;
 const defaultPeople = 10;
 const defaultComputers = 10;
+// Above this size we quote individually, so the calculator stops here.
+const maxPeople = 30;
+const maxComputers = 45;
 const { monthly: defaultMonthly } = monthlyPrice(plan, defaultPeople, defaultComputers);
 ---
 
@@ -31,13 +34,13 @@ const { monthly: defaultMonthly } = monthlyPrice(plan, defaultPeople, defaultCom
       <div class="interactive-only">
         <label for="people">How many people use IT in your business?</label>
         <div class="range-row">
-          <input id="people" name="people" type="range" min="1" max="100" value={defaultPeople} />
+          <input id="people" name="people" type="range" min="1" max={maxPeople} value={defaultPeople} />
           <output for="people" data-people>{defaultPeople}</output>
         </div>
 
         <label for="computers">How many computers do they use?</label>
         <div class="range-row">
-          <input id="computers" name="computers" type="range" min="0" max="150" value={defaultComputers} />
+          <input id="computers" name="computers" type="range" min="0" max={maxComputers} value={defaultComputers} />
           <output for="computers" data-computers>{defaultComputers}</output>
         </div>
 
@@ -50,6 +53,7 @@ const { monthly: defaultMonthly } = monthlyPrice(plan, defaultPeople, defaultCom
         <a class="quote-link" href="/contact">Get a precise quote <span aria-hidden="true">→</span></a>
         <p class="fine-print">An estimate, not a quote. We confirm the price on a 20-minute call.</p>
       </div>
+      <p class="larger-teams">More than {maxPeople} people? We build the price around your team. <a href="/contact">Talk to us</a>.</p>
     </aside>
   </div>
 </section>
