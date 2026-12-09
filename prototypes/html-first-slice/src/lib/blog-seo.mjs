@@ -79,7 +79,7 @@ export function postSeo(post) {
       name: post.video.title || post.title,
       description: post.video.caption || post.excerpt,
       thumbnailUrl: [post.video.poster, post.image].filter(Boolean).map(absoluteImage),
-      contentUrl: post.video.src,
+      embedUrl: `https://www.youtube.com/embed/${post.video.youtubeId}`,
       uploadDate: post.isoDate,
       ...(post.video.duration ? { duration: post.video.duration } : {}),
       publisher: organizationRef,

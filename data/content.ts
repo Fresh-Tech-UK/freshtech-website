@@ -4164,10 +4164,9 @@ export const blogPosts = [
         // Source video is portrait 9:16. The social card crops the 2s title
         // card to 1200x630 rather than padding it, which fills the card and
         // keeps the text legible at thumbnail size.
-        // URLs are deliberately unversioned so a re-upload to the same public
-        // ID (e.g. a further redaction pass) flows through without a code change.
+        // The video is hosted on YouTube and plays in place only after a click.
         video: {
-            src: "https://res.cloudinary.com/djkmeg5se/video/upload/f_auto,q_auto/Scam_Call_Exposed__The_Code_Trick.mp4",
+            youtubeId: "M7MvVzi_DUs",
             poster: "/images/content/scam-call-exposed-poster.720.jpg",
             title: "Scam call exposed: the one-time code trick",
             caption: "The real call, shared with permission. A fraudster posing as a bank fraud team spends nine minutes building trust, then asks for a six-digit code from a text message.",
