@@ -158,15 +158,15 @@ try {
       check(await disclosure.getAttribute('open') === null, 'desktop: resources remained open after focus left');
     }
 
-    await page.locator('#people').evaluate((element) => { element.value = '20'; element.dispatchEvent(new Event('input', { bubbles: true })); });
-    await page.locator('input[name="tier"][value="Premium"]').check();
-    check(await page.locator('[data-monthly]').textContent() === '1,800', `${viewport.name}: 20 Premium was not £1,800`);
-    await page.locator('#people').evaluate((element) => { element.value = '3'; element.dispatchEvent(new Event('input', { bubbles: true })); });
-    await page.locator('input[name="tier"][value="Standard"]').check();
-    check(await page.locator('[data-monthly]').textContent() === '200', `${viewport.name}: Standard minimum was not £200`);
+    const setRange = (selector, value) => page.locator(selector).evaluate((element, next) => { element.value = next; element.dispatchEvent(new Event('input', { bubbles: true })); }, String(value));
+    await setRange('#people', 20);
+    check(await page.locator('[data-monthly]').textContent() === '1,400', `${viewport.name}: 20 people with 20 computers was not £1,400`);
+    await setRange('#computers', 25);
+    check(await page.locator('[data-monthly]').textContent() === '1,475', `${viewport.name}: 20 people with 25 computers was not £1,475`);
+    await setRange('#people', 1);
+    await setRange('#computers', 1);
+    check(await page.locator('[data-monthly]').textContent() === '150', `${viewport.name}: the £150 minimum was not applied`);
     check(await page.locator('[data-minimum-message]').isVisible(), `${viewport.name}: minimum explanation missing`);
-    await page.locator('input[name="tier"][value="Premium"]').check();
-    check(await page.locator('[data-monthly]').textContent() === '270', `${viewport.name}: Premium incorrectly applied a minimum`);
     check(errors.length === 0, `${viewport.name}: browser errors after interactions: ${errors.join('; ')}`);
     await page.evaluate(() => {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();

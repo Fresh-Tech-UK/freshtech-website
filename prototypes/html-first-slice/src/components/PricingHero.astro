@@ -1,16 +1,15 @@
 ---
-// Hero and quick-estimate calculator, ported from the HERO section of
-// pages-v2/PricingPageV2.tsx. Copy is verbatim; rates and the minimum come from
-// the extracted pricing data so the source stays the single origin of prices.
+// Hero and quick-estimate calculator for the single plan. Rates and the
+// minimum come from the extracted pricing data so data/pricing.json stays the
+// one origin of prices; the script in src/scripts/enhance.ts repeats the same
+// sum in the browser.
 import { pricing } from '../generated/pricing-data.mjs';
 import { PRICING_H1 } from '../lib/pricing-seo.mjs';
-const rates = pricing.rates;
-const tierNames = ['Standard', 'Plus', 'Premium'] as const;
-const defaultUsers = 10;
-const defaultTier = 'Plus';
-const defaultRawMonthly = defaultUsers * rates[defaultTier];
-const defaultMonthly = defaultTier === 'Premium' ? defaultRawMonthly : Math.max(pricing.minimumMonthly, defaultRawMonthly);
-const formatMoney = (value: number) => value.toLocaleString('en-GB');
+import { gbp, monthlyPrice } from '../lib/pricing-display.mjs';
+const plan = pricing.plan;
+const defaultPeople = 10;
+const defaultComputers = 10;
+const { monthly: defaultMonthly } = monthlyPrice(plan, defaultPeople, defaultComputers);
 ---
 
 <section class="hero" data-section="hero">
@@ -18,44 +17,38 @@ const formatMoney = (value: number) => value.toLocaleString('en-GB');
     <div class="hero-copy">
       <p class="eyebrow">Pricing</p>
       <h1>{PRICING_H1}</h1>
-      <p class="lede">Remote IT support for a fixed monthly fee. Choose the cover your business needs. If we cannot fix an issue remotely, we can arrange an onsite visit, billed separately.</p>
+      <p class="lede">Remote IT support and security for a fixed monthly fee: {gbp(plan.perPerson)} per person plus {gbp(plan.perComputer)} per computer, from {gbp(plan.minimumMonthly)} a month. We know what a business needs as a minimum, so that is what every client gets.</p>
       <div class="hero-actions">
-        <a class="primary-button" href="#tiers">See the plans <span aria-hidden="true">↓</span></a>
+        <a class="primary-button" href="#plan">See what's included <span aria-hidden="true">↓</span></a>
         <a class="secondary-button" href="/contact">Talk to us <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
-    <aside class="estimate" aria-labelledby="estimate-title" data-calculator data-rates={JSON.stringify(rates)} data-minimum={pricing.minimumMonthly}>
+    <aside class="estimate" aria-labelledby="estimate-title" data-calculator data-per-person={plan.perPerson} data-per-computer={plan.perComputer} data-minimum={plan.minimumMonthly}>
       <h2 id="estimate-title">Quick estimate</h2>
-      <p class="static-fallback"><strong>Example: {defaultUsers} people on {defaultTier} is £{formatMoney(defaultMonthly)} per month (£{formatMoney(defaultMonthly * 12)}/year, indicative).</strong> Standard is £{rates.Standard}, Plus £{rates.Plus} and Premium £{rates.Premium} per user per month. Standard and Plus have a £{formatMoney(pricing.minimumMonthly)}/month minimum; Premium has no minimum. Enable JavaScript to change the estimate, or <a href="/contact">get a precise quote</a>.</p>
+      <p class="static-fallback"><strong>Example: {defaultPeople} people with {defaultComputers} computers is {gbp(defaultMonthly)} per month ({gbp(defaultMonthly * 12)} a year).</strong> The plan is {gbp(plan.perPerson)} per person plus {gbp(plan.perComputer)} per computer per month, with a {gbp(plan.minimumMonthly)} monthly minimum. Prices exclude VAT and Microsoft 365 licences. Enable JavaScript to change the estimate, or <a href="/contact">get a precise quote</a>.</p>
 
       <div class="interactive-only">
         <label for="people">How many people use IT in your business?</label>
         <div class="range-row">
-          <input id="people" name="people" type="range" min="3" max="100" value={defaultUsers} />
-          <output for="people" data-users>{defaultUsers}</output>
+          <input id="people" name="people" type="range" min="1" max="100" value={defaultPeople} />
+          <output for="people" data-people>{defaultPeople}</output>
         </div>
 
-        <fieldset>
-          <legend>Choose a support plan</legend>
-          <div class="tier-options">
-            {tierNames.map(name => (
-              <label>
-                <input type="radio" name="tier" value={name} checked={name === defaultTier} />
-                <span>{name} £{rates[name]}<span class="visually-hidden"> per user per month</span></span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <label for="computers">How many computers do they use?</label>
+        <div class="range-row">
+          <input id="computers" name="computers" type="range" min="0" max="150" value={defaultComputers} />
+          <output for="computers" data-computers>{defaultComputers}</output>
+        </div>
 
         <div class="total" aria-live="polite" aria-atomic="true">
-          <p><span data-tier>{defaultTier}</span> plan (£<span data-rate>{rates[defaultTier]}</span>/user)</p>
-          <div><strong>£<span data-monthly>{formatMoney(defaultMonthly)}</span></strong> <span>per month</span></div>
-          <p>= £<span data-yearly>{formatMoney(defaultMonthly * 12)}</span>/year · indicative</p>
+          <p><span data-people-line>{defaultPeople}</span> × {gbp(plan.perPerson)} per person + <span data-computers-line>{defaultComputers}</span> × {gbp(plan.perComputer)} per computer</p>
+          <div><strong>£<span data-monthly>{defaultMonthly.toLocaleString('en-GB')}</span></strong> <span>per month</span></div>
+          <p>= £<span data-yearly>{(defaultMonthly * 12).toLocaleString('en-GB')}</span> a year · excludes VAT and Microsoft 365 licences</p>
           <p class="minimum-message" data-minimum-message hidden></p>
         </div>
         <a class="quote-link" href="/contact">Get a precise quote <span aria-hidden="true">→</span></a>
-        <p class="fine-print">No commitment. Exact price confirmed on a 20-min call.</p>
+        <p class="fine-print">An estimate, not a quote. We confirm the price on a 20-minute call.</p>
       </div>
     </aside>
   </div>

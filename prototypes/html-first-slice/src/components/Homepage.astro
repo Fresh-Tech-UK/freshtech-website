@@ -5,10 +5,10 @@ import WebsiteProof from './WebsiteProof.astro';
 import CyberEssentialsBadge from './CyberEssentialsBadge.astro';
 import { caseStudies } from '../generated/case-studies-data.mjs';
 import { pricing } from '../generated/pricing-data.mjs';
-import { comparison, countyLinks, faqs, heroImage, industries, pricingTiers, processSteps, serviceAreas, services } from '../lib/homepage-data.mjs';
+import { comparison, countyLinks, faqs, heroImage, industries, pricingPlan, processSteps, serviceAreas, services } from '../lib/homepage-data.mjs';
 import { countyShortLabel, featuredTestimonial, homepageCaseStudies, homepagePricing } from '../lib/homepage-display.mjs';
 
-const tiers = homepagePricing(pricingTiers, pricing);
+const plan = homepagePricing(pricingPlan, pricing);
 const studies = homepageCaseStudies(caseStudies);
 const testimonial = featuredTestimonial(caseStudies);
 const sectorTones = ['blue', 'orange', 'green', 'yellow', 'red', 'navy'];
@@ -21,7 +21,7 @@ const sectorTones = ['blue', 'orange', 'green', 'yellow', 'red', 'navy'];
       <div class="home-hero-copy">
         <a class="home-google-rating" data-google-rating href="https://search.google.com/local/reviews?placeid=ChIJ6a1VcjVqcEgR2_jkYe5Em5A"><span class="home-google-attribution" translate="no">Google Maps</span><strong data-google-rating-label>Read our reviews</strong></a>
         <h1>Business IT<br />that saves<br /><span>the day.</span></h1>
-        <p class="home-lede">Local IT support for businesses across Shropshire, Herefordshire and the Welsh Borders. <strong>From £40 per user, per month.</strong></p>
+        <p class="home-lede">Local IT support for businesses across Shropshire, Herefordshire and the Welsh Borders. <strong>From £{plan.minimumMonthly} a month.</strong></p>
         <div class="home-actions">
           <a class="home-button home-button-primary" href="/contact"><strong>Discuss your support <span aria-hidden="true">→</span></strong></a>
           <a class="home-call-link" href="tel:+441584517234">Call 01584 517 234</a>
@@ -29,7 +29,7 @@ const sectorTones = ['blue', 'orange', 'green', 'yellow', 'red', 'navy'];
         <WebsiteProof id="home-hero-proof" compact feedback={false} />
         <div class="home-trust-row">
           <ul class="home-guarantees" aria-label="Service commitments">
-            <li><span>✓</span><strong>30-day money back</strong></li>
+            <li><span>✓</span><strong>Setup included</strong></li>
             <li><span>✓</span>No 3-year lock-in</li>
             <li><span>✓</span>Local engineers</li>
           </ul>
@@ -63,7 +63,7 @@ const sectorTones = ['blue', 'orange', 'green', 'yellow', 'red', 'navy'];
                 <h3>Managed<br />IT Support</h3>
                 <p>Unlimited helpdesk, proactive monitoring, hardware procurement and connectivity: your IT team on tap, on a flat per-user fee.</p>
                 <ul><li>Unlimited tickets &amp; calls</li><li>Proactive monitoring and patching</li><li>Dedicated engineer, not a queue</li><li>Quarterly business reviews</li></ul>
-                <strong class="home-price-chip">From £{tiers[0].rate}/user</strong>
+                <strong class="home-price-chip">From £{plan.minimumMonthly}/month</strong>
               </>
             ) : (
               <><span class="home-icon-box"><HomepageIcon name={service.icon} /></span><h3>{service.title}</h3><p>{service.desc}</p><strong class="home-card-link">See how it works <span aria-hidden="true">→</span></strong></>
@@ -93,19 +93,22 @@ const sectorTones = ['blue', 'orange', 'green', 'yellow', 'red', 'navy'];
 
   <section class="home-section home-pricing">
     <div class="home-container">
-      <header class="home-section-title"><p>Honest pricing</p><h2>Simple. Per user. Per month.</h2><div>No hidden setup fees, no time-and-materials creep. Onsite visits billed separately. Pick the cover that matches your risk.</div></header>
+      <header class="home-section-title"><p>Honest pricing</p><h2>One plan. One clear price.</h2><div>No tiers to choose between and no time-and-materials creep. Everything a business needs as a minimum is in, and onsite visits are billed separately.</div></header>
       <div class="home-pricing-grid">
-        {tiers.map(tier => (
-          <article class:list={['home-tier', 'home-panel', { best: tier.best }]}>
-            {tier.best && <span class="home-sticker home-sticker-orange">Plus support</span>}
-            <h3>{tier.name}</h3><p>{tier.blurb}</p>
-            <p class="home-rate"><small>from</small><strong>£{tier.rate}</strong><span>/user/month</span></p>
-            <ul>{tier.includes.map(line => <li><span aria-hidden="true">✓</span>{line}</li>)}</ul>
-            <a class:list={['home-button', { 'home-button-primary': tier.best }]} href="/contact"><strong>{tier.best ? 'Book a chat' : 'Get a quote'}</strong><small>{tier.best ? '20 minute discovery call' : 'Get a tier-specific quote'}</small></a>
-          </article>
-        ))}
+        <article class="home-plan home-panel">
+          <h3>{plan.name}</h3><p>{plan.blurb}</p>
+          <p class="home-rate"><strong>£{plan.perPerson}</strong><span>per person / month</span></p>
+          <p class="home-rate home-rate-second"><strong>+ £{plan.perComputer}</strong><span>per computer / month</span></p>
+          <p class="home-plan-minimum">£{plan.minimumMonthly} a month minimum · excludes VAT</p>
+          <a class="home-button home-button-primary" href="/pricing"><strong>Work out your price</strong><small>Calculator and full details</small></a>
+        </article>
+        <div class="home-plan-includes">
+          <h3>Included for every client</h3>
+          <ul>{plan.includes.map(line => <li><span aria-hidden="true">✓</span>{line}</li>)}</ul>
+          <a class="home-button" href="/contact"><strong>Book a chat</strong><small>20 minute discovery call</small></a>
+        </div>
       </div>
-      <p class="home-pricing-note"><strong>Need a custom quote?</strong> 50+ users, multiple sites, or a regulated sector? <a href="/contact">Talk to Sam <span aria-hidden="true">→</span></a></p>
+      <p class="home-pricing-note"><strong>Several sites or a regulated sector?</strong> We will confirm your price before you sign. <a href="/contact">Talk to Sam <span aria-hidden="true">→</span></a></p>
       <p class="home-foundation"><strong>Not ready for fully managed?</strong> Foundation Monitoring gives you 24/7 monitoring, Huntress EDR and patching, from £10/device. <a href="/foundation-monitoring">See Foundation <span aria-hidden="true">→</span></a></p>
     </div>
   </section>

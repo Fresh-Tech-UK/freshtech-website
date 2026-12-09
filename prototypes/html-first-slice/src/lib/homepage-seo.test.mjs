@@ -9,7 +9,7 @@ test('homepage head matches the active root SEO contract', () => {
   const seo = homepageSeo();
   assert.deepEqual(Object.keys(seo).sort(), ['canonical', 'description', 'image', 'ogType', 'robots', 'schemas', 'title']);
   assert.equal(seo.title, 'Business IT Support in Shropshire & the Marches | Fresh Tech');
-  assert.equal(seo.description, 'Friendly, expert business IT support across Shropshire, Herefordshire and the Welsh Borders. From £40/user/month. No 3-year lock-ins. Fast remote fixes.');
+  assert.equal(seo.description, 'Friendly, expert business IT support across Shropshire, Herefordshire and the Welsh Borders. From £150 a month. No 3-year lock-ins. Fast remote fixes.');
   assert.equal(seo.canonical, 'https://fresh-tech.uk/');
   assert.equal(seo.ogType, 'website');
   assert.equal(seo.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');

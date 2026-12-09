@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-29T17:37:32.812Z",
+  "generatedAt": "2026-12-09T14:14:50.592Z",
   "distDir": "dist",
   "routes": [
     "about",
@@ -39,9 +39,10 @@
     "text-200",
     "no-js",
     "keyboard",
-    "delayed-font"
+    "delayed-font",
+    "review-pool"
   ],
-  "assertions": 673,
+  "assertions": 1000,
   "failures": [],
   "networkFailures": [],
   "geometry": [

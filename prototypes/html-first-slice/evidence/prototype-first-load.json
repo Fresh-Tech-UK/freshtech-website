@@ -3,16 +3,22 @@
   "method": "Unique local script response bodies plus executable inline scripts in a cold browser context; JSON-LD excluded.",
   "externalScripts": [
     {
-      "path": "/_astro/_slug_.astro_astro_type_script_index_0_lang.DCjFkPs9.js",
+      "path": "/_astro/_slug_.astro_astro_type_script_index_0_lang.HHRSQmyF.js",
       "bytes": 30,
       "gzipBytes": 50,
       "brotliBytes": 34
     },
     {
-      "path": "/_astro/enhance.C5LLFudP.js",
-      "bytes": 8574,
-      "gzipBytes": 3457,
-      "brotliBytes": 3018
+      "path": "/_astro/enhance._M6byDHB.js",
+      "bytes": 9498,
+      "gzipBytes": 3701,
+      "brotliBytes": 3249
+    },
+    {
+      "path": "/_astro/festive.D4hE15h4.js",
+      "bytes": 10797,
+      "gzipBytes": 2672,
+      "brotliBytes": 2279
     }
   ],
   "inlineScripts": {
@@ -22,8 +28,8 @@
     "brotliBytes": 0
   },
   "totals": {
-    "bytes": 8604,
-    "gzipBytes": 3507,
-    "brotliBytes": 3052
+    "bytes": 20325,
+    "gzipBytes": 6423,
+    "brotliBytes": 5562
   }
 }

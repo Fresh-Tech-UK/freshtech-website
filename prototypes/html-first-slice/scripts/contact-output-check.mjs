@@ -15,7 +15,7 @@ for (const fragment of [
   "We're already under contract with our IT provider, can we still talk?",
   'Do you cover our area?',
   'Is there a minimum contract?',
-  'Our standard service is on a 30-day rolling term unless a signed Proposal says otherwise.',
+  'Our plan runs for 12 months, which is what lets us include setup and fix your price for the year. After that it is month to month. Your signed Proposal sets your terms.',
   'href="/terms-of-business">Terms of Business</a>',
   'Ludlow', 'Shrewsbury', 'Hereford', 'Telford', 'Leominster', 'Craven Arms', 'Church Stretton', 'Bridgnorth', 'Oswestry', 'Welshpool',
   '01584 517 234', 'hello@fresh-tech.uk', 'support@fresh-tech.uk', 'id="main-content"',

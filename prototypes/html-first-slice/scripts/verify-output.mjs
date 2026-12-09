@@ -5,7 +5,7 @@ import { navigation } from '../src/generated/navigation-data.mjs';
 import { caseStudies } from '../src/generated/case-studies-data.mjs';
 import { pricing } from '../src/generated/pricing-data.mjs';
 import { allSectors, coverageSectors, displayStudies, relatedStudies, resultHeading, victoryOf } from '../src/lib/case-study-display.mjs';
-import { comparison, countyLinks, faqs, industries, pricingTiers, processSteps, serviceAreas, services as homepageServices } from '../src/lib/homepage-data.mjs';
+import { comparison, countyLinks, faqs, industries, pricingPlan, processSteps, serviceAreas, services as homepageServices } from '../src/lib/homepage-data.mjs';
 import { featuredTestimonial, homepageCaseStudies, homepagePricing } from '../src/lib/homepage-display.mjs';
 import { homepageSeo } from '../src/lib/homepage-seo.mjs';
 import { assertPricingCssScoped } from './lib/pricing-css-scope.mjs';
@@ -17,10 +17,8 @@ const css = await readFile(resolve('src/styles/pricing.css'), 'utf8');
 const expectations = [
   `<h1>${PRICING_H1}</h1>`,
   '<link rel="canonical" href="https://fresh-tech.uk/pricing">',
-  'data-tier-card="Standard"',
-  'data-tier-card="Plus"',
-  'data-tier-card="Premium"',
-  'Example: 10 people on Plus is £600 per month',
+  'data-plan-card',
+  'Example: 10 people with 10 computers is £700 per month',
   'data-calculator',
   'application/ld+json',
   '<a class="skip-link" href="#main-content">Skip to main content</a>',
@@ -33,10 +31,6 @@ for (const expected of expectations) {
 
 if (html.includes('data-reactroot') || html.includes('<astro-island')) {
   throw new Error('The HTML-first slice unexpectedly contains framework hydration markup');
-}
-const projectsNote = html.match(/<p class="projects-note">([\s\S]*?)<\/p>/)?.[1] ?? '';
-if (!projectsNote || projectsNote.includes('📋') || projectsNote.includes('aria-hidden')) {
-  throw new Error('The pricing projects note contains a decorative icon');
 }
 assertPricingCssScoped(css, { standalone: true });
 
@@ -226,7 +220,7 @@ for (const { label, href } of navigationLinks) listingExpect(listingText.include
 // listing formula (rawTitle, description, canonical, two-item breadcrumb) and
 // follow the directly inspected production SEO type/path contract for /services.
 const listingRawTitle = 'IT Services: Managed Support, Cyber Security & More';
-const listingDescription = 'All the IT your business needs in one flat monthly fee. Managed support, cyber security, Microsoft 365, cloud backup, phone systems. From £40/user/month.';
+const listingDescription = 'All the IT your business needs in one flat monthly fee. Managed support, cyber security, Microsoft 365, cloud backup, phone systems. From £150 a month.';
 const listingCanonical = 'https://fresh-tech.uk/services';
 const listingHead = readHead(listingHtml);
 const listingMetadata = { ...retained.metadata };
@@ -393,7 +387,7 @@ const sectionClasses = [...homepageHtml.matchAll(/<section class="([^"]*\bhome-(
 homeExpect(sectionClasses.join(',') === 'hero,reviews,services,comparison,pricing,process,cases,sectors,areas,faq,final', `section order differs: ${sectionClasses.join(',')}`);
 homeExpect((homepageHtml.match(/class="home-service-card/g) || []).length === homepageServices.length && homepageServices.length === 5, 'service-card inventory differs');
 homeExpect((homepageHtml.match(/class="home-comparison-row/g) || []).length === comparison.length && comparison.length === 5, 'comparison inventory differs');
-homeExpect((homepageHtml.match(/class="home-tier/g) || []).length === pricingTiers.length && pricingTiers.length === 3, 'pricing tier inventory differs');
+homeExpect((homepageHtml.match(/class="home-plan home-panel/g) || []).length === 1 && !homepageHtml.includes('home-tier'), 'homepage must show exactly one plan');
 homeExpect((homepageHtml.match(/<li><span>[1-5]<\/span><h3>/g) || []).length === processSteps.length && processSteps.length === 5, 'process inventory differs');
 homeExpect((homepageHtml.match(/class="home-sector-card/g) || []).length === industries.length && industries.length === 6, 'sector inventory differs');
 homeExpect((homepageHtml.match(/class="home-area-grid"/g) || []).length === 1 && serviceAreas.length === 10 && countyLinks.length === 4, 'service-area source inventory differs');
@@ -401,8 +395,11 @@ homeExpect((homepageHtml.match(/<details(?: open)?><summary>/g) || []).length ==
 
 const homepageStudies = homepageCaseStudies(caseStudies);
 for (const item of homepageStudies) homeExpect(homepageHtml.includes(`href="${item.href}"`), `missing selected case-study link ${item.href}`);
-const rates = homepagePricing(pricingTiers, pricing);
-for (const tier of rates) homeExpect(homepageText.includes(`£${tier.rate}`), `missing validated ${tier.name} rate`);
+const homePlan = homepagePricing(pricingPlan, pricing);
+for (const key of ['perPerson', 'perComputer', 'minimumMonthly']) homeExpect(homepageText.includes(`£${homePlan[key]}`), `missing validated plan price: ${key}`);
+homeExpect(homepageText.includes(homePlan.name), 'missing plan name');
+for (const line of homePlan.includes) homeExpect(homepageText.includes(line), `missing plan inclusion: ${line}`);
+homeExpect(!/£40|per user, per month|\bStandard\b|Plus support|Premium (?:plan|tier)/.test(homepageText), 'retired tier pricing remains on the homepage');
 homeExpect(homepageHtml.includes('data-proof-metrics hidden') && homepageHtml.includes('data-proof-feedback hidden'), 'Proof sections must start hidden');
 homeExpect(!homepageHtml.includes('data-report-response') && !homepageText.includes('80% of clients'), 'Retired or unsupported claims remain');
 for (const value of ['Google Maps', 'Read our reviews', 'Herefordshire', 'Shropshire', 'Worcestershire', 'Powys']) homeExpect(homepageText.includes(value), `missing review fallback or complete county label: ${value}`);

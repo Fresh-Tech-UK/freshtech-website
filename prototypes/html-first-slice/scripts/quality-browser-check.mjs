@@ -378,7 +378,7 @@ const runPage = async (browser, route, viewport, options = {}) => {
       check(await firstLink.evaluate(element => element === document.activeElement), `${label}: desktop navigation link cannot receive focus.`, { route });
     }
     if (route === '/pricing/' && options.textZoom) {
-      const priceTokens = await page.locator('.tier-price strong, .comparison-price, .total strong').evaluateAll(elements => elements.flatMap(element => {
+      const priceTokens = await page.locator('.plan-price strong, .example-table td, .comparison-price, .total strong').evaluateAll(elements => elements.flatMap(element => {
         const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
         const tokens = [];
         for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -423,7 +423,7 @@ const runPage = async (browser, route, viewport, options = {}) => {
       const regions = route === '/'
         ? [['hero', '.home-hero'], ['services', '.home-services'], ['reviews', '.home-reviews']]
         : route === '/pricing/'
-          ? [['hero', '.hero'], ['tiers', '.tiers-section'], ['comparison', '.comparison-section'], ['example', '.example-strip']]
+          ? [['hero', '.hero'], ['plan', '.plan-section'], ['extras', '.extras-section'], ['comparison', '.comparison-section'], ['example', '.example-strip']]
           : [['hero', '.contact-hero'], ['book-panel', '.book-panel'], ['form-notice', '.message-section']];
       for (const [regionName, selector] of regions) {
         const region = page.locator(selector).first();

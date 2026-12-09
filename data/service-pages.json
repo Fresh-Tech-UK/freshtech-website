@@ -6,8 +6,8 @@
         "num": "24/7",
         "label": "Proactive monitoring on every device"
       },
-      "priceFrom": 40,
-      "priceNote": "per user / month · all-inclusive",
+      "priceFrom": 55,
+      "priceNote": "per person / month, plus £15 per computer · £150 monthly minimum",
       "includes": [
         "Unlimited helpdesk: call, email, chat. No ticking clock",
         "Zero-touch laptop setup via Microsoft Intune + Autopilot",
@@ -79,7 +79,7 @@
         "label": "Security team watching for threats, real humans"
       },
       "priceFrom": null,
-      "priceNote": "Included on every plan (Standard, Plus, Premium)",
+      "priceNote": "Included in our Support & Security plan",
       "includes": [
         "Application Control (Ringfencing): no unknown software runs by default",
         "Managed EDR (Endpoint Detection & Response): round-the-clock threat watching by a real security team, not just automated alerts",
@@ -307,7 +307,7 @@
         "label": "Onsite Warranty as standard on Dell Pro"
       },
       "priceFrom": null,
-      "priceNote": "Hardware quoted per device · zero-touch setup included on Plus and Premium",
+      "priceNote": "Hardware quoted per device · set up before it reaches you",
       "includes": [
         "Dell Premier Partner: volume pricing tiers retail cannot match",
         "Custom-spec to the role: Pro Base, Plus, Premium or Pro Max workstation",
@@ -816,14 +816,14 @@
           "href": "/services/managed-it-support",
           "tag": "Most popular",
           "desc": "Unlimited helpdesk, monitoring, M365 management, vendor liaison. One flat fee, everything in.",
-          "price": "From £40/user/month"
+          "price": "From £150 a month"
         },
         {
           "name": "Cyber Security",
           "slug": "cybersecurity",
           "href": "/services/cybersecurity",
           "desc": "Huntress EDR, identity threat detection, phishing defence, security awareness training.",
-          "price": "Included on every plan"
+          "price": "Included in the plan"
         },
         {
           "name": "Microsoft 365",
@@ -837,7 +837,7 @@
           "slug": "backup-disaster-recovery",
           "href": "/services/backup-disaster-recovery",
           "desc": "Independent M365 backup (mail, OneDrive, SharePoint, Teams) plus server/file backup options.",
-          "price": "M365 backup on every plan"
+          "price": "M365 backup included in the plan"
         }
       ]
     },
@@ -919,7 +919,7 @@
           "slug": "hardware-procurement",
           "href": "/services/hardware-procurement",
           "desc": "Right-sized laptops, screens and infrastructure at the right price, ready to roll.",
-          "price": "Hardware quoted · setup included on Plus+"
+          "price": "Hardware quoted · set up before delivery"
         }
       ]
     }
@@ -927,11 +927,11 @@
   "listingStats": [
     {
       "n": "13",
-      "l": "Services in every plan"
+      "l": "Services from one team"
     },
     {
-      "n": "£40",
-      "l": "Per user/month from"
+      "n": "£150",
+      "l": "A month, from"
     },
     {
       "n": "24/7",

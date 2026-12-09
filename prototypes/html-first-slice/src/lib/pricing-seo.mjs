@@ -1,13 +1,15 @@
 import { areaServed, sharedSchemas, siteTitle } from './service-seo.mjs';
 
 const SITE = 'https://fresh-tech.uk';
-export const PRICING_RAW_TITLE = 'Pricing: Simple per-user IT support';
-export const PRICING_DESCRIPTION = "Indicative per-user pricing for managed IT support. Standard from £40/user/month. No setup fees, no time-and-materials creep. Onsite visits billed separately.";
+export const PRICING_RAW_TITLE = 'Pricing: One IT support plan, priced openly';
+// Quotes the plan prices in data/pricing.json; verify-pricing-output.mjs fails
+// the build if the two drift apart.
+export const PRICING_DESCRIPTION = "One managed IT support and security plan: £55 per person plus £15 per computer a month, from £150 a month. Onsite visits and projects billed separately.";
 export const PRICING_CANONICAL = `${SITE}/pricing`;
 // The pricing H1. Held here because the page, the two output checks and the two
-// browser gates all assert it; when it was a literal in each, the October 2026
-// change to "Remote IT support. Priced per person." left four of them stale.
-export const PRICING_H1 = 'Remote IT support. Priced per person.';
+// browser gates all assert it; when it was a literal in each, an October 2026
+// change to the heading left four of them stale.
+export const PRICING_H1 = 'One plan. Nothing important left out.';
 
 export function pricingHead() {
   const { localBusiness, organization } = sharedSchemas();

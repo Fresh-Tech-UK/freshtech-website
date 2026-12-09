@@ -1,20 +1,24 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { countyShortLabel, featuredTestimonial, homepageCaseStudies, homepagePricing, mastheadIssue, mastheadLabels } from './homepage-display.mjs';
-import { comparison, countyLinks, faqs, industries, pricingTiers, processSteps, serviceAreas, services } from './homepage-data.mjs';
+import { comparison, countyLinks, faqs, industries, pricingPlan, processSteps, serviceAreas, services } from './homepage-data.mjs';
 
 test('homepage static inventories retain their bounded source shape', () => {
-  assert.deepEqual([services.length, comparison.length, pricingTiers.length, processSteps.length, industries.length, serviceAreas.length, countyLinks.length, faqs.length], [5, 5, 3, 5, 6, 10, 4, 5]);
+  assert.deepEqual([services.length, comparison.length, pricingPlan.includes.length, processSteps.length, industries.length, serviceAreas.length, countyLinks.length, faqs.length], [5, 5, 7, 5, 6, 10, 4, 5]);
   assert.ok(!comparison.some(item => /15 min|response time/i.test(`${item.row} ${item.us}`)), 'unapproved response claim must not return');
-  assert.deepEqual(pricingTiers.map(tier => tier.includes.length), [6, 4, 6]);
-  assert.ok(!JSON.stringify(pricingTiers).match(/included onsite|onsite visits included|monthly.*visits/i));
-  assert.equal(comparison.find(item => item.row === 'Contract length').href, '/terms-of-business');
+  assert.ok(!JSON.stringify(pricingPlan).match(/included onsite|onsite visits included|monthly.*visits/i));
+  assert.equal(comparison.find(item => item.row === 'Contract length').href, '/pricing#agreement');
+  assert.ok(!JSON.stringify({ comparison, faqs }).match(/30-day rolling|money.back|refund the first month/i), 'withdrawn 30-day terms must not return');
   assert.ok(!JSON.stringify({ comparison, faqs }).includes('12-month standard agreement'));
 });
 
-test('homepage rates come from the validated pricing extraction', () => {
-  assert.deepEqual(homepagePricing(pricingTiers, { rates: { Standard: 40, Plus: 60, Premium: 90 } }).map(tier => tier.rate), [40, 60, 90]);
-  assert.throws(() => homepagePricing(pricingTiers, { rates: { Standard: 40 } }), /Missing validated homepage rate for Plus/);
+test('homepage prices come from the validated pricing extraction', () => {
+  const plan = { name: 'Support & Security', perPerson: 55, perComputer: 15, minimumMonthly: 150 };
+  const summary = homepagePricing(pricingPlan, { plan });
+  assert.deepEqual([summary.name, summary.perPerson, summary.perComputer, summary.minimumMonthly], ['Support & Security', 55, 15, 150]);
+  assert.equal(summary.includes, pricingPlan.includes);
+  assert.throws(() => homepagePricing(pricingPlan, { plan: { ...plan, perComputer: undefined } }), /Missing validated homepage price: perComputer/);
+  assert.throws(() => homepagePricing(pricingPlan, {}), /Missing validated homepage price: perPerson/);
 });
 
 test('masthead labels use the fixed Europe/London calendar and weekly issue', () => {

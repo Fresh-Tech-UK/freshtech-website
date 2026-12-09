@@ -16,17 +16,18 @@ export const services = [
 
 export const comparison = [
   { row: 'Who answers the phone', them: 'Outsourced helpdesk', us: 'Same engineer who fixed it last time' },
-  { row: 'Contract length', them: '3-year lock-in', us: '30-day rolling unless your Proposal says otherwise', href: '/terms-of-business' },
+  { row: 'Contract length', them: '3-year lock-in', us: '12 months, then month to month', href: '/pricing#agreement' },
   { row: 'Onsite', them: '£95/hr extra', us: 'Remote-first; visits billed separately' },
-  { row: 'Hidden fees', them: 'Project bills, T&M creep', us: 'Flat per-user, no surprises' },
-  { row: 'Strategic reviews', them: 'Once a year, if you ask', us: 'Quarterly, in plain English' },
+  { row: 'Hidden fees', them: 'Project bills, T&M creep', us: 'One published price, no surprises' },
+  { row: 'Account reviews', them: 'Once a year, if you ask', us: 'Included, in plain English' },
 ];
 
-export const pricingTiers = [
-  { name: 'Standard', blurb: '9–5 reactive support, remote-first. Everything most small businesses need to run safely and quietly.', includes: ['Unlimited remote support 9–5', 'Microsoft 365 admin', 'Microsoft 365 backup', 'Huntress managed EDR + identity threat detection', 'Cyber Essentials maintenance + evidence pack', 'Annual technology business review'] },
-  { name: 'Plus', best: true, blurb: 'Everything in Standard plus priority handling and a half-yearly roadmap, for businesses that want more structure.', includes: ['Everything in Standard', 'Half-yearly business review + 12-month roadmap', 'Priority queue placement', 'Same SLA as Standard'] },
-  { name: 'Premium', blurb: 'For businesses that want extended hours, project work bundled, and first-touch privilege.', includes: ['Everything in Plus', '8am–6pm best-effort cover', 'First-touch queue privilege', '2 hours quarterly project work bundled', 'Quarterly review + vendor & licence rationalisation', '20% off any block-hour work'] },
-];
+// The homepage summary of the single plan. Its name and prices come from
+// data/pricing.json (see homepagePricing); the full list is on /pricing.
+export const pricingPlan = {
+  blurb: 'One plan for every client. We know what a business needs as a minimum, so nothing important is left as an optional extra.',
+  includes: ['Unlimited remote help, 9 to 5, Monday to Friday', 'Computers and Microsoft 365 accounts watched 24/7 by real analysts', 'Independent backup of Microsoft 365 email and files', 'Every computer managed, patched and encrypted', 'Monthly security training and practice phishing emails', 'Built and kept to the Cyber Essentials standard', 'New starters set up and leavers shut down'],
+};
 
 export const processSteps = [
   { n: 1, title: 'Discovery Call', desc: "A relaxed chat about your business and the headaches you'd like to retire." },
@@ -67,7 +68,7 @@ export const countyLinks = [
 
 export const faqs = [
   ['How quickly can we switch from our current IT provider?', 'Most clients are fully onboarded in 30 days. We do the heavy lifting and coordinate directly with your outgoing provider, so you can focus on your business.'],
-  ['Do we sign a long contract?', "Managed services are 30-day rolling unless your signed Proposal says otherwise. You can give 30 days' written notice, and if you end within the first 30 days we refund the first month. Your signed Proposal prevails."],
+  ['Do we sign a long contract?', "The plan runs for 12 months. That is what lets us include your setup and fix your price for the year; it is not there to hold you to poor support. After that it rolls on month to month and never locks you in again, and either of us can end it with 90 days' notice. Your signed Proposal sets your exact terms."],
   ["What's actually included in 'unlimited support'?", "Helpdesk tickets, phone calls, screen-share sessions, monitoring, patching and regular reviews. We invoice on outcomes, not minutes; there's no meter running. Onsite visits, when an issue cannot be fixed remotely, are billed separately."],
   ['Are you really local?', 'Yes. Our office is in Ludlow, our engineers are based in Shropshire and Herefordshire, and we support businesses across the Welsh Borders. We also support some clients elsewhere in the UK remotely.'],
   ['Can you replace our existing IT person?', 'Often, yes. We can also work alongside an existing internal hire as their senior team.'],
