@@ -59,7 +59,7 @@ const scenarios = [
 const faqs = [
   {
     q: "What's the difference between Business Standard and Business Premium?",
-    a: "**Business Standard** (£10.30/user/month) gives you Office apps, email, and Teams -but no device management or advanced security. **Business Premium** (£18.10/user/month) adds Intune for device management, Defender for Business antivirus, Conditional Access for smart security policies, and more. The £7.80 difference replaces multiple third-party tools that would cost far more separately."
+    a: "**Business Standard** (£10.30/user/month) gives you Office apps, email, and Teams -but no device management or advanced security. **Business Premium** (£202.80 per person a year, which is £16.90 a month, or £20.28 if paid monthly) adds Intune for device management, Defender for Business antivirus, Conditional Access for smart security policies, and more. The £6.60 difference replaces multiple third-party tools that would cost far more separately."
   },
   {
     q: "What does 'enrolling a device' actually mean?",
@@ -327,8 +327,9 @@ const seo = {
               <h4>Business Premium</h4>
               <div class="bp-plan-card bp-plan-card-highlight">
                 <div class="bp-plan-name">Business Premium</div>
-                <div class="bp-plan-price">£18.10</div>
-                <p class="bp-plan-gap" data-plan-gap>Difference: Only £7.80 / month</p>
+                <div class="bp-plan-price">£16.90</div>
+                <p class="bp-plan-terms">£202.80 per person a year. £20.28 if paid monthly.</p>
+                <p class="bp-plan-gap" data-plan-gap>Difference: Only £6.60 / month</p>
                 <ul class="bp-plan-list">
                   <li class="bp-yes"><strong>Everything</strong> in Standard</li>
                   <li class="bp-yes"><strong>Intune:</strong> Wipe lost laptops remotely</li>
@@ -337,7 +338,7 @@ const seo = {
                 </ul>
                 <div class="bp-plan-savings">
                   <p>To get these features separately with 3rd party tools would cost approx <strong>£15.00</strong> extra.</p>
-                  <p class="bp-savings-line" data-plan-savings>Upgrading saves you approx £7.20 per user vs buying separate tools!</p>
+                  <p class="bp-savings-line" data-plan-savings>Upgrading saves you approx £8.40 per user vs buying separate tools!</p>
                 </div>
               </div>
             </div>
@@ -451,7 +452,7 @@ const seo = {
   // Port of components/LicenseComparator.tsx's currentPlan toggle and derived
   // figures (same PRICES and toFixed(2) rounding). Default stays Standard so
   // the static baseline is unchanged; the buttons only update the DOM.
-  const PRICES = { basic: 4.90, standard: 10.30, premium: 18.10, security_stack: 15.00 };
+  const PRICES = { basic: 4.90, standard: 10.30, premium: 16.90, security_stack: 15.00 };
   const comparator = document.querySelector<HTMLElement>('[data-license-comparator]');
   if (comparator) {
     const buttons = [...comparator.querySelectorAll<HTMLButtonElement>('button[data-plan]')];
@@ -568,6 +569,7 @@ const seo = {
   .bp-plan-name { font-weight: 700; font-size: 18px; color: #374151; }
   .bp-plan-price { margin: 4px 0 12px; font-family: 'SA Bungee', 'SA Archivo', sans-serif; font-size: 28px; color: var(--ink); }
   .bp-plan-card-highlight .bp-plan-price { color: var(--primary-dark); }
+  .bp-plan-terms { margin: -6px 0 10px; color: var(--ink); font-size: 12px; }
   .bp-plan-gap { margin: 0 0 12px; color: var(--primary-dark); font-weight: 700; font-size: 12px; }
   .bp-plan-list { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; text-align: left; font-size: 14px; }
   .bp-plan-list li::before { content: '✓ '; color: #22c55e; font-weight: 700; }
