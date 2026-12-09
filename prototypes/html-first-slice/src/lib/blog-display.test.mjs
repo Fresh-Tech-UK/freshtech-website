@@ -42,11 +42,9 @@ test('labels, colours, first sentence and related order', () => {
   assert.deepEqual(relatedPosts(posts.slice(0, 1), 'a'), []);
 });
 
-test('article image srcset: Cloudinary originals get widths, anything else none', async () => {
+test('article image srcset: only self-hosted images get widths', async () => {
   const { articleImageSrcset } = await import('./blog-display.mjs');
-  assert.equal(articleImageSrcset('https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto/a-b.jpg'),
-    'https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_480/a-b.jpg 480w, https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_720/a-b.jpg 720w, https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_1200/a-b.jpg 1200w, https://res.cloudinary.com/djkmeg5se/image/upload/f_auto,q_auto,w_1600/a-b.jpg 1600w');
-  assert.equal(articleImageSrcset('https://res.cloudinary.com/djkmeg5se/video/upload/so_2,w_1200/x.jpg'), undefined);
+  assert.equal(articleImageSrcset('https://example.com/a-b.jpg'), undefined);
   assert.equal(articleImageSrcset(undefined), undefined);
 });
 

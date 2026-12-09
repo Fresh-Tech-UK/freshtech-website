@@ -30,7 +30,7 @@ def private_file(name: str) -> bool:
         return False
     return (base == '.env' or base.startswith('.env.') or base in PRIVATE_NAMES
             or path.suffix.lower() in PRIVATE_SUFFIXES
-            or any(p.lower() in {'credentials', '.ssh'} for p in path.parts))
+            or any(p.lower() in {'invoic-reconciliation-cowork', 'credentials', '.ssh'} for p in path.parts))
 
 
 def git(root: Path, *args: str) -> subprocess.CompletedProcess:

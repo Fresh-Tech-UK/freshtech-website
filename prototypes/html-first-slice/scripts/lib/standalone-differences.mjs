@@ -69,9 +69,11 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // 20i), added on 29 October 2026 at Sam's request; later sections renumber.
   '/privacy-policy': {
     text: [
-      [BASELINE_UPDATED, 'Last updated: 29 October 2026'],
+      [BASELINE_UPDATED, 'Last updated: 9 December 2026'],
       ['4. Security', '4. Who we share it with When you send a message through our website, it is delivered to our inbox by SMTP2GO, an email delivery service using servers in the UK and EU, and our website is hosted by 20i in the United Kingdom. Both act only on our instructions under a data processing agreement. We do not share your details with anyone else unless you ask us to or the law requires it. 5. Security'],
       ['5. Cookies', '6. Cookies'],
+      // 9 December 2026: one article plays a YouTube video on request.
+      ['unless you opt in via our cookie banner.', 'unless you opt in via our cookie banner. One article includes a YouTube video, which loads from YouTube only if you press play.'],
       ['6. Controlling', '7. Controlling'],
     ],
     headings: headings => headings.flatMap(([level, heading]) => {
@@ -81,7 +83,18 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       return [[level, renumbered ?? heading]];
     }),
   },
-  '/cookie-policy': { text: [[BASELINE_UPDATED, 'Last updated: 15 June 2026']] },
+  // 9 December 2026: one article plays a YouTube video on request (click to
+  // play), so both policies say what loads and when.
+  '/cookie-policy': {
+    text: [
+      [BASELINE_UPDATED, 'Last updated: 9 December 2026'],
+      ['The only non-essential ones we\'d like to set are anonymous analytics, and they only run if you say yes. You can change your mind any time using the button below.', 'The only non-essential ones we\'d like to set are anonymous analytics, and they only run if you say yes. One article has a YouTube video, which loads nothing from YouTube unless you press play. You can change your mind any time using the button below.'],
+      ['Changing your mind', 'Embedded video (only if you press play) One of our articles includes a video hosted on YouTube. We show a still image of our own in its place, so opening the page loads nothing from YouTube and sets no YouTube cookies. If you press play, the video loads from YouTube in its privacy-enhanced mode. From then on YouTube, which is part of Google, may store cookies or similar data on your device and receives technical details such as your IP address, under Google\'s own privacy policy. If you would rather it didn\'t, don\'t press play: the article explains the call in writing. Changing your mind'],
+      ['Turning off analytics here also clears the related cookies from your device.', 'Turning off analytics here also clears the related cookies from your device. Anything YouTube stores after you press play on a video is managed in your browser settings, not by this button.'],
+      ['for the tools above.', 'for the tools above, and Google\'s covers YouTube.'],
+    ],
+    headings: headings => headings.flatMap(h => (h[0] === 2 && h[1] === 'Changing your mind' ? [[2, 'Embedded video (only if you press play)'], h] : [h])),
+  },
   // Keeper added on 27 November 2026 as an optional extra (resold, not part of
   // every plan), so the hero line no longer says every client has the same stack.
   '/technology-stack': {

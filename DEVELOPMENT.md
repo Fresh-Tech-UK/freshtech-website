@@ -12,8 +12,7 @@ npm ci
 npm ci --prefix prototypes/html-first-slice
 ```
 
-The root install provides Playwright for the browser checks and the Cloudinary upload
-helper; `npm test` at the root runs the `.htaccess` generator and deploy unit tests.
+The root install provides Playwright for the browser checks; `npm test` at the root runs the `.htaccess` generator and deploy unit tests.
 New worktrees need dependency installation and explicit local service configuration.
 
 ## Full quality gate

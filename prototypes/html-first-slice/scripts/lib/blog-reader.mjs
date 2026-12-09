@@ -18,7 +18,7 @@ export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const REQUIRED_FIELDS = ['id', 'slug', 'title', 'excerpt', 'content', 'date', 'readTime'];
 export const OPTIONAL_STRING_FIELDS = ['author', 'image', 'imageAlt'];
 export const OPTIONAL_FIELDS = [...OPTIONAL_STRING_FIELDS, 'tags', 'video'];
-export const VIDEO_REQUIRED_FIELDS = ['src', 'poster'];
+export const VIDEO_REQUIRED_FIELDS = ['youtubeId', 'poster'];
 export const VIDEO_OPTIONAL_FIELDS = ['title', 'caption', 'duration', 'maxWidth'];
 export const DEFAULT_CATEGORY = 'IT Advice';
 export const DEFAULT_AUTHOR = 'Sam';
@@ -26,6 +26,7 @@ export const DEFAULT_AUTHOR_FULL = 'Sam James';
 
 const HTTPS_URL_PATTERN = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[A-Za-z0-9._~,%-]+)+$/;
 const RELATIVE_PATH_PATTERN = /^\/[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*$/;
+const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 const ISO_DURATION_PATTERN = /^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/;
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -34,8 +35,8 @@ export function isSafeImage(value) {
   return HTTPS_URL_PATTERN.test(value) || RELATIVE_PATH_PATTERN.test(value);
 }
 
-export function isSafeMediaUrl(value) {
-  return typeof value === 'string' && !value.includes('..') && HTTPS_URL_PATTERN.test(value);
+export function isYouTubeId(value) {
+  return typeof value === 'string' && YOUTUBE_ID_PATTERN.test(value);
 }
 
 // Post dates are calendar dates, not instants. Accept the two spellings the
@@ -94,8 +95,8 @@ function validateVideo(value, label) {
   for (const field of VIDEO_REQUIRED_FIELDS) {
     if (!Object.hasOwn(value, field)) throw new Error(`${label} is missing field ${field}`);
     video[field] = assertString(value[field], `${label}.${field}`);
-    // The poster is an image and may be self-hosted; the video file itself must be an https URL.
-    if (!(field === 'poster' ? isSafeImage(video[field]) : isSafeMediaUrl(video[field]))) throw new Error(`${label}.${field} is not a safe ${field === 'poster' ? 'image' : 'https'} URL`);
+    // The poster is an image and may be self-hosted; the video is named by its 11-character YouTube id.
+    if (field === 'poster' ? !isSafeImage(video[field]) : !isYouTubeId(video[field])) throw new Error(`${label}.${field} is not a ${field === 'poster' ? 'safe image URL' : 'YouTube video id'}`);
   }
   for (const field of ['title', 'caption']) {
     if (Object.hasOwn(value, field)) video[field] = assertString(value[field], `${label}.${field}`);

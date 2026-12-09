@@ -5,7 +5,7 @@ import { personSchema, teamDescription, teamSeo } from './team-seo.mjs';
 
 const member = {
   name: 'Ann One', shortName: 'Ann', slug: 'ann-one', role: 'Engineer', power: 'The Tester', bio: 'Short.',
-  extendedBio: 'x'.repeat(200), expertise: ['Networking', 'Unknown Skill'], imgMasked: 'm', imgUnmasked: 'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/b.png?v=2', linkedin: '',
+  extendedBio: 'x'.repeat(200), expertise: ['Networking', 'Unknown Skill'], imgMasked: 'm', imgUnmasked: 'https://example.com/b.png?v=2', linkedin: '',
 };
 
 test('author posts match shortName exactly, newest first, ties in source order', () => {
@@ -27,10 +27,11 @@ test('expertise icons fall back to Shield and every glyph exists', () => {
   for (const name of ['Shield', 'Cloud', 'Cpu', 'Wrench', 'Calendar', 'Clock', 'ArrowRight', 'Linkedin']) assert.ok(teamIconNodes(name).length);
 });
 
-test('Cloudinary images are requested at rendered sizes, other URLs pass through', () => {
-  assert.equal(portraitSources(member.imgUnmasked).src, 'https://res.cloudinary.com/demo/image/upload/w_256,c_fill,ar_1:1,g_north,f_auto,q_auto/b.png?v=2');
-  assert.match(cardImageSources('https://res.cloudinary.com/demo/image/upload/v1/x.jpg').srcset, /w_400,c_fill,ar_16:9,f_auto,q_auto\/v1\/x\.jpg 400w/);
+test('images that are not self-hosted pass through unchanged', () => {
+  assert.equal(portraitSources(member.imgUnmasked).src, member.imgUnmasked);
+  assert.equal(portraitSources(member.imgUnmasked).srcset, undefined);
   assert.equal(cardImageSources('https://example.com/x.jpg').src, 'https://example.com/x.jpg');
+  assert.equal(cardImageSources('https://example.com/x.jpg').srcset, undefined);
 });
 
 test('self-hosted portraits use their pre-sized WebP files and an absolute social image', () => {
