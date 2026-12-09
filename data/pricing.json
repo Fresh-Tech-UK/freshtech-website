@@ -1,109 +1,115 @@
 {
-  "rates": {
-    "Standard": 40,
-    "Plus": 60,
-    "Premium": 90
+  "plan": {
+    "name": "Support & Security",
+    "perPerson": 55,
+    "perComputer": 15,
+    "minimumMonthly": 150,
+    "note": "One plan for every client, built on what we know a business needs as a minimum. Nothing is left as an optional extra that you only find out about when something goes wrong.",
+    "minimumNote": "The minimum covers one or two people with a computer each. Smaller than that is fine: you simply pay the minimum."
   },
-  "minimumMonthly": 200,
-  "tiers": [
+  "included": [
     {
-      "name": "Standard",
-      "price": "40",
-      "highlight": false,
-      "minimum": "£200/month minimum",
-      "note": "9–5 reactive support, remote-first. The essentials, done properly.",
-      "features": [
-        "Unlimited remote support, 9am–5pm working days",
-        "Microsoft 365 admin (users, mailboxes, Teams, SharePoint, permissions)",
-        "Annual technology business review",
-        "One primary device per user + share of one site included",
-        "Onsite visits when remote resolution is not possible, billed separately",
-        "Same SLA as Plus and Premium (see below)"
-      ]
+      "title": "Unlimited remote help",
+      "desc": "9am to 5pm, Monday to Friday, with no clock running. That includes chasing your other suppliers for you."
     },
     {
-      "name": "Plus",
-      "price": "60",
-      "highlight": true,
-      "sticker": "Most popular",
-      "minimum": "£200/month minimum",
-      "note": "Everything in Standard, plus priority handling, starter and leaver management, and a half-yearly roadmap.",
-      "features": [
-        "Everything in Standard",
-        "Half-yearly business review + 12-month roadmap headlines",
-        "Priority queue placement vs Standard (same SLA)",
-        "New starter & leaver handling included"
-      ]
+      "title": "Watched 24/7 by real analysts",
+      "desc": "Every computer and every Microsoft 365 account is monitored round the clock by the security team at Huntress, including spotting stolen logins."
     },
     {
-      "name": "Premium",
-      "price": "90",
-      "highlight": false,
-      "note": "For businesses that want extended hours, project work bundled, and first-touch privilege.",
-      "features": [
-        "Everything in Plus",
-        "Extended cover hours (8am–6pm, best-effort)",
-        "First-touch queue privilege (within same SLA priority)",
-        "2 hours of quarterly project work bundled",
-        "Quarterly review with vendor + licence rationalisation",
-        "20% off any additional block-hour work"
-      ]
+      "title": "Independent Microsoft 365 backup",
+      "desc": "An independent backup of your Microsoft 365 email and files. Microsoft doesn't do this for you."
+    },
+    {
+      "title": "Microsoft 365 kept secure",
+      "desc": "Set up to our standard secure template, the same one every client gets, so nothing is left to chance. Two-step sign-in and sign-in rules are part of it, and we keep it that way over time."
+    },
+    {
+      "title": "Every computer looked after",
+      "desc": "Managed, patched and encrypted, so a lost or stolen laptop cannot simply be opened and read."
+    },
+    {
+      "title": "Security training for your team",
+      "desc": "Short monthly training and practice phishing emails, so people learn to spot the real thing."
+    },
+    {
+      "title": "Built to the Cyber Essentials standard",
+      "desc": "We build and keep you to the Cyber Essentials standard whether or not you go for the certificate. It is the same standard we are held to ourselves."
+    },
+    {
+      "title": "Starters and leavers",
+      "desc": "New starters set up ready for their first day, and leavers shut down properly so old accounts are not left open."
+    },
+    {
+      "title": "Reviews and advice",
+      "desc": "Account reviews at no charge, plus straight advice on AI tools, new kit and better ways of working."
+    },
+    {
+      "title": "Licences kept the right size",
+      "desc": "We check your licences at renewal so you are not paying for ones nobody uses."
+    },
+    {
+      "title": "A data protection agreement",
+      "desc": "The written agreement UK data protection law expects you to have with a supplier who handles your data."
+    },
+    {
+      "title": "Setup",
+      "desc": "Getting you onto the plan is included with the 12-month service. Larger migrations are quoted as a project first."
     }
   ],
-  "universalInclusions": [
+  "extras": [
     {
-      "title": "Microsoft 365 backup",
-      "desc": "Independent third-party backup of mail, OneDrive, SharePoint and Teams. Microsoft doesn't fully protect this by default."
+      "title": "Onsite visits",
+      "price": "£85 an hour",
+      "desc": "Rarely needed. If one is, it is chargeable and we agree it with you first. Charged in 15-minute units with a 30-minute minimum and no call-out fee. Travel beyond 25 miles from Ludlow is charged as time."
     },
     {
-      "title": "Huntress EDR + identity threat detection",
-      "desc": "24/7 managed threat hunting on every endpoint and every M365 identity. Real humans, not just alerts."
+      "title": "Project work",
+      "price": "£85 an hour or £600 a day",
+      "desc": "Office moves, server replacements and larger migrations are quoted before we start. Small changes are part of the plan."
     },
     {
-      "title": "Cyber Essentials maintenance + evidence pack",
-      "desc": "Year-round controls and annual evidence pack ready for assessment. Certification fee set by IASME based on company size."
+      "title": "Out-of-hours work",
+      "price": "£150 an hour",
+      "desc": "For work you ask us to do outside 9am to 5pm, Monday to Friday."
     },
     {
-      "title": "Cloudflare DNS management",
-      "desc": "We manage your DNS so a web host or marketing agency can't silently break your email or domain."
+      "title": "Microsoft 365 Business Premium",
+      "price": "£202.80 per person a year",
+      "desc": "Billed separately from the plan. Paid monthly instead, it is £20.28 per person."
     },
     {
-      "title": "DMARC management",
-      "desc": "Full DMARC policy management: protects your domain reputation and is increasingly required for inbox deliverability."
+      "title": "Hardware",
+      "price": "Quoted",
+      "desc": "Laptops, screens and network kit are quoted when you need them and set up before they reach you."
     },
     {
-      "title": "Basic shared webhosting",
-      "desc": "Simple business website hosting if you need it, no extra contract, no separate invoice."
+      "title": "Cyber Essentials certificate",
+      "price": "Optional",
+      "desc": "You are built to the standard either way. The certificate itself is optional and priced by your number of staff."
     },
     {
-      "title": "Domain renewal absorbed (standard TLDs)",
-      "desc": "We cover the annual renewal cost of standard TLDs (.co.uk, .com, .uk, .org, .net, .net.uk, .me.uk). Premium TLDs billed at cost, no markup. Domain stays registered in your name; if you leave, it goes with you."
+      "title": "Password manager",
+      "price": "£3.62 per person a month",
+      "desc": "An optional extra for teams that want one."
     }
   ],
-  "slaRows": [
+  "agreement": [
     {
-      "priority": "P1",
-      "type": "Critical",
-      "response": "30 min",
-      "resolution": "8 working hours"
+      "title": "12 months to start",
+      "desc": "The plan runs for 12 months, which is what lets us include setup. There is no money-back period within that year."
     },
     {
-      "priority": "P2",
-      "type": "High",
-      "response": "1 hour",
-      "resolution": "1 business day"
+      "title": "Then month to month",
+      "desc": "After the first year it rolls on monthly and never locks you in again. Either of us can end it with 90 days' notice."
     },
     {
-      "priority": "P3",
-      "type": "Medium",
-      "response": "4 hours",
-      "resolution": "3 business days"
+      "title": "A fixed price in year one",
+      "desc": "After that there is at most one rise a year, with 60 days' notice, capped at CPIH inflation plus 3%. If you do not accept a rise you can leave at the anniversary without penalty."
     },
     {
-      "priority": "P4",
-      "type": "Low",
-      "response": "1 business day",
-      "resolution": "5 business days"
+      "title": "If you leave in year one",
+      "desc": "You repay only the setup cost we waived, on a scale that reduces as the year goes on."
     }
   ],
   "objections": [
@@ -112,12 +118,12 @@
       "a": "We coordinate everything with your outgoing IT company. Your staff won't notice a thing; they'll just start getting faster responses. Zero downtime. We've done this dozens of times."
     },
     {
-      "q": "\"We don't want to be locked in.\"",
-      "a": "12-month agreements with a 30-day money-back guarantee. Not happy in the first month? Full refund, no questions asked. We keep clients by being good, not by trapping them."
+      "q": "\"Why can't we leave out the bits we don't need?\"",
+      "a": "Because the parts people want to drop are the ones that matter on a bad day: the backup, the 24/7 monitoring, the secure setup. Compare like for like. This is in as standard, and cheaper quotes often leave it out."
     },
     {
       "q": "\"How do we know you'll actually respond quickly?\"",
-      "a": "Available helpdesk averages are shown on the contact page. Contact us to discuss the response commitments included in your support agreement."
+      "a": "We don't put a response target in the agreement and then argue about it later. When figures are available, we publish our real helpdesk averages on this page and the contact page, so you can judge us on what we actually do."
     }
   ]
 }

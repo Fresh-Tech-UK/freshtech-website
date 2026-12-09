@@ -501,10 +501,45 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
   // dropped entirely.
   // Team wording made headcount-free for the third engineer starting
   // 8 December 2026, so it stays true as the team changes.
+  // December 2026: the three tiers became one plan (£55 per person plus £15 per
+  // computer, £150 monthly minimum). The rows follow what is in every signed
+  // proposal, so DMARC, DNS, web hosting and domain renewals are gone, there is
+  // no contractual response target, and the prices are the plan's.
   '/compare': {
+    head: [["Honest comparison: Fresh Tech Standard at £40/user vs a typical national IT provider at £30/user vs DIY in-house IT. Twelve rows of what's actually in the price.",
+      "Honest comparison: Fresh Tech at £55 per person plus £15 per computer vs a typical national IT provider at £30/user vs DIY in-house IT. What's actually in the price."]],
+    headings: list => list.map(h => (h[1] === '£10 buys you peace of mind, not paperwork.' ? [h[0], 'The difference buys peace of mind, not paperwork.'] : h)),
     text: [
       ['Two engineers, you talk to one of us, directly', 'A named engineer you talk to directly'],
       ['Two of us means continuous cover', 'A team, so you never depend on one person'],
+      ['Fresh Tech Standard versus a typical', 'Fresh Tech versus a typical'],
+      ['Fresh Tech Standard · £40/user', 'Fresh Tech £55/person + £15/computer'],
+      ['Included on every tier, Standard included', 'Included for every client'],
+      ['DMARC policy management Configured and monitored Typically a project, often not done at all Specialist skill, rarely done in-house',
+        'Microsoft 365 set up securely and kept that way Our standard secure template, with two-step sign-in and sign-in rules Often left on the default settings Usually whatever was switched on at the start'],
+      ["Cloudflare DNS management We hold DNS so third parties can't break your email Often pointed at a registrar nobody owns Usually whoever set up the website years ago",
+        'Security training for your team Monthly training and practice phishing emails Often a separate paid product Rarely gets done'],
+      ['Cyber Essentials maintenance + evidence pack Year-round; ready for annual assessment', 'Built and kept to the Cyber Essentials standard Built and kept to the standard; the certificate is optional'],
+      ['Basic shared webhosting Included if you need a simple business site Separate hosting bill, usually £15–30/month GoDaddy / 123-reg retail rates Domain renewal absorbed (standard TLDs) .co.uk, .com, .uk, .org, .net etc, at our cost You pay registrar retail (~£25–40/year) Retail rates from your registrar',
+        'New starters set up and leavers shut down Included Often charged for each new starter Falls to whoever has the time'],
+      ['Remote-first on every tier; onsite only when remote cannot fix it, billed separately', 'Remote first; onsite only when remote cannot fix it, agreed with you first and billed separately'],
+      ['Response time on critical issues P1 within 30 minutes on every tier', 'Response times No target written into the agreement; we publish our real helpdesk figures instead'],
+      ['Standard £800/mo · Plus £1,200/mo · Premium £1,800/mo', '£1,400/mo for 20 people and 20 computers, before VAT'],
+      ['The point is that £10/month/user buys a lot more than people think', 'The point is that the higher monthly price buys a lot more than people think'],
+      ['£10 buys you peace of mind, not paperwork.', 'The difference buys peace of mind, not paperwork.'],
+      ['such as DMARC, M365 backup', 'such as security training, M365 backup'],
+      ["Fresh Tech's pricing is indicative: we'll quote you exactly during a 20-minute discovery call once we know your user count, sites, and devices.",
+        "Our price is published: £55 per person plus £15 per computer a month, with a £150 monthly minimum. We'll confirm yours on a 20-minute call once we know how many people and computers you have."],
+      ['Last reviewed May 2026 · Sam James', 'Last reviewed December 2026 · Sam James'],
+    ],
+  },
+  // December 2026: there are no tiers to sit outside of or upgrade between.
+  '/foundation-monitoring': {
+    links: list => list.map(([href, text]) => (href === '/pricing' && text === 'Standard, Plus or Premium' ? [href, 'our Support & Security plan'] : [href, text])),
+    text: [
+      ['Off-tier · Foundation Monitoring', 'Monitoring only · Foundation Monitoring'],
+      ['For that, you want Standard, Plus or Premium.', 'For that, you want our Support & Security plan.'],
+      ['eventually upgrade to Standard once', 'eventually move to the full plan once'],
     ],
   },
   '/why-trust-us': {

@@ -11,38 +11,47 @@ if (isFestiveSeason(new Date())) {
 
 const calculator = document.querySelector<HTMLElement>('[data-calculator]');
 if (calculator) {
-  const rates = JSON.parse(calculator.dataset.rates ?? '{}') as Record<string, number>;
+  const perPerson = Number(calculator.dataset.perPerson);
+  const perComputer = Number(calculator.dataset.perComputer);
   const minimum = Number(calculator.dataset.minimum);
   const people = calculator.querySelector<HTMLInputElement>('#people');
-  const radios = [...calculator.querySelectorAll<HTMLInputElement>('input[name="tier"]')];
-  const usersOutput = calculator.querySelector<HTMLOutputElement>('[data-users]');
-  const tierOutput = calculator.querySelector<HTMLElement>('[data-tier]');
-  const rateOutput = calculator.querySelector<HTMLElement>('[data-rate]');
+  const computers = calculator.querySelector<HTMLInputElement>('#computers');
+  const peopleOutput = calculator.querySelector<HTMLOutputElement>('[data-people]');
+  const computersOutput = calculator.querySelector<HTMLOutputElement>('[data-computers]');
+  const peopleLine = calculator.querySelector<HTMLElement>('[data-people-line]');
+  const computersLine = calculator.querySelector<HTMLElement>('[data-computers-line]');
   const monthlyOutput = calculator.querySelector<HTMLElement>('[data-monthly]');
   const yearlyOutput = calculator.querySelector<HTMLElement>('[data-yearly]');
   const minimumMessage = calculator.querySelector<HTMLElement>('[data-minimum-message]');
+  // Most people have one computer each, so the computer count follows the
+  // people count until the visitor sets it themselves.
+  let computersFollowPeople = true;
 
   const update = () => {
-    if (!people || !usersOutput || !tierOutput || !rateOutput || !monthlyOutput || !yearlyOutput || !minimumMessage) return;
-    const tier = radios.find((radio) => radio.checked)?.value ?? 'Plus';
-    const users = Number(people.value);
-    const rate = rates[tier];
-    const rawMonthly = users * rate;
-    const minimumApplied = tier !== 'Premium' && rawMonthly < minimum;
+    if (!people || !computers || !peopleOutput || !computersOutput || !peopleLine || !computersLine || !monthlyOutput || !yearlyOutput || !minimumMessage) return;
+    if (![perPerson, perComputer, minimum].every(Number.isFinite)) return;
+    const peopleCount = Number(people.value);
+    const computerCount = Number(computers.value);
+    const rawMonthly = peopleCount * perPerson + computerCount * perComputer;
+    const minimumApplied = rawMonthly < minimum;
     const monthly = minimumApplied ? minimum : rawMonthly;
-    usersOutput.value = String(users);
-    tierOutput.textContent = tier;
-    rateOutput.textContent = String(rate);
+    peopleOutput.value = String(peopleCount);
+    computersOutput.value = String(computerCount);
+    peopleLine.textContent = String(peopleCount);
+    computersLine.textContent = String(computerCount);
     monthlyOutput.textContent = monthly.toLocaleString('en-GB');
     yearlyOutput.textContent = (monthly * 12).toLocaleString('en-GB');
     minimumMessage.hidden = !minimumApplied;
     minimumMessage.textContent = minimumApplied
-      ? `£${minimum}/month minimum applied (you'd be at £${rawMonthly} otherwise, kept fair both ways).`
+      ? `Our £${minimum} monthly minimum applies (the sum comes to £${rawMonthly}).`
       : '';
   };
 
-  people?.addEventListener('input', update);
-  radios.forEach((radio) => radio.addEventListener('change', update));
+  people?.addEventListener('input', () => {
+    if (computersFollowPeople && computers && people) computers.value = people.value;
+    update();
+  });
+  computers?.addEventListener('input', () => { computersFollowPeople = false; update(); });
   update();
   window.addEventListener('pageshow', update);
 }

@@ -57,7 +57,7 @@ generated detail route and their slug; the two standalone cards (`IT Health
 Check` at `/it-health-check` and `Microsoft Business Premium` at
 `/microsoft-business-premium`) plus the `Free IT health check` CTA point at
 routes this prototype does not build. Hero, group and closing copy is copied
-verbatim from the source component. The `13`, `£40`, `24/7` and `0` hero stats
+verbatim from the source component. The `13`, `£150`, `24/7` and `0` hero stats
 and every card price are inherited parity inputs, not new claims.
 
 ## Case-study routes
@@ -171,9 +171,13 @@ the extractor runs locally against the source records and logs only route count
 and slugs. Treat this prototype as local comparison work, never as publication
 approval or a production migration claim.
 
-The build validates the three plans, feature lists, universal inclusions, SLA
-rows, objections, calculator rates and monthly minimum in `data/pricing.json`.
-It fails if the plan cards and calculator rates diverge.
+There is one plan. `data/pricing.json` holds its per-person rate, per-computer
+rate and monthly minimum, with the lists of what is included, what is charged
+separately, the agreement terms and the objections. The build validates all of
+it, and the pricing page, its calculator and the homepage read the prices from
+there. Other pages that quote the price in a sentence (service pages, location
+FAQs, `/compare`, meta descriptions) are plain text, so search for the old
+figure when a price changes.
 
 ## Customer reviews
 

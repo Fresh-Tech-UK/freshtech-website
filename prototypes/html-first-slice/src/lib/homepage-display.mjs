@@ -36,12 +36,13 @@ export function homepageCaseStudies(caseStudies) {
   }));
 }
 
-export function homepagePricing(tiers, pricing) {
-  return tiers.map(tier => {
-    const rate = pricing?.rates?.[tier.name];
-    if (!Number.isFinite(rate) || rate < 0) throw new Error(`Missing validated homepage rate for ${tier.name}`);
-    return { ...tier, rate };
-  });
+export function homepagePricing(summary, pricing) {
+  const plan = pricing?.plan;
+  for (const key of ['perPerson', 'perComputer', 'minimumMonthly']) {
+    if (!Number.isFinite(plan?.[key]) || plan[key] <= 0) throw new Error(`Missing validated homepage price: ${key}`);
+  }
+  if (typeof plan.name !== 'string' || !plan.name) throw new Error('Missing validated homepage plan name');
+  return { ...summary, name: plan.name, perPerson: plan.perPerson, perComputer: plan.perComputer, minimumMonthly: plan.minimumMonthly };
 }
 
 export function featuredTestimonial(caseStudies) {

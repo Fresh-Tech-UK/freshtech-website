@@ -1,35 +1,35 @@
 ---
 import WebsiteProof from './WebsiteProof.astro';
-// Native Astro port of pages-v2/PricingPageV2.tsx in source section order:
-// hero, live stat strip, tiers, universal inclusions, SLA, add-ons (off-tier,
-// M365 licences, domain renewal), comparison, objections, free review, final
-// CTA. Copy, tier data and claims are parity inputs copied verbatim from the
-// production route; prices and the minimum come from the extracted data.
+// The pricing page for the single plan, in section order: hero and calculator,
+// live helpdesk figures, the plan and worked examples, what is included, what
+// is charged separately, the agreement, the cost comparison, objections, the
+// free invoice review and the final call to action. Every price and list comes
+// from data/pricing.json through the extracted data.
 import PricingHero from './PricingHero.astro';
 import { pricing } from '../generated/pricing-data.mjs';
-const rates = pricing.rates;
-const TIERS = pricing.tiers;
-const UNIVERSAL_INCLUSIONS = pricing.universalInclusions;
-const SLA_ROWS = pricing.slaRows;
+import { gbp, monthlyPrice } from '../lib/pricing-display.mjs';
+const plan = pricing.plan;
+const perSeat = plan.perPerson + plan.perComputer;
+
+// Worked examples so a visitor can place themselves without the calculator.
+const EXAMPLES = [[1, 1], [5, 5], [10, 10], [25, 30]].map(([people, computers]) => ({ people, computers, ...monthlyPrice(plan, people, computers) }));
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 // Worked example, not a quote. The salary is the bottom of the range we
 // advertise for our own support engineers (src/lib/recruitment.mjs). Employer
 // NI and minimum auto-enrolment pension use 2026/27 rates.
 const IN_HOUSE = { salary: 30000, niRate: 0.15, niThreshold: 5000, pensionRate: 0.03, pensionLower: 6240 };
 const inHouseYear = Math.round(IN_HOUSE.salary + (IN_HOUSE.salary - IN_HOUSE.niThreshold) * IN_HOUSE.niRate + (IN_HOUSE.salary - IN_HOUSE.pensionLower) * IN_HOUSE.pensionRate);
-const gbp = value => `£${value.toLocaleString('en-GB')}`;
 
 const COMPARISON = [
   { label: 'In-house IT person', price: `£${Math.floor(inHouseYear / 1000)}k+`, unit: 'per year, worked example', note: `${gbp(IN_HOUSE.salary)} salary plus employer NI and minimum pension. Recruitment, training and holiday cover are extra.`, light: false },
   { label: 'Break-fix IT support', price: '£80–150', unit: 'per hour', note: 'Unpredictable. No monitoring. Slow.', light: false },
-  { label: 'Fresh Tech managed', price: `£${rates.Standard}–${rates.Premium}`, unit: 'per user/month', note: 'A whole team of engineers. Every protection included.', light: true },
+  { label: 'Fresh Tech managed', price: gbp(perSeat), unit: 'per person with a computer, per month', note: 'A whole team of engineers. Every protection included.', light: true },
 ];
 
-const OBJECTIONS = pricing.objections;
-const AGREEMENT_QUESTION = '"We don\'t want to be locked in."';
-
 const exampleUsers = 20;
-const exampleYear = exampleUsers * rates.Standard * 12;
+const exampleYear = monthlyPrice(plan, exampleUsers, exampleUsers).monthly * 12;
+const TICK = '<svg class="tick" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor" fill-opacity="0.15" /><path d="M4.5 8l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>';
 ---
 
 <main id="main-content" tabindex="-1" class="pricing-page">
@@ -37,87 +37,85 @@ const exampleYear = exampleUsers * rates.Standard * 12;
 
   <div class="proof-container" data-section="live-stats"><WebsiteProof id="pricing-proof" contact /></div>
 
-  <section class="tiers-section" id="tiers" data-section="tiers" aria-labelledby="tiers-title">
+  <section class="plan-section" id="plan" data-section="plan" aria-labelledby="plan-title">
     <div class="pricing-container">
       <div class="section-heading">
-        <p class="eyebrow">The plans</p>
-        <h2 id="tiers-title">Choose your level of cover</h2>
-        <p>All three include remote support from the same named engineers. Onsite visits are billed separately when an issue cannot be fixed remotely. These packages apply to new contracts; existing customers keep the cover in their signed agreement.</p>
+        <p class="eyebrow">The plan</p>
+        <h2 id="plan-title">One plan. No tiers to pick from.</h2>
+        <p>We used to offer three levels of cover. In practice every business needed the same things done properly, so now there is one plan and everybody gets all of it. This applies to new agreements; existing customers keep the cover in their signed agreement.</p>
       </div>
-      <div class="tier-grid">
-        {TIERS.map(tier => (
-          <article class:list={['tier-card', { highlight: tier.highlight }]} data-tier-card={tier.name}>
-            {tier.sticker && <span class="tier-sticker">{tier.sticker}</span>}
-            <p class="eyebrow">{tier.name}</p>
-            <p class="tier-price"><strong>£{tier.price}</strong> <span>/ user / month</span></p>
-            {tier.minimum && <p class="tier-minimum">{tier.minimum}</p>}
-            <p class="tier-note">{tier.note}</p>
-            <ul class="tick-list tier-features">
-              {tier.features.map(feature => <li><svg class="tick" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor" fill-opacity="0.15" /><path d="M4.5 8l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>{feature}</li>)}
-            </ul>
-            <a class="tier-cta" href="/contact">{tier.highlight ? 'Book a call' : 'Talk to us'} <span aria-hidden="true">→</span></a>
-          </article>
-        ))}
+      <div class="plan-grid">
+        <article class="plan-card" data-plan-card>
+          <p class="eyebrow">{plan.name}</p>
+          <p class="plan-price"><strong>{gbp(plan.perPerson)}</strong> <span>per person / month</span></p>
+          <p class="plan-price plan-price-second"><strong>+ {gbp(plan.perComputer)}</strong> <span>per computer / month</span></p>
+          <p class="plan-minimum">{gbp(plan.minimumMonthly)} a month minimum · prices exclude VAT</p>
+          <p class="plan-note">{plan.note}</p>
+          <a class="plan-cta" href="/contact">Book a call <span aria-hidden="true">→</span></a>
+        </article>
+        <div class="plan-examples">
+          <h3>What that looks like</h3>
+          <table class="example-table">
+            <thead><tr><th scope="col">Your business</th><th scope="col">Per month</th></tr></thead>
+            <tbody>
+              {EXAMPLES.map(example => (
+                <tr data-plan-example><th scope="row">{plural(example.people, 'person').replace('persons', 'people')}, {plural(example.computers, 'computer')}</th><td>{gbp(example.monthly)}{example.minimumApplied && <span class="example-minimum"> (the minimum)</span>}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="plan-small">{plan.minimumNote}</p>
+          <p class="plan-small">The price follows the number of people and computers you have, and we confirm it with you before you sign. There is no cheaper version with the security taken out.</p>
+        </div>
       </div>
-      <p class="projects-note"><span><strong>Projects quoted separately.</strong> Office moves, server migrations, large infrastructure upgrades: always a fixed price before we start. No surprise invoices.</span></p>
     </div>
   </section>
 
   <section class="inclusions-section" data-section="inclusions" aria-labelledby="inclusions-title">
     <div class="pricing-container">
       <div class="section-heading">
-        <p class="eyebrow">Included on every plan</p>
-        <h2 id="inclusions-title">The foundation. On all three tiers.</h2>
-        <p>These aren't optional add-ons. They're the floor: what every client gets on Standard, Plus, and Premium. Most national IT providers charge separately for at least four of these.</p>
+        <p class="eyebrow">Included as standard</p>
+        <h2 id="inclusions-title">What every client gets</h2>
+        <p>None of these are optional add-ons. We have seen what happens when the backup or the monitoring was left out to save a few pounds, and neither of us wants that phone call.</p>
       </div>
       <ul class="inclusion-list">
-        {UNIVERSAL_INCLUSIONS.map(({ title, desc }) => (
-          <li><svg class="tick" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor" fill-opacity="0.15" /><path d="M4.5 8l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><div><h3>{title}</h3><p>{desc}</p></div></li>
+        {pricing.included.map(({ title, desc }) => (
+          <li><Fragment set:html={TICK} /><div><h3>{title}</h3><p>{desc}</p></div></li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="sla-section" data-section="sla" aria-labelledby="sla-title">
+  <section class="extras-section" data-section="extras" aria-labelledby="extras-title">
     <div class="pricing-container">
       <div class="section-heading">
-        <p class="eyebrow">How fast we respond</p>
-        <h2 id="sla-title">Same SLA on every plan</h2>
-        <p>Response and resolution targets are <strong>identical</strong> on Standard, Plus, and Premium. What Premium buys you is <em>queue position within the same priority</em>: first-touch privilege, not faster SLA. We think that's the honest way to sell it.</p>
+        <p class="eyebrow">Charged separately</p>
+        <h2 id="extras-title">What is not in the monthly fee</h2>
+        <p>Support is remote first, because that is what keeps it quick and keeps the cost down. These are the things that sit outside the plan, with the price of each. Not sure which Microsoft licence you need? See our <a href="/microsoft-business-premium">Business Premium comparison</a>.</p>
       </div>
-      <div class="sla-table-wrap">
-        <table class="sla-table">
-          <thead><tr><th scope="col">Priority</th><th scope="col" class="sla-type">Type</th><th scope="col">Response</th><th scope="col">Resolution</th></tr></thead>
-          <tbody>
-            {SLA_ROWS.map(row => (
-              <tr><th scope="row">{row.priority}</th><td class="sla-type">{row.type}</td><td><span class="sla-type-inline">{row.type}: </span>{row.response}</td><td>{row.resolution}</td></tr>
-            ))}
-          </tbody>
-        </table>
+      <div class="extras-grid">
+        {pricing.extras.map(({ title, price, desc }) => (
+          <article class="extra-card" data-extra-card>
+            <h3>{title}</h3>
+            <p class="extra-price">{price}</p>
+            <p>{desc}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="addons-section" data-section="add-ons" aria-label="Off-tier options, licences and domain renewal">
-    <div class="pricing-container addon-grid">
-      <article class="addon-card">
-        <p class="eyebrow">Off-tier · Lite</p>
-        <h3>£10/user/month: cloud account only</h3>
-        <p>For users who only need Microsoft 365 admin (provisioning, password resets, MFA, mailboxes, distribution lists, Teams/SharePoint membership): no device, app or onsite support.</p>
-        <p class="addon-small">Includes Huntress identity threat detection. Best for board members, contractors, or occasional users on an otherwise managed account.</p>
-      </article>
-      <article class="addon-card">
-        <p class="eyebrow">Microsoft 365 licences</p>
-        <h3>Sold separately. No markup.</h3>
-        <p>M365 licences are invoiced separately at standard Microsoft rates. We resell them as a Microsoft Cloud Solution Provider (CSP): no markup, no resale margin.</p>
-        <p class="addon-small">You see exactly what Microsoft charges, on your bill. Need a Premium vs Standard sanity-check? See our <a href="/microsoft-business-premium">Business Premium comparison</a>.</p>
-      </article>
-    </div>
-    <div class="pricing-container domain-block">
-      <p class="eyebrow">Why we absorb your domain renewal</p>
-      <h3>Saves you money. Keeps your email safe. One less admin task.</h3>
-      <p>Most clients pay £25–40/year through retail registrars like GoDaddy or 123-reg for a domain that costs us £8–12 wholesale. Including standard renewals in your plan saves you that money, gives us proper DNS control to keep your email secure, and means you've got one less annual admin task to remember.</p>
-      <p class="domain-small">Premium TLDs (.io, .ai, .agency, .london) and short/aftermarket domains are billed at cost: no markup, no surprises. <strong>Your domain stays registered in your name.</strong> If you ever leave, it goes with you.</p>
+  <section class="agreement-section" data-section="agreement" aria-labelledby="agreement-title">
+    <div class="pricing-container">
+      <div class="section-heading">
+        <p class="eyebrow">The agreement</p>
+        <h2 id="agreement-title">The terms, in plain English</h2>
+        <p>The things people usually find in the small print, up front. Your signed Proposal sets your terms and sits alongside our <a href="/terms-of-business">Terms of Business</a>.</p>
+      </div>
+      <div class="agreement-grid">
+        {pricing.agreement.map(({ title, desc }) => (
+          <article class="agreement-card" data-agreement-card><h3>{title}</h3><p>{desc}</p></article>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -142,8 +140,8 @@ const exampleYear = exampleUsers * rates.Standard * 12;
       <div class="example-strip">
         <div>
           <p class="eyebrow">Worked example, not a quote: {exampleUsers} users</p>
-          <p>In-house IT: <strong>{gbp(inHouseYear)}/year</strong> · Fresh Tech Standard ({exampleUsers} users × £{rates.Standard}): <strong class="highlight-yellow">{gbp(exampleYear)}/year</strong> · Difference: <strong class="highlight-green">{gbp(inHouseYear - exampleYear)}/year</strong></p>
-          <p class="example-assumptions">Assumes one in-house person on {gbp(IN_HOUSE.salary)}, the bottom of the range we pay our own support engineers, plus employer NI at {IN_HOUSE.niRate * 100}% above {gbp(IN_HOUSE.niThreshold)} and a {IN_HOUSE.pensionRate * 100}% employer pension on earnings above {gbp(IN_HOUSE.pensionLower)} (2026/27 rates, before any Employment Allowance). Our price is from £{rates.Standard} per user per month; onsite visits are billed separately.</p>
+          <p>In-house IT: <strong>{gbp(inHouseYear)}/year</strong> · Fresh Tech ({exampleUsers} people and {exampleUsers} computers): <strong class="highlight-yellow">{gbp(exampleYear)}/year</strong> · Difference: <strong class="highlight-green">{gbp(inHouseYear - exampleYear)}/year</strong></p>
+          <p class="example-assumptions">Assumes one in-house person on {gbp(IN_HOUSE.salary)}, the bottom of the range we pay our own support engineers, plus employer NI at {IN_HOUSE.niRate * 100}% above {gbp(IN_HOUSE.niThreshold)} and a {IN_HOUSE.pensionRate * 100}% employer pension on earnings above {gbp(IN_HOUSE.pensionLower)} (2026/27 rates, before any Employment Allowance). Our price is {gbp(plan.perPerson)} per person plus {gbp(plan.perComputer)} per computer per month, before VAT; Microsoft 365 licences and onsite visits are billed separately.</p>
         </div>
         <a class="example-cta" href="/contact">Get your estimate <span aria-hidden="true">→</span></a>
       </div>
@@ -157,10 +155,8 @@ const exampleYear = exampleUsers * rates.Standard * 12;
         <h2 id="objections-title">The three blockers. Addressed.</h2>
       </div>
       <div class="objection-grid">
-        {OBJECTIONS.map(({ q, a }) => (
-          <article class="objection-card"><h3>{q}</h3>{q === AGREEMENT_QUESTION
-            ? <p>Unless your signed Proposal says otherwise, support runs on a 30-day rolling agreement with 30 days' notice. End within the first 30 days and the first month's fee is refunded. Your signed Proposal takes priority. Read the <a href="/terms-of-business">Terms of Business</a>.</p>
-            : <p>{a}</p>}</article>
+        {pricing.objections.map(({ q, a }) => (
+          <article class="objection-card"><h3>{q}</h3><p>{a}</p></article>
         ))}
       </div>
     </div>
@@ -189,6 +185,6 @@ const exampleYear = exampleUsers * rates.Standard * 12;
       <a class="final-cta" href="/contact">Book a 20-min call <span aria-hidden="true">→</span></a>
       <p class="final-small">Mon–Fri, 9am–5pm · 01584 517 234 · hello@fresh-tech.uk</p>
     </div>
-    <p class="last-reviewed">Last reviewed May 2026 · Sam James</p>
+    <p class="last-reviewed">Last reviewed December 2026 · Sam James</p>
   </section>
 </main>

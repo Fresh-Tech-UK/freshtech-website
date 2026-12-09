@@ -9,7 +9,7 @@ const baseUrl = 'https://fresh-tech.uk';
 const ORG_ID = `${baseUrl}/#organization`;
 const LOCAL_BUSINESS_ID = `${baseUrl}/#localbusiness`;
 export const DEFAULT_IMAGE = DEFAULT_SOCIAL_IMAGE;
-export const DEFAULT_DESCRIPTION = 'Business IT support for UK SMEs. Managed IT, 24/7 Huntress SOC, Dell Premier hardware, Cyber Essentials prep. Fast remote response, jargon-free service. From £40/user/month.';
+export const DEFAULT_DESCRIPTION = 'Business IT support for UK SMEs. Managed IT, 24/7 Huntress SOC, Dell Premier hardware, Cyber Essentials prep. Fast remote response, jargon-free service. From £150 a month.';
 
 const autoBreadcrumbs = path => {
   const trimmed = path.replace(/^\/+|\/+$/g, '');

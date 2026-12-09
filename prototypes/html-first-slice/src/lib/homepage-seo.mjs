@@ -4,7 +4,7 @@ const LOCAL_BUSINESS_ID = `${BASE_URL}/#localbusiness`;
 import { DEFAULT_SOCIAL_IMAGE } from './social-image.mjs';
 const DEFAULT_IMAGE = DEFAULT_SOCIAL_IMAGE;
 const HOMEPAGE_TITLE = 'Business IT Support in Shropshire & the Marches';
-const HOMEPAGE_DESCRIPTION = 'Friendly, expert business IT support across Shropshire, Herefordshire and the Welsh Borders. From £40/user/month. No 3-year lock-ins. Fast remote fixes.';
+const HOMEPAGE_DESCRIPTION = 'Friendly, expert business IT support across Shropshire, Herefordshire and the Welsh Borders. From £150 a month. No 3-year lock-ins. Fast remote fixes.';
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 export function finalTitle(title) {

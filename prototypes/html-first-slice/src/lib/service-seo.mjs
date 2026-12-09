@@ -23,7 +23,7 @@ const offers = [
 export const listingCanonical = `${baseUrl}/services`;
 // Copied from pages-v2/ServicesPageV2.tsx <SEO title description type="service" />.
 export const listingRawTitle = 'IT Services: Managed Support, Cyber Security & More';
-export const listingDescription = 'All the IT your business needs in one flat monthly fee. Managed support, cyber security, Microsoft 365, cloud backup, phone systems. From £40/user/month.';
+export const listingDescription = 'All the IT your business needs in one flat monthly fee. Managed support, cyber security, Microsoft 365, cloud backup, phone systems. From £150 a month.';
 export const siteTitle = rawTitle => {
   const longTitle = `${rawTitle} | Fresh Tech IT Support`;
   if (longTitle.length <= 65) return longTitle;

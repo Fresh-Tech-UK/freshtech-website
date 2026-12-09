@@ -18,15 +18,16 @@ export const comparison = [
   { row: 'Who answers the phone', them: 'Outsourced helpdesk', us: 'Same engineer who fixed it last time' },
   { row: 'Contract length', them: '3-year lock-in', us: '30-day rolling unless your Proposal says otherwise', href: '/terms-of-business' },
   { row: 'Onsite', them: '£95/hr extra', us: 'Remote-first; visits billed separately' },
-  { row: 'Hidden fees', them: 'Project bills, T&M creep', us: 'Flat per-user, no surprises' },
-  { row: 'Strategic reviews', them: 'Once a year, if you ask', us: 'Quarterly, in plain English' },
+  { row: 'Hidden fees', them: 'Project bills, T&M creep', us: 'One published price, no surprises' },
+  { row: 'Account reviews', them: 'Once a year, if you ask', us: 'Included, in plain English' },
 ];
 
-export const pricingTiers = [
-  { name: 'Standard', blurb: '9–5 reactive support, remote-first. Everything most small businesses need to run safely and quietly.', includes: ['Unlimited remote support 9–5', 'Microsoft 365 admin', 'Microsoft 365 backup', 'Huntress managed EDR + identity threat detection', 'Cyber Essentials maintenance + evidence pack', 'Annual technology business review'] },
-  { name: 'Plus', best: true, blurb: 'Everything in Standard plus priority handling and a half-yearly roadmap, for businesses that want more structure.', includes: ['Everything in Standard', 'Half-yearly business review + 12-month roadmap', 'Priority queue placement', 'Same SLA as Standard'] },
-  { name: 'Premium', blurb: 'For businesses that want extended hours, project work bundled, and first-touch privilege.', includes: ['Everything in Plus', '8am–6pm best-effort cover', 'First-touch queue privilege', '2 hours quarterly project work bundled', 'Quarterly review + vendor & licence rationalisation', '20% off any block-hour work'] },
-];
+// The homepage summary of the single plan. Its name and prices come from
+// data/pricing.json (see homepagePricing); the full list is on /pricing.
+export const pricingPlan = {
+  blurb: 'One plan for every client. We know what a business needs as a minimum, so nothing important is left as an optional extra.',
+  includes: ['Unlimited remote help, 9 to 5, Monday to Friday', 'Computers and Microsoft 365 accounts watched 24/7 by real analysts', 'Independent backup of Microsoft 365 email and files', 'Every computer managed, patched and encrypted', 'Monthly security training and practice phishing emails', 'Built and kept to the Cyber Essentials standard', 'New starters set up and leavers shut down'],
+};
 
 export const processSteps = [
   { n: 1, title: 'Discovery Call', desc: "A relaxed chat about your business and the headaches you'd like to retire." },

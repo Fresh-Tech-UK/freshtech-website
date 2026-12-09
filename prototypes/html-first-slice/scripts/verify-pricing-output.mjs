@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pricing } from '../src/generated/pricing-data.mjs';
-import { PRICING_H1, pricingHead } from '../src/lib/pricing-seo.mjs';
+import { PRICING_DESCRIPTION, PRICING_H1, pricingHead } from '../src/lib/pricing-seo.mjs';
+import { gbp, monthlyPrice } from '../src/lib/pricing-display.mjs';
 
 const html = await readFile(resolve('dist/pricing/index.html'), 'utf8');
 const text = html
@@ -18,42 +19,59 @@ let assertions = 0;
 const check = (condition, message) => { assertions++; assert.ok(condition, message); };
 const hasText = value => text.includes(String(value).replace(/\s+/g, ' ').trim());
 
-const expectedSections = ['hero', 'live-stats', 'tiers', 'inclusions', 'sla', 'add-ons', 'comparison', 'objections', 'free-review', 'final-cta'];
+const expectedSections = ['hero', 'live-stats', 'plan', 'inclusions', 'extras', 'agreement', 'comparison', 'objections', 'free-review', 'final-cta'];
 const actualSections = [...html.matchAll(/data-section="([^"]+)"/g)].map(match => match[1]);
 check(JSON.stringify(actualSections) === JSON.stringify(expectedSections), `Pricing section order differs: ${actualSections.join(', ')}`);
 
 for (const expected of [
-  PRICING_H1, 'Choose your level of cover', 'The foundation. On all three tiers.',
-  'Same SLA on every plan', '£10/user/month: cloud account only', 'Sold separately. No markup.',
-  'Saves you money. Keeps your email safe. One less admin task.', 'Compare the real cost',
+  PRICING_H1, 'One plan. No tiers to pick from.', 'What every client gets',
+  'What is not in the monthly fee', 'The terms, in plain English', 'Compare the real cost',
   'The three blockers. Addressed.', "Not sure what you're paying for?", "20 minutes. That's all it takes.",
 ]) check(hasText(expected), `Pricing output is missing source copy: ${expected}`);
 
-for (const tier of pricing.tiers) {
-  check(html.includes(`data-tier-card="${tier.name}"`), `${tier.name} tier card missing`);
-  check(hasText(`£${tier.price}`), `${tier.name} tier price missing`);
-  check(hasText(tier.note), `${tier.name} tier note missing`);
-  for (const feature of tier.features) check(hasText(feature), `${tier.name} feature missing: ${feature}`);
+const plan = pricing.plan;
+check((html.match(/data-plan-card/g) || []).length === 1, 'There must be exactly one plan card');
+check(hasText(plan.name) && hasText(plan.note) && hasText(plan.minimumNote), 'Plan name, note or minimum note missing');
+check(hasText(`${gbp(plan.perPerson)} per person / month`), 'Per-person price missing from the plan card');
+check(hasText(`+ ${gbp(plan.perComputer)} per computer / month`), 'Per-computer price missing from the plan card');
+check(hasText(`${gbp(plan.minimumMonthly)} a month minimum`), 'Monthly minimum missing from the plan card');
+// The worked examples and the no-JavaScript estimate must be the plan arithmetic.
+for (const [people, computers] of [[1, 1], [5, 5], [10, 10], [25, 30]]) {
+  check(hasText(gbp(monthlyPrice(plan, people, computers).monthly)), `Worked example for ${people} people and ${computers} computers is missing or wrong`);
 }
-for (const item of pricing.universalInclusions) {
-  check(hasText(item.title), `Universal inclusion title missing: ${item.title}`);
-  check(hasText(item.desc), `Universal inclusion description missing: ${item.title}`);
+check((html.match(/data-plan-example/g) || []).length === 4, 'Worked example count differs');
+check(hasText(`Example: 10 people with 10 computers is ${gbp(monthlyPrice(plan, 10, 10).monthly)} per month`), 'No-JavaScript estimate is missing or wrong');
+check(html.includes(`data-per-person="${plan.perPerson}"`) && html.includes(`data-per-computer="${plan.perComputer}"`) && html.includes(`data-minimum="${plan.minimumMonthly}"`), 'Calculator rates differ from the plan');
+for (const price of [gbp(plan.perPerson), gbp(plan.perComputer), gbp(plan.minimumMonthly)]) {
+  check(PRICING_DESCRIPTION.includes(price), `Meta description no longer quotes the plan price ${price}`);
 }
-for (const row of pricing.slaRows) {
-  for (const value of Object.values(row)) check(hasText(value), `SLA value missing: ${value}`);
+
+for (const item of pricing.included) {
+  check(hasText(item.title), `Inclusion title missing: ${item.title}`);
+  check(hasText(item.desc), `Inclusion description missing: ${item.title}`);
 }
-for (const [index, objection] of pricing.objections.entries()) {
-  check(hasText(objection.q), `Objection missing: ${objection.q}`);
-  if (index !== 1) check(hasText(objection.a), `Objection answer missing: ${objection.q}`);
+check((html.match(/data-extra-card/g) || []).length === pricing.extras.length, 'Separately charged item count differs');
+for (const item of pricing.extras) {
+  for (const value of Object.values(item)) check(hasText(value), `Separately charged item is incomplete: ${item.title}`);
 }
-check(hasText("Unless your signed Proposal says otherwise, support runs on a 30-day rolling agreement with 30 days' notice."), 'Current agreement baseline is missing');
-check(!hasText('12-month agreements with a 30-day money-back guarantee.'), 'Stale 12-month agreement wording remains public');
+check((html.match(/data-agreement-card/g) || []).length === pricing.agreement.length, 'Agreement card count differs');
+for (const item of pricing.agreement) {
+  check(hasText(item.title) && hasText(item.desc), `Agreement term missing: ${item.title}`);
+}
 const objectionCards = [...html.matchAll(/<article class="objection-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
 check(objectionCards.length === pricing.objections.length, 'Objection card inventory differs');
-check(objectionCards[1]?.includes('30-day rolling agreement'), 'Terms correction is not attached to the agreement objection');
-check(hasText('Last reviewed May 2026 · Sam James'), 'Last-reviewed stamp missing');
+for (const objection of pricing.objections) {
+  check(hasText(objection.q) && hasText(objection.a), `Objection missing: ${objection.q}`);
+}
+// The three tiers, their prices, the contractual response table and the items
+// withdrawn with them must not come back by accident.
+for (const retired of ['Standard', 'Premium plan', 'Most popular', '/ user / month', 'Same SLA on every plan', '£10/user/month', 'money-back guarantee', '30-day rolling', 'webhosting', 'Domain renewal']) {
+  check(!hasText(retired), `Retired pricing copy is back: ${retired}`);
+}
+check(!html.includes('data-tier-card') && !html.includes('class="sla-table"'), 'Retired tier cards or SLA table are back');
+check(hasText('Last reviewed December 2026 · Sam James'), 'Last-reviewed stamp missing');
 
-for (const href of ['#tiers', '/contact', '/contact?ref=spend-review', '/microsoft-business-premium', '/terms-of-business']) {
+for (const href of ['#plan', '/contact', '/contact?ref=spend-review', '/microsoft-business-premium', '/terms-of-business']) {
   check(html.includes(`href="${href}"`), `Pricing link missing: ${href}`);
 }
 check(html.includes('data-website-proof') && html.includes('data-proof-metrics hidden') && html.includes('data-proof-feedback hidden'), 'Proof must start hidden');

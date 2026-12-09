@@ -23,53 +23,30 @@ const fontFiles = [
   ['public/fonts/archivo-narrow/PROVENANCE.md', 'ARCHIVO-NARROW-PROVENANCE.md'],
 ];
 const source = assertPlainObject(JSON.parse(await readFile(sourcePath, 'utf8')), 'data/pricing.json');
-assertExactKeys(source, ['rates', 'minimumMonthly', 'tiers', 'universalInclusions', 'slaRows', 'objections'], 'data/pricing.json');
-const tiers = assertArray(source.tiers, 'tiers', 3);
-const universalInclusions = assertArray(source.universalInclusions, 'universalInclusions');
-const slaRows = assertArray(source.slaRows, 'slaRows');
-const objections = assertArray(source.objections, 'objections');
-const calculatorRates = assertPlainObject(source.rates, 'rates');
-const minimumMonthly = source.minimumMonthly;
+assertExactKeys(source, ['plan', 'included', 'extras', 'agreement', 'objections'], 'data/pricing.json');
 
-const expectedNames = ['Standard', 'Plus', 'Premium'];
-if (tiers.length !== expectedNames.length) throw new Error(`tiers must contain exactly ${expectedNames.length} entries`);
-tiers.forEach((tier, index) => {
-  const optional = tier.name === 'Premium' ? [] : tier.name === 'Plus' ? ['minimum', 'sticker'] : ['minimum'];
-  assertExactKeys(tier, ['name', 'price', 'highlight', 'note', 'features', ...optional], `tiers[${index}]`);
-  if (tier.name !== expectedNames[index]) throw new Error(`tiers[${index}].name must be ${expectedNames[index]}`);
-  assertString(tier.price, `tiers[${index}].price`);
-  assertString(tier.note, `tiers[${index}].note`);
-  if (typeof tier.highlight !== 'boolean') throw new Error(`tiers[${index}].highlight must be boolean`);
-  if (tier.minimum !== undefined) assertString(tier.minimum, `tiers[${index}].minimum`);
-  if (tier.sticker !== undefined) assertString(tier.sticker, `tiers[${index}].sticker`);
-  assertArray(tier.features, `tiers[${index}].features`).forEach((feature, featureIndex) => assertString(feature, `tiers[${index}].features[${featureIndex}]`));
-});
+// One plan: a rate per person, a rate per computer and a monthly minimum. The
+// page, the calculator and every other page that quotes a price read these.
+const plan = assertPlainObject(source.plan, 'plan');
+assertExactKeys(plan, ['name', 'perPerson', 'perComputer', 'minimumMonthly', 'note', 'minimumNote'], 'plan');
+for (const key of ['name', 'note', 'minimumNote']) assertString(plan[key], `plan.${key}`);
+for (const key of ['perPerson', 'perComputer', 'minimumMonthly']) {
+  if (!Number.isInteger(plan[key]) || plan[key] <= 0) throw new Error(`plan.${key} must be a positive whole number of pounds`);
+}
 
-for (const [index, item] of universalInclusions.entries()) {
-  assertExactKeys(item, ['title', 'desc'], `universalInclusions[${index}]`);
-  assertString(item.title, `universalInclusions[${index}].title`);
-  assertString(item.desc, `universalInclusions[${index}].desc`);
-}
-for (const [index, row] of slaRows.entries()) {
-  assertExactKeys(row, ['priority', 'type', 'response', 'resolution'], `slaRows[${index}]`);
-  for (const key of ['priority', 'type', 'response', 'resolution']) assertString(row[key], `slaRows[${index}].${key}`);
-}
-for (const [index, objection] of objections.entries()) {
-  assertExactKeys(objection, ['q', 'a'], `objections[${index}]`);
-  assertString(objection.q, `objections[${index}].q`);
-  assertString(objection.a, `objections[${index}].a`);
-}
-if (objections.filter(objection => objection.q === '"We don\'t want to be locked in."').length !== 1) {
-  throw new Error('objections must contain the agreement question exactly once');
-}
-assertExactKeys(calculatorRates, expectedNames, 'rates');
-if (!Number.isFinite(minimumMonthly) || minimumMonthly <= 0) throw new Error('minimumMonthly must be a positive number');
-for (const [index, name] of expectedNames.entries()) {
-  const cardRate = Number(tiers[index].price);
-  if (!Number.isFinite(calculatorRates[name]) || calculatorRates[name] !== cardRate) {
-    throw new Error(`${name} card price and calculator rate differ in ${sourcePath}`);
+const titledList = (name, keys) => {
+  const list = assertArray(source[name], name);
+  if (!list.length) throw new Error(`${name} must not be empty`);
+  for (const [index, item] of list.entries()) {
+    assertExactKeys(item, keys, `${name}[${index}]`);
+    for (const key of keys) assertString(item[key], `${name}[${index}].${key}`);
   }
-}
+  return list;
+};
+const included = titledList('included', ['title', 'desc']);
+const extras = titledList('extras', ['title', 'price', 'desc']);
+const agreement = titledList('agreement', ['title', 'desc']);
+const objections = titledList('objections', ['q', 'a']);
 
 await mkdir(dirname(outputPath), { recursive: true });
 await mkdir(fontDir, { recursive: true });
@@ -77,7 +54,7 @@ await Promise.all(fontFiles.map(([source, destination]) => copyFile(resolve(repo
 await writeFile(
   outputPath,
   `// Generated from data/pricing.json. Do not edit.\n` +
-    `export const pricing = ${JSON.stringify({ rates: calculatorRates, minimumMonthly, tiers, universalInclusions, slaRows, objections }, null, 2)};\n`,
+    `export const pricing = ${JSON.stringify({ plan, included, extras, agreement, objections }, null, 2)};\n`,
   'utf8',
 );
 

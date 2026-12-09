@@ -9,23 +9,22 @@ import StandaloneShell from '../layouts/StandaloneShell.astro';
 const seo = {
   path: '/compare',
   title: "Compare: What We Include That £30 IT Providers Don't",
-  description: "Honest comparison: Fresh Tech Standard at £40/user vs a typical national IT provider at £30/user vs DIY in-house IT. Twelve rows of what's actually in the price.",
+  description: "Honest comparison: Fresh Tech at £55 per person plus £15 per computer vs a typical national IT provider at £30/user vs DIY in-house IT. What's actually in the price.",
   type: 'service',
 };
 
 const ROWS = [
-  { feature: 'Huntress managed EDR + identity threat detection', us: ['yes', 'Included on every tier, Standard included'], them: ['no', 'Usually £6–10/user/month extra'], diy: ['no', "You'd need to buy + manage it yourself"] },
+  { feature: 'Huntress managed EDR + identity threat detection', us: ['yes', 'Included for every client'], them: ['no', 'Usually £6–10/user/month extra'], diy: ['no', "You'd need to buy + manage it yourself"] },
   { feature: 'Microsoft 365 backup (mail, OneDrive, SharePoint, Teams)', us: ['yes', 'Independent third-party backup, included'], them: ['no', 'Often £4–8/user/month extra'], diy: ['partial', 'Most assume Microsoft "has it covered", but they don\'t'] },
-  { feature: 'DMARC policy management', us: ['yes', 'Configured and monitored'], them: ['no', 'Typically a project, often not done at all'], diy: ['no', 'Specialist skill, rarely done in-house'] },
-  { feature: 'Cloudflare DNS management', us: ['yes', "We hold DNS so third parties can't break your email"], them: ['partial', 'Often pointed at a registrar nobody owns'], diy: ['partial', 'Usually whoever set up the website years ago'] },
-  { feature: 'Cyber Essentials maintenance + evidence pack', us: ['yes', 'Year-round; ready for annual assessment'], them: ['partial', 'Often a paid project, redone yearly'], diy: ['no', 'Multi-week internal project + assessor cost'] },
-  { feature: 'Basic shared webhosting', us: ['yes', 'Included if you need a simple business site'], them: ['no', 'Separate hosting bill, usually £15–30/month'], diy: ['partial', 'GoDaddy / 123-reg retail rates'] },
-  { feature: 'Domain renewal absorbed (standard TLDs)', us: ['yes', '.co.uk, .com, .uk, .org, .net etc, at our cost'], them: ['no', 'You pay registrar retail (~£25–40/year)'], diy: ['no', 'Retail rates from your registrar'] },
-  { feature: 'Onsite support', us: ['partial', 'Remote-first on every tier; onsite only when remote cannot fix it, billed separately'], them: ['partial', 'Often "billable on top" once you\'re past 20 miles'], diy: ['no', "You're the onsite"] },
+  { feature: 'Microsoft 365 set up securely and kept that way', us: ['yes', 'Our standard secure template, with two-step sign-in and sign-in rules'], them: ['partial', 'Often left on the default settings'], diy: ['partial', 'Usually whatever was switched on at the start'] },
+  { feature: 'Security training for your team', us: ['yes', 'Monthly training and practice phishing emails'], them: ['partial', 'Often a separate paid product'], diy: ['no', 'Rarely gets done'] },
+  { feature: 'Built and kept to the Cyber Essentials standard', us: ['yes', 'Built and kept to the standard; the certificate is optional'], them: ['partial', 'Often a paid project, redone yearly'], diy: ['no', 'Multi-week internal project + assessor cost'] },
+  { feature: 'New starters set up and leavers shut down', us: ['yes', 'Included'], them: ['partial', 'Often charged for each new starter'], diy: ['partial', 'Falls to whoever has the time'] },
+  { feature: 'Onsite support', us: ['partial', 'Remote first; onsite only when remote cannot fix it, agreed with you first and billed separately'], them: ['partial', 'Often "billable on top" once you\'re past 20 miles'], diy: ['no', "You're the onsite"] },
   { feature: 'Named engineer who knows your business', us: ['yes', 'A named engineer you talk to directly'], them: ['no', 'A ticket queue, rotating helpdesk'], diy: ['partial', "One person, and if they're ill, no cover"] },
-  { feature: 'Response time on critical issues', us: ['yes', 'P1 within 30 minutes on every tier'], them: ['partial', 'Best-efforts, often 1–4 hours'], diy: ['partial', 'Whenever they get to it / are in the office'] },
+  { feature: 'Response times', us: ['partial', 'No target written into the agreement; we publish our real helpdesk figures instead'], them: ['partial', 'Best-efforts, often 1–4 hours'], diy: ['partial', 'Whenever they get to it / are in the office'] },
   { feature: 'Holiday & sickness cover', us: ['yes', 'A team, so you never depend on one person'], them: ['yes', 'Helpdesk model handles cover by design'], diy: ['no', 'If your IT person is off, nothing happens'] },
-  { feature: 'Indicative monthly cost (20-user business)', us: ['yes', 'Standard £800/mo · Plus £1,200/mo · Premium £1,800/mo'], them: ['partial', '£600/mo headline + ~£300/mo of "extras" usually billed on top'], diy: ['no', '£3,500–4,000/mo (salary loaded for 1 FTE)'] },
+  { feature: 'Indicative monthly cost (20-user business)', us: ['yes', '£1,400/mo for 20 people and 20 computers, before VAT'], them: ['partial', '£600/mo headline + ~£300/mo of "extras" usually billed on top'], diy: ['no', '£3,500–4,000/mo (salary loaded for 1 FTE)'] },
 ];
 
 const SYMBOL = {
@@ -40,7 +39,7 @@ const SYMBOL = {
     <div class="sa-wrap" style="--sa-max: 1100px">
       <p class="sa-eyebrow sa-eyebrow-light">Honest comparison</p>
       <h1 class="sa-display sa-display-light" style="--sa-size: 50px; --sa-size-mobile: 36px; margin-bottom: 20px; max-width: 20ch">What we include that £30 IT providers don't.</h1>
-      <p class="sa-lead" style="max-width: 60ch">We're not the cheapest. We're not pretending to be. This page is a no-spin comparison of what's actually in the price: Fresh Tech Standard versus a typical national IT provider at £30/user, versus doing it yourself in-house.</p>
+      <p class="sa-lead" style="max-width: 60ch">We're not the cheapest. We're not pretending to be. This page is a no-spin comparison of what's actually in the price: Fresh Tech versus a typical national IT provider at £30/user, versus doing it yourself in-house.</p>
       <p class="cp-italic">Tick = fully included. Half-tick = partially / sometimes / extra-cost. Cross = not included or has to be done another way.</p>
     </div>
   </section>
@@ -52,7 +51,7 @@ const SYMBOL = {
           <thead>
             <tr>
               <th class="cp-th-feature">Feature</th>
-              <th><span class="cp-th-brand">Fresh Tech</span> <span class="cp-th-sub">Standard · £40/user</span></th>
+              <th><span class="cp-th-brand">Fresh Tech</span> <span class="cp-th-sub">£55/person + £15/computer</span></th>
               <th><span class="cp-th-brand cp-th-brand-light">National IT provider</span> <span class="cp-th-sub">Typical · £30/user</span></th>
               <th><span class="cp-th-brand cp-th-brand-light">DIY in-house</span> <span class="cp-th-sub">You / your team</span></th>
             </tr>
@@ -69,16 +68,16 @@ const SYMBOL = {
           </tbody>
         </table>
       </div>
-      <p class="cp-footnote">"Typical national IT provider" figures are based on published price lists and procurement quotes we've seen from clients switching to us in 2025–2026. Your mileage may vary, every provider differs. The point is that <strong>£10/month/user buys a lot more than people think</strong> once you account for the line items above.</p>
+      <p class="cp-footnote">"Typical national IT provider" figures are based on published price lists and procurement quotes we've seen from clients switching to us in 2025–2026. Your mileage may vary, every provider differs. The point is that <strong>the higher monthly price buys a lot more than people think</strong> once you account for the line items above.</p>
     </div>
   </section>
 
   <section class="sa-section sa-ink sa-rule">
     <div class="sa-wrap" style="--sa-max: 900px">
       <p class="sa-eyebrow sa-eyebrow-light">Why we're not the cheapest</p>
-      <h2 class="sa-display sa-display-light" style="--sa-size: 32px; margin-bottom: 16px">£10 buys you peace of mind, not paperwork.</h2>
-      <p class="cp-dark-lead">Most clients who quote-shop discover the £30 headline becomes £45–55 after the add-ons that should have been included. Worse, the bits they didn't think to ask about, such as DMARC, M365 backup, identity threat detection, usually aren't there at all. They find out when the breach happens.</p>
-      <p class="cp-dark-p">Fresh Tech's pricing is indicative: we'll quote you exactly during a 20-minute discovery call once we know your user count, sites, and devices. <a class="cp-yellow-link" href="/contact">Book one →</a></p>
+      <h2 class="sa-display sa-display-light" style="--sa-size: 32px; margin-bottom: 16px">The difference buys peace of mind, not paperwork.</h2>
+      <p class="cp-dark-lead">Most clients who quote-shop discover the £30 headline becomes £45–55 after the add-ons that should have been included. Worse, the bits they didn't think to ask about, such as security training, M365 backup, identity threat detection, usually aren't there at all. They find out when the breach happens.</p>
+      <p class="cp-dark-p">Our price is published: £55 per person plus £15 per computer a month, with a £150 monthly minimum. We'll confirm yours on a 20-minute call once we know how many people and computers you have. <a class="cp-yellow-link" href="/contact">Book one →</a></p>
     </div>
   </section>
 
@@ -92,7 +91,7 @@ const SYMBOL = {
       </div>
       <a class="sa-button cp-final-btn" href="/contact?ref=spend-review">Request a free review →</a>
     </div>
-    <p class="cp-reviewed">Last reviewed May 2026 · Sam James</p>
+    <p class="cp-reviewed">Last reviewed December 2026 · Sam James</p>
   </section>
 </StandaloneShell>
 

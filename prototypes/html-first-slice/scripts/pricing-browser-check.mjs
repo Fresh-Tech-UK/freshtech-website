@@ -6,6 +6,8 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
 import { PRICING_H1 } from '../src/lib/pricing-seo.mjs';
+import { pricing } from '../src/generated/pricing-data.mjs';
+import { monthlyPrice } from '../src/lib/pricing-display.mjs';
 
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -53,9 +55,11 @@ try {
 
   const browser = await playwright.chromium.launch({ headless: true, chromiumSandbox: true, executablePath });
   const failures = [];
+  const plan = pricing.plan;
+  const money = (people, computers) => monthlyPrice(plan, people, computers).monthly.toLocaleString('en-GB');
   let assertions = 0;
   const check = (condition, message) => { assertions++; if (!condition) failures.push(message); };
-  const sectionOrder = ['hero', 'live-stats', 'tiers', 'inclusions', 'sla', 'add-ons', 'comparison', 'objections', 'free-review', 'final-cta'];
+  const sectionOrder = ['hero', 'live-stats', 'plan', 'inclusions', 'extras', 'agreement', 'comparison', 'objections', 'free-review', 'final-cta'];
   const routeRequest = async (route, externalRequests) => {
     const url = route.request().url();
     if (/^\/api\/website-(metrics|feedback)$/.test(new URL(url).pathname)) return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
@@ -106,34 +110,46 @@ try {
     await page.goto(baseUrl, { waitUntil: 'networkidle' });
     check(await page.locator('h1').textContent() === PRICING_H1, `${viewport.name}: H1 missing`);
     check(await page.locator('.skip-link').getAttribute('href') === '#main-content' && await page.locator('main#main-content').count() === 1, `${viewport.name}: skip link does not target the pricing main landmark`);
-    check(await page.locator('.projects-note [aria-hidden]').count() === 0 && !(await page.locator('.projects-note').textContent()).includes('📋'), `${viewport.name}: projects note retains a decorative icon`);
     check(JSON.stringify(await page.locator('[data-section]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-section')))) === JSON.stringify(sectionOrder), `${viewport.name}: section order differs`);
-    check(await page.locator('[data-tier-card]').count() === 3, `${viewport.name}: tier count differs`);
-    check(await page.locator('.inclusion-list > li').count() === 7, `${viewport.name}: universal inclusion count differs`);
-    check(await page.locator('.sla-table tbody tr').count() === 4, `${viewport.name}: SLA row count differs`);
-    check(await page.locator('.objection-card').count() === 3, `${viewport.name}: objection count differs`);
+    check(await page.locator('[data-plan-card]').count() === 1 && await page.locator('[data-tier-card]').count() === 0, `${viewport.name}: there must be exactly one plan card`);
+    check(await page.locator('[data-plan-example]').count() === 4, `${viewport.name}: worked example count differs`);
+    check(await page.locator('.inclusion-list > li').count() === pricing.included.length, `${viewport.name}: inclusion count differs`);
+    check(await page.locator('[data-extra-card]').count() === pricing.extras.length, `${viewport.name}: separately charged item count differs`);
+    check(await page.locator('[data-agreement-card]').count() === pricing.agreement.length, `${viewport.name}: agreement card count differs`);
+    check(await page.locator('.objection-card').count() === pricing.objections.length, `${viewport.name}: objection count differs`);
+    check(await page.locator('.example-table').evaluate(table => table.scrollWidth <= table.parentElement.clientWidth), `${viewport.name}: worked examples overflow their column`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${viewport.name}: horizontal overflow`);
     check(await page.locator('.static-fallback').isHidden(), `${viewport.name}: enhanced fallback remains visible`);
     check(vendorRequests.length === 0, `${viewport.name}: analytics requested before consent: ${vendorRequests.join(', ')}`);
     check(externalRequests.length === 0, `${viewport.name}: unexpected external requests: ${externalRequests.join(', ')}`);
 
-    const range = page.locator('#people');
-    await range.focus();
+    const people = page.locator('#people');
+    const computers = page.locator('#computers');
+    const setRange = (locator, value) => locator.evaluate((element, next) => { element.value = next; element.dispatchEvent(new Event('input', { bubbles: true })); }, String(value));
+    check(await page.locator('[data-monthly]').textContent() === money(10, 10), `${viewport.name}: default estimate differs`);
+    await people.focus();
     await page.keyboard.press('ArrowRight');
-    check(await page.locator('[data-users]').textContent() === '11', `${viewport.name}: range keyboard input did not update users`);
-    const premium = page.locator('input[name="tier"][value="Premium"]');
-    await premium.focus();
-    await page.keyboard.press('Space');
-    check(await premium.isChecked(), `${viewport.name}: Premium radio did not select from keyboard`);
-    check(await page.locator('[data-monthly]').textContent() === '990', `${viewport.name}: Premium total differs`);
-    await range.evaluate(element => { element.value = '3'; element.dispatchEvent(new Event('input', { bubbles: true })); });
-    const standard = page.locator('input[name="tier"][value="Standard"]');
-    await standard.check();
-    check(await page.locator('[data-monthly]').textContent() === '200', `${viewport.name}: Standard minimum differs`);
-    check(await page.locator('[data-minimum-message]').isVisible(), `${viewport.name}: minimum explanation missing`);
+    check(await page.locator('[data-people]').textContent() === '11', `${viewport.name}: people slider did not respond to the keyboard`);
+    check(await page.locator('[data-computers]').textContent() === '11', `${viewport.name}: computers did not follow people before being set`);
+    check(await page.locator('[data-monthly]').textContent() === money(11, 11), `${viewport.name}: estimate for 11 people differs`);
+    await computers.focus();
+    await page.keyboard.press('ArrowRight');
+    check(await page.locator('[data-computers]').textContent() === '12' && await page.locator('[data-monthly]').textContent() === money(11, 12), `${viewport.name}: computers slider did not respond to the keyboard`);
+    await setRange(people, 20);
+    check(await page.locator('[data-computers]').textContent() === '12', `${viewport.name}: computers changed after the visitor set them`);
+    check(await page.locator('[data-monthly]').textContent() === money(20, 12) && await page.locator('[data-yearly]').textContent() === (monthlyPrice(plan, 20, 12).monthly * 12).toLocaleString('en-GB'), `${viewport.name}: estimate for 20 people and 12 computers differs`);
+    check(await page.locator('[data-minimum-message]').isHidden(), `${viewport.name}: minimum message shown above the minimum`);
+    await setRange(people, 1);
+    await setRange(computers, 1);
+    check(await page.locator('[data-monthly]').textContent() === String(plan.minimumMonthly), `${viewport.name}: minimum was not applied to one person`);
+    check(await page.locator('[data-minimum-message]').isVisible() && (await page.locator('[data-minimum-message]').textContent()).includes(`£${plan.minimumMonthly}`), `${viewport.name}: minimum explanation missing`);
+    for (const selector of ['#people', '#computers']) {
+      const height = await page.locator(selector).evaluate(element => element.getBoundingClientRect().height);
+      check(height >= 44, `${viewport.name}: ${selector} touch target is ${height}px high`);
+    }
 
     check(await page.locator('[data-proof-metrics]').isHidden(), `${viewport.name}: unavailable proof hidden`);
-    for (const selector of ['.tier-minimum', '.tier-note', '.addon-small', '.comparison-label', '.comparison-unit', '.review-small', '.final-small', '.fine-print', '.last-reviewed', '.primary-button', '.quote-link', '.review-cta', '.final-cta']) {
+    for (const selector of ['.plan-minimum', '.plan-note', '.plan-price span', '.plan-small', '.example-minimum', '.extra-price', '.extra-card p', '.agreement-card p', '.minimum-message', '.comparison-label', '.comparison-unit', '.review-small', '.final-small', '.fine-print', '.last-reviewed', '.primary-button', '.quote-link', '.review-cta', '.final-cta']) {
       check(await contrastRatio(page, selector) >= 4.5, `${viewport.name}: ${selector} contrast is below 4.5:1`);
     }
     check(errors.length === 0, `${viewport.name}: browser errors: ${errors.join('; ')}`);
