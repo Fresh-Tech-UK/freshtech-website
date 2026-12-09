@@ -62,10 +62,7 @@ try {
       if (/^\/api\/(website-(metrics|feedback)|google-rating)$/.test(url.pathname)) route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
       else if (url.hostname === '127.0.0.1') route.continue();
       else if (isBlockmarkBadge(url)) route.fulfill(BLOCKMARK_STUB);
-      else if (url.hostname === 'res.cloudinary.com') {
-        external.push(url.hostname);
-        route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3" />' });
-      } else if (url.hostname === 'helpdesk.fresh-tech.uk') {
+      else if (url.hostname === 'helpdesk.fresh-tech.uk') {
         external.push(url.hostname);
         route.fulfill({
           status: 200,
@@ -91,8 +88,6 @@ try {
         await route.continue();
       } else if (isBlockmarkBadge(url)) {
         await route.fulfill(BLOCKMARK_STUB);
-      } else if (url.hostname === 'res.cloudinary.com') {
-        await route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3" />' });
       } else if (url.hostname === 'helpdesk.fresh-tech.uk') {
         await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
       } else await route.abort();

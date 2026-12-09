@@ -50,9 +50,7 @@ import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
 //
 // Owned read-only static server (GET/HEAD, path-contained), explicit Chromium
 // executable, sandbox on. Every non-local request is blocked and counted as a
-// failure except the exact Cloudinary logo URLs the templates reference,
-// which are answered with a local SVG. Nothing is written anywhere but the
-// evidence directory.
+// failure. Nothing is written anywhere but the evidence directory.
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
@@ -69,11 +67,6 @@ const VENDOR_HOSTS = new Set(['www.googletagmanager.com', 'www.google-analytics.
 // src/scripts/consent.ts LOAD_DELAY_MS, restated: the armed loader fires on
 // first interaction or after this delay, so the no-consent wait must exceed it.
 const CONSENT_LOAD_DELAY_MS = 3000;
-// Exact image URL the guide print header references (the shared chrome logos are self-hosted).
-const ALLOWED_CLOUDINARY = new Set([
-  'https://res.cloudinary.com/djkmeg5se/image/upload/w_200,f_auto,q_auto/fresh-tech-logo.png',
-]);
-const stubImage = { status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="72" />' };
 // Top frame only: init scripts also run in the sandboxed Cyber Essentials badge frame, which has no storage.
 const consentInit = () => window === window.top && localStorage.setItem('ft-cookie-consent-v1', JSON.stringify({ analytics: false, ts: Date.now() }));
 
@@ -174,12 +167,11 @@ try {
       return route.abort();
     }
     if (isBlockmarkBadge(url) && request.method() === 'GET') return route.fulfill(BLOCKMARK_STUB);
-    if (ALLOWED_CLOUDINARY.has(url.href) && request.method() === 'GET') { state.stubbed.push(url.href); return route.fulfill(stubImage); }
     state.unexpected.push(`${request.method()} ${url.href}`);
     return route.abort();
   };
   const configurePage = async page => {
-    const state = { errors: [], unexpected: [], stubbed: [] };
+    const state = { errors: [], unexpected: [] };
     page.on('console', message => { if (message.type() === 'error') state.errors.push(message.text()); });
     page.on('pageerror', error => state.errors.push(error.message));
     const superseded = trackSupersededAborts(page);

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CLARITY_URL, CLOUDINARY_IMAGE_STUB, GA_URL, classifyRequest, describeRequestFailure, formatRequestFailures } from './problem-browser-network.mjs';
+import { CLARITY_URL, GA_URL, classifyRequest, describeRequestFailure, formatRequestFailures } from './problem-browser-network.mjs';
 import { BLOCKMARK_STUB } from './blockmark-stub.mjs';
 
 const baseOrigin = 'http://127.0.0.1:4173';
@@ -23,7 +23,7 @@ test('same host on a different port, scheme or a localhost alias is blocked', ()
 
 test('every non-GET method is blocked even on the served origin or an allowed stub', () => {
   for (const method of ['POST', 'HEAD', 'PUT', 'DELETE', 'OPTIONS', 'PATCH', 'get', undefined]) {
-    for (const url of [`${baseOrigin}/`, 'https://res.cloudinary.com/logo.png', GA_URL]) {
+    for (const url of [`${baseOrigin}/`, GA_URL]) {
       const decision = classifyRequest({ method, url, baseOrigin, vendorStub });
       assert.equal(decision.action, 'abort', `${method} ${url}`);
       assert.match(decision.reason, /non-GET/, `${method} ${url}`);
@@ -31,14 +31,12 @@ test('every non-GET method is blocked even on the served origin or an allowed st
   }
 });
 
-test('Cloudinary HTTPS origin GET is fulfilled with the image stub, other schemes and hosts are not', () => {
-  const decision = classify('https://res.cloudinary.com/demo/image/upload/logo.png');
-  assert.equal(decision.action, 'fulfil');
-  assert.equal(decision.stub, CLOUDINARY_IMAGE_STUB);
-  assert.equal(classify('http://res.cloudinary.com/demo/logo.png').action, 'abort');
-  assert.equal(classify('https://res.cloudinary.com:8443/demo/logo.png').action, 'abort');
-  assert.equal(classify('https://cloudinary.com/demo/logo.png').action, 'abort');
-  assert.equal(classify('https://evil.res.cloudinary.com/demo/logo.png').action, 'abort');
+test('a former image host is no longer fulfilled: every external image origin is blocked', () => {
+  for (const url of ['https://res.cloudinary.com/demo/image/upload/logo.png', 'http://res.cloudinary.com/demo/logo.png', 'https://images.example.test/logo.png']) {
+    const decision = classify(url);
+    assert.equal(decision.action, 'abort', url);
+    assert.match(decision.reason, /not allowed/, url);
+  }
 });
 
 test('the two exact vendor URLs are fulfilled only when an explicit stub is provided', () => {

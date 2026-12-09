@@ -5,20 +5,17 @@
 //   - Local traffic continues only when the exact URL origin (scheme, host,
 //     port) equals the served base origin. A different port, https, or a
 //     localhost alias is an external origin and is blocked.
-//   - External GET traffic is fulfilled only for the Cloudinary HTTPS origin
-//     (image stub) and, when the caller supplies an explicit vendor stub, the
-//     two exact GA / Clarity script URLs. The Blockmark Cyber Essentials
+//   - External GET traffic is fulfilled only, when the caller supplies an
+//     explicit vendor stub, for the two exact GA / Clarity script URLs. The Blockmark Cyber Essentials
 //     badge frame (footer of every page) is fulfilled with a local stub.
 //     Everything else is blocked.
 // On a green run nothing is ever aborted: allowed calls are fulfilled and any
 // blocked request surfaces as a recorded request failure.
 import { BLOCKMARK_STUB, isBlockmarkBadge } from './blockmark-stub.mjs';
 
-export const CLOUDINARY_ORIGIN = 'https://res.cloudinary.com';
 export const GA_URL = 'https://www.googletagmanager.com/gtag/js?id=G-XB492EFNKW';
 export const CLARITY_URL = 'https://www.clarity.ms/tag/urhwe2bbi1';
 export const VENDOR_URLS = Object.freeze([GA_URL, CLARITY_URL]);
-export const CLOUDINARY_IMAGE_STUB = Object.freeze({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="72" />' });
 
 const parseUrl = value => { try { return new URL(value); } catch { return null; } };
 
@@ -35,7 +32,6 @@ export const classifyRequest = ({ method, url, baseOrigin, vendorStub = null }) 
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return { action: 'abort', reason: `scheme ${parsed.protocol} not allowed` };
   if (parsed.origin === baseOrigin) return { action: 'continue', reason: 'served origin' };
   if (isBlockmarkBadge(parsed)) return { action: 'fulfil', reason: 'blockmark badge stub', stub: BLOCKMARK_STUB };
-  if (parsed.origin === CLOUDINARY_ORIGIN) return { action: 'fulfil', reason: 'cloudinary image stub', stub: CLOUDINARY_IMAGE_STUB };
   if (vendorStub && VENDOR_URLS.includes(parsed.href)) return { action: 'fulfil', reason: 'vendor stub', stub: vendorStub };
   return { action: 'abort', reason: `external origin ${parsed.origin} not allowed` };
 };

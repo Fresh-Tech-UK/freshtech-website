@@ -5,7 +5,7 @@ import { extname, relative, resolve, sep } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { parse } from 'ultrahtml';
 import { PROBLEM_MARKER, inspectMarker } from './lib/problem-inventory.mjs';
-import { CLARITY_URL, CLOUDINARY_ORIGIN, GA_URL, classifyRequest, describeRequestFailure, formatRequestFailures } from './lib/problem-browser-network.mjs';
+import { CLARITY_URL, GA_URL, classifyRequest, describeRequestFailure, formatRequestFailures } from './lib/problem-browser-network.mjs';
 import { FIXTURE_CATEGORY_KEYS, FIXTURE_LOGO_COUNT, FIXTURE_REVIEW_COUNT, TESTIMONIALS_FIXTURE_ATTRIBUTE } from './lib/testimonial-fixture.mjs';
 import { CALL_NOW_LABEL, CONTACT_HREF, EMERGENCY_SLUG, HERO_CALL_LABEL, PHONE_HREF, PRICING_HREF, PRICING_LABEL } from '../src/lib/problem-display.mjs';
 import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
@@ -50,8 +50,8 @@ import { GOOGLE_REVIEWS_URL } from '../src/lib/testimonial-display.mjs';
 //     shift here means the alias is missing or wrong.
 // Owned read-only 127.0.0.1 server, explicit Chromium executable, sandbox on.
 // Network boundary (scripts/lib/problem-browser-network.mjs, unit-tested): GET
-// continues only on the exact served origin; Cloudinary and, under
-// consent-accept only, the two exact vendor URLs are stubbed; everything else
+// continues only on the exact served origin; under consent-accept only, the
+// two exact vendor URLs are stubbed; everything else
 // (any non-GET, any other origin including other 127.0.0.1 ports, https or
 // localhost) is aborted. Every failed request of any cause, policy aborts
 // included, is recorded per page and globally with method, URL, error text and
@@ -82,7 +82,6 @@ const FONT_DELAY_MS = 1000;
 const FONT_FALLBACK_SETTLE_MS = 150;
 const GEOMETRY_TOLERANCE_PX = 0.75;
 const isVendor = href => vendorHosts.has(new URL(href).hostname);
-const isCloudinary = href => new URL(href).origin === CLOUDINARY_ORIGIN;
 const NETWORK_SETTLE_TIMEOUT_MS = 10000;
 
 // 1. Discovery from the emitted HTML: marker-owned pages only, fixture-marked only.
@@ -214,7 +213,7 @@ try {
   const clean = (state, label) => {
     check(state.errors.length === 0, `${label}: browser errors ${state.errors.join('; ')}`);
     networkClean(state, label);
-    check(state.external.every(isCloudinary), `${label}: unexpected external requests ${state.external.join(', ')}`);
+    check(state.external.length === 0, `${label}: unexpected external requests ${state.external.join(', ')}`);
   };
   // Expected loads must finish before teardown, so a cancelled in-flight request
   // can neither masquerade as a real failure nor hide one; the wait itself is asserted.
@@ -521,8 +520,7 @@ try {
     const page = await context.newPage();
     const vendorStub = { status: 200, contentType: 'text/javascript', body: 'window.__vendorStub=(window.__vendorStub||0)+1;' };
     const state = await configurePage(page, { label: 'consent-accept', vendorStub });
-    // state.external legitimately carries the stubbed Cloudinary logo requests from
-    // the testimonials section, so vendor assertions count only vendorHosts. The
+    // Vendor assertions count only vendorHosts. The
     // helper fulfils only the two exact vendor URLs with this stub; any other
     // vendor request is aborted and therefore recorded as a failure below.
     const vendorRequests = () => state.external.filter(isVendor);
@@ -537,7 +535,7 @@ try {
     check(events.length === 1 && events[0][1] === 'service_view' && events[0][2]?.event_category === 'engagement' && events[0][2]?.event_label === `problem_${standard.slug}`, `consent-accept: gtag queue ${JSON.stringify(events)}`);
     const vendors = vendorRequests();
     check(vendors.length === 2 && vendors.includes(GA_URL) && vendors.includes(CLARITY_URL), `consent-accept: vendor requests ${vendors.join(', ')}`);
-    check(state.external.every(href => isCloudinary(href) || href === GA_URL || href === CLARITY_URL), `consent-accept: unexpected external requests ${state.external.filter(href => !isCloudinary(href) && href !== GA_URL && href !== CLARITY_URL).join(', ')}`);
+    check(state.external.every(href => href === GA_URL || href === CLARITY_URL), `consent-accept: unexpected external requests ${state.external.filter(href => href !== GA_URL && href !== CLARITY_URL).join(', ')}`);
     check(state.errors.length === 0, `consent-accept: browser errors ${state.errors.join('; ')}`);
     networkClean(state, 'consent-accept');
     sections.push('consent-accept');

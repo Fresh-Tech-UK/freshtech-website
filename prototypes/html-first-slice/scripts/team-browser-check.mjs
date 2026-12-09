@@ -17,7 +17,7 @@ import { classifyRequest, describeRequestFailure, formatRequestFailures } from '
 //   - JavaScript off: profile, cards and CTA visible, no overflow;
 //   - delayed fonts: H1 and main geometry must not move once fonts arrive.
 // Owned 127.0.0.1 server, sandboxed Chromium, the shared network policy
-// (served origin only; Cloudinary images stubbed; everything else aborted).
+// (served origin only; everything else aborted).
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;

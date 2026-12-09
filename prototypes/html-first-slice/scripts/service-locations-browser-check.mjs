@@ -23,7 +23,7 @@ import { BLOCKMARK_STUB, isBlockmarkBadge } from './lib/blockmark-stub.mjs';
 //   or after rejecting, and the notice hides on rejection;
 // - a JavaScript-off phone context: content, native FAQ, native menu, links.
 // Owned static server, explicit Chromium executable, sandbox on, and all
-// non-local requests blocked (Cloudinary stubbed) so no provider write can occur.
+// non-local requests blocked so no provider write can occur.
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
@@ -63,7 +63,6 @@ const representatives = [countyRepresentative, townRepresentative];
 const vendorHosts = new Set(['www.googletagmanager.com', 'www.google-analytics.com', 'analytics.google.com', 'www.clarity.ms', 'c.clarity.ms']);
 // Top frame only: init scripts also run in the sandboxed Cyber Essentials badge frame, which has no storage.
 const consentInit = () => window === window.top && localStorage.setItem('ft-cookie-consent-v1', JSON.stringify({ analytics: false, ts: Date.now() }));
-const stubImage = { status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="72" />' };
 const contrastSelectors = '.sl-breadcrumbs a, .sl-breadcrumbs [aria-current="page"], .sl-badge, .sl-hero-copy, .sl-primary-button, .sl-secondary-button, .sl-review-panel span, .sl-review-panel p, .sl-eyebrow, .sl-benefit-card h3, .sl-benefit-card p, .sl-rich p, .sl-rich li, .sl-rich a, .sl-local-label, .sl-local-context p:last-child, .sl-faq-list summary span, .sl-faq-answer p, .sl-related-links a, .sl-final-copy';
 
 let browser;
@@ -77,7 +76,6 @@ try {
     if (url.hostname === '127.0.0.1') return route.continue();
     if (isBlockmarkBadge(url)) return route.fulfill(BLOCKMARK_STUB);
     state?.external.push(url.hostname);
-    if (url.hostname === 'res.cloudinary.com') return route.fulfill(stubImage);
     return route.abort();
   };
   const configurePage = async page => {
@@ -168,7 +166,7 @@ try {
       check(await noOverflow(page), `${viewport.name}/${route.name}: overflow`);
       check(state.errors.length === 0, `${viewport.name}/${route.name}: browser errors ${state.errors.join('; ')}`);
     }
-    check(state.external.every(host => host === 'res.cloudinary.com'), `${viewport.name}: unexpected external hosts ${state.external.join(',')}`);
+    check(state.external.length === 0, `${viewport.name}: unexpected external hosts ${state.external.join(',')}`);
     await context.close();
   }
 

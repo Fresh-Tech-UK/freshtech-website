@@ -5,7 +5,6 @@ import { assertArray, assertExactKeys, assertPlainObject, assertString, parseSou
 // of the record shape but only imgUnmasked is shown). Source order preserved.
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const FIELDS = ['name', 'shortName', 'slug', 'role', 'power', 'bio', 'extendedBio', 'expertise', 'imgMasked', 'imgUnmasked', 'linkedin'];
-const CLOUDINARY_IMAGE = /^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/image\/upload\/[^\s"'<>]+$/;
 // Self-hosted portraits live in public/images/team as a 512px square PNG; the
 // unmasked one also has -256.webp and -512.webp siblings for the page.
 export const LOCAL_TEAM_IMAGE = /^\/images\/team\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
@@ -27,7 +26,7 @@ export function readTeamMembers(fileName, source) {
     if (typeof entry.linkedin !== 'string' || (entry.linkedin !== '' && !LINKEDIN.test(entry.linkedin))) throw new Error(`${label}.linkedin must be empty or a LinkedIn profile URL`);
     member.linkedin = entry.linkedin;
     if (!SLUG_PATTERN.test(member.slug)) throw new Error(`${label}.slug is not a safe route segment`);
-    for (const field of ['imgMasked', 'imgUnmasked']) if (!CLOUDINARY_IMAGE.test(member[field]) && !LOCAL_TEAM_IMAGE.test(member[field])) throw new Error(`${label}.${field} must be a /images/team PNG path or an HTTPS Cloudinary image URL`);
+    for (const field of ['imgMasked', 'imgUnmasked']) if (!LOCAL_TEAM_IMAGE.test(member[field])) throw new Error(`${label}.${field} must be a /images/team PNG path`);
     if (slugs.has(member.slug)) throw new Error(`Duplicate team slug ${member.slug}`);
     if (shortNames.has(member.shortName)) throw new Error(`Duplicate team shortName ${member.shortName}`);
     slugs.add(member.slug);

@@ -49,7 +49,6 @@ async function open({ route = '/', width = 390, height = 900, javaScriptEnabled 
     if (url.origin === origin && request.method() === 'GET') return interception.continue();
     // The reviewed Cyber Essentials badge frame (CyberEssentialsBadge.astro); stubbed, never fetched.
     if (isBlockmarkBadge(url)) return interception.fulfill(BLOCKMARK_STUB);
-    if (url.hostname === 'res.cloudinary.com') return interception.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" />' });
     errors.push(`Unexpected request: ${url.origin}${url.pathname}`); return interception.abort();
   });
   await page.goto(origin + route, { waitUntil: 'load' }); await settle(page);
