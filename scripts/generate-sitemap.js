@@ -62,7 +62,6 @@ const staticRoutes = [
   { path: '/technology', priority: '0.7', changefreq: 'monthly' },
   { path: '/microsoft-business-premium', priority: '0.8', changefreq: 'monthly' },
   { path: '/cloud-backup-necessity', priority: '0.8', changefreq: 'monthly' },
-  { path: '/foundation-monitoring', priority: '0.7', changefreq: 'monthly' },
   { path: '/compare', priority: '0.9', changefreq: 'monthly' },
   { path: '/co-managed-it', priority: '0.8', changefreq: 'monthly' },
   { path: '/technology-stack', priority: '0.7', changefreq: 'monthly' },

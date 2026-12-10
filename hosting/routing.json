@@ -22,6 +22,8 @@
     {"from": "/contact-us", "to": "/contact"},
     {"from": "/feed", "to": "/blog"},
     {"from": "/rss", "to": "/blog"},
+    {"from": "/foundation-monitoring", "to": "/pricing"},
+    {"from": "/foundation-monitoring/", "to": "/pricing"},
     {"from": "/terms", "to": "/terms-conditions"},
     {"from": "/terms/", "to": "/terms-conditions"},
     {"from": "/the7_team/sam-james", "to": "/team/sam-james"},

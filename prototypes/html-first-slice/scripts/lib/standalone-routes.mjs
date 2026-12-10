@@ -10,7 +10,6 @@ export const STANDALONE_ROUTES = Object.freeze([
   { route: '/glossary', name: 'glossary', source: 'pages/GlossaryPage.tsx' },
   { route: '/service-standards', name: 'service-standards', source: 'pages-v2/ServiceStandardsPageV2.tsx' },
   { route: '/co-managed-it', name: 'co-managed-it', source: 'pages-v2/CoManagedITPageV2.tsx' },
-  { route: '/foundation-monitoring', name: 'foundation-monitoring', source: 'pages-v2/FoundationMonitoringPageV2.tsx' },
   // /careers left this list on 16 October 2026: it now carries the recruitment
   // advert (src/lib/recruitment.mjs) rather than a port of CareersPageV2.tsx,
   // so there is no React baseline to compare. The emitted-HTML quality gate and
