@@ -576,15 +576,6 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       ['Last reviewed May 2026 · Sam James', 'Last reviewed December 2026 · Sam James'],
     ],
   },
-  // December 2026: there are no tiers to sit outside of or upgrade between.
-  '/foundation-monitoring': {
-    links: list => list.map(([href, text]) => (href === '/pricing' && text === 'Standard, Plus or Premium' ? [href, 'our Support & Security plan'] : [href, text])),
-    text: [
-      ['Off-tier · Foundation Monitoring', 'Monitoring only · Foundation Monitoring'],
-      ['For that, you want Standard, Plus or Premium.', 'For that, you want our Support & Security plan.'],
-      ['eventually upgrade to Standard once', 'eventually move to the full plan once'],
-    ],
-  },
   '/why-trust-us': {
     text: [
       ['Loading… Avg resolution Last 30 days Reviews', 'Reviews'],
