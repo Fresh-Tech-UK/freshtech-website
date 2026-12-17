@@ -32,7 +32,8 @@ const ROUTES = ['/', '/pricing/', '/blog/', '/about/'];
 const VIEWPORTS = [{ width: 320, height: 640 }, { width: 390, height: 844 }, { width: 1366, height: 850 }];
 const IN_SEASON = '2026-12-15T10:00:00';
 const OUT_OF_SEASON = '2027-02-10T10:00:00';
-const DECORATIONS = '.festive-lights, .festive-snow, .festive-toggle, style[data-festive]';
+const DECORATIONS = '.festive-lights, .festive-snow, .festive-toggle, .festive-greeting, style[data-festive]';
+const GREETING = 'Merry Christmas and a happy New Year from all of us at Fresh Tech.';
 
 let browser;
 let checks = 0;
@@ -123,6 +124,11 @@ try {
       check(await page.locator('.festive-snow i').count() >= 10, `${label}: too few snowflakes`);
       check(await page.locator('.festive-snow i').first().evaluate(el => getComputedStyle(el).animationName === 'festive-fall'), `${label}: snow is not animated`);
 
+      const greeting = page.locator('.site-footer .festive-greeting');
+      check(await greeting.count() === 1 && await greeting.textContent() === GREETING, `${label}: footer greeting missing or reworded`);
+      check(await greeting.getAttribute('aria-hidden') === null, `${label}: footer greeting hidden from assistive technology`);
+      check(await greeting.evaluate(el => { const box = el.getBoundingClientRect(); return box.width > 0 && box.left >= 0 && box.right <= window.innerWidth; }), `${label}: footer greeting does not fit the screen`);
+
       const toggle = page.locator('.festive-toggle');
       check(await toggle.count() === 1 && await toggle.isVisible(), `${label}: pause button missing`);
       check(await toggle.getAttribute('aria-label') === 'Pause the snow and lights', `${label}: pause button has the wrong name`);
@@ -198,7 +204,7 @@ try {
     const { context, page } = await open({ time: IN_SEASON });
     await visit(page, '/', true);
     await page.emulateMedia({ media: 'print' });
-    for (const selector of ['.festive-lights', '.festive-snow', '.festive-toggle']) check(!(await page.locator(selector).isVisible()), `print: ${selector} shown`);
+    for (const selector of ['.festive-lights', '.festive-snow', '.festive-toggle', '.festive-greeting']) check(!(await page.locator(selector).isVisible()), `print: ${selector} shown`);
     await context.close();
     const plain = await open({ time: IN_SEASON, javaScriptEnabled: false });
     await plain.page.goto(origin + '/', { waitUntil: 'load' });

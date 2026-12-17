@@ -39,6 +39,9 @@
 .festive .nav-cta::before, .festive .site-footer::before { content: ''; position: absolute; top: -7px; right: -3px; left: -3px; height: 18px; background: url('../assets/festive/snow-cap.svg') repeat-x; pointer-events: none; }
 .festive .site-footer::before { top: -6px; right: 0; left: 0; z-index: 1; }
 
+/* Footer greeting: a full-width first row of the footer grid. */
+.festive-greeting { grid-column: 1 / -1; margin: 0; color: var(--yellow); font-size: 17px; font-weight: 800; line-height: 1.4; }
+
 @media (min-width: 1024px) {
   .festive-toggle { right: 20px; }
   .festive .brand::before { top: -10px; left: 4px; width: 32px; height: 27px; }
@@ -50,5 +53,5 @@
 }
 
 @media print, (forced-colors: active) {
-  .festive-lights, .festive-snow, .festive-toggle, .festive .brand::before, .festive .nav-cta::before, .festive .site-footer::before { display: none; }
+  .festive-lights, .festive-snow, .festive-toggle, .festive-greeting, .festive .brand::before, .festive .nav-cta::before, .festive .site-footer::before { display: none; }
 }
