@@ -1,4 +1,6 @@
 ---
+import { teamMembers } from '../generated/team-data.mjs';
+import { portraitSources } from '../lib/team-display.mjs';
 import InlineMarkdown from './InlineMarkdown.astro';
 
 interface Feature { title: string; desc: string }
@@ -9,6 +11,7 @@ interface Location {
 }
 interface Props { location: Location }
 const { location } = Astro.props;
+const localEngineer = location.slug === 'hereford' ? teamMembers.find(member => member.slug === 'sean-harris') : undefined;
 ---
 
 <main id="main-content" class="location-page" data-location-page={location.slug} tabindex="-1">
@@ -41,6 +44,7 @@ const { location } = Astro.props;
       <div class="location-copy-container">
         <p class="location-eyebrow">About us locally</p>
         {location.introTitle && <h2>{location.introTitle}</h2>}
+        {localEngineer && <img src={portraitSources(localEngineer.imgUnmasked).src} alt={localEngineer.name} width="96" height="96" loading="lazy" style="border-radius:50%; margin:0 16px 8px 0; float:left" />}
         <p><InlineMarkdown text={location.introText} /></p>
       </div>
     </section>

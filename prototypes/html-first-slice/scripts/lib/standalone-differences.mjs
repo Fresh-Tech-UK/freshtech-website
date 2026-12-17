@@ -1,3 +1,5 @@
+import { teamMembers } from '../../src/generated/team-data.mjs';
+
 // Documented, deliberate differences between a native standalone page and its
 // production React baseline. Keep each entry minimal and explain why. Text pairs
 // are [baseline substring, native replacement] applied once to the baseline's
@@ -491,12 +493,14 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       ["We're certified Cyber Essentials + MS Partner.", "We're certified Cyber Essentials Plus and Microsoft Partner."],
       ['now a core part of what we offer. 2026 Twelve years in', 'now a core part of what we offer. 2026 Cyber Essentials Plus Passed the independent technical audit, so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in'],
       ['🛡️ Cyber Essentials Certified NCSC-approved scheme', '🛡️ Cyber Essentials Plus Certified UK government-backed scheme, independently audited'],
-      ['Sam James Founder & Director Uptime Avenger Matthew Morgan',
-        "Sam James Founder & Director Uptime Avenger Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee. Matthew Morgan"],
-      ['Matthew Morgan Senior Engineer Network Whisperer The origin',
-        "Matthew Morgan Senior Engineer Network Whisperer Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you've finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel. Sean Harris Senior Engineer Glitch Hunter Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym. A few more technicians Roxy and Teddy, Sam's sidekicks Roxy Head of Morale A gentle Labrador with a superpower for spotting when Sam could do with a screen break and a walk. Teddy Junior Lab Technician Our youngest recruit takes a paws-on approach to IT support. He's already mastered sit and stay. Fetching a support ticket is still a work in progress. The origin"],
+      // The About cards and links now use the validated team inventory, as do the individual profiles.
+      ['Sam James Founder & Director Uptime Avenger Matthew Morgan Senior Engineer Network Whisperer The origin',
+        teamMembers.map(member => [member.name, member.role, member.power, member.bio].join(' ')).join(' ') +
+        " A few more technicians Roxy and Teddy, Sam's sidekicks Roxy Head of Morale A gentle Labrador with a superpower for spotting when Sam could do with a screen break and a walk. Teddy Junior Lab Technician Our youngest recruit takes a paws-on approach to IT support. He's already mastered sit and stay. Fetching a support ticket is still a work in progress. The origin"],
+      ['Hover a card to reveal the real people behind the IT.', 'Meet the real people behind the IT. Select a name to read their profile.'],
+      ['The Fresh Tech Team Ludlow, SY8', 'Meet Sam, Matt & Sean Ludlow · Leominster · Hereford'],
       // Sean Harris joined on 8 December 2026: a third team card and a timeline entry.
-      ['so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in', 'so our own security is tested by an outsider, not just self-declared. 2026 Sean joins the team Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience to the helpdesk. 2026 Twelve years in'],
+      ['so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in', 'so our own security is tested by an outsider, not just self-declared. 2026 Sean joins the team Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience and a base in Hereford. 2026 Twelve years in'],
       // December 2026: engineers now in Ludlow, Leominster and Hereford, so the
       // page leads with both counties rather than Ludlow alone. Sam owns and
       // runs the business; the team has a say in how it works.
@@ -512,28 +516,17 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
     ],
     // Sam's dogs, Roxy and Teddy, have a small block under the team cards.
     headings: headings => headings.flatMap(h => (h[0] === 2 && h[1] === 'How we got here' ? [[3, 'A few more technicians'], h] : [h])),
-    // December 2026: team card portraits are self-hosted in public/images/team
-    // (new suits), and Sean's pair follows Matthew's.
+    // Replace the two-person archive photo and derive current portraits and links from the team inventory.
+    links: links => [links[0], ...teamMembers.map(member => [`/team/${member.slug}`, member.name]), ...links.slice(1)],
     images: images => {
-      const card = (stem, alt) => [`/images/team/${stem}-20261208-card-330.webp`, alt];
-      const swaps = {
-        'sam-superhero-masked.png': 'sam-james-masked', 'sam-superhero-unmasked.png': 'sam-james-unmasked',
-        'matt-superhero-masked.png': 'matt-morgan-masked', 'matt-superhero-unmasked.png': 'matt-morgan-unmasked',
-      };
-      let swapped = 0;
-      const out = images.flatMap(([src, alt]) => {
-        // The hero photo is the homepage's self-hosted team photo (public/images/home-team-*).
-        if (src.includes('team-photo-1.jpg')) return [['/images/home-team-v1778511802-900.jpg', alt]];
-        const key = Object.keys(swaps).find(name => src.includes(name));
-        if (!key) return [[src, alt]];
-        swapped += 1;
-        const entry = card(swaps[key], alt);
-        return key === 'matt-superhero-unmasked.png' ? [entry, card('sean-harris-masked', 'Sean Harris, masked'), card('sean-harris-unmasked', 'Sean Harris'),
-          // Sam's dogs, Roxy and Teddy, follow the team cards.
-          ['/images/team/roxy-teddy-20261208-360.webp', 'Roxy, a golden Labrador, and Teddy, a black Labrador puppy, wearing blue capes']] : [entry];
-      });
-      if (swapped !== 4) throw new Error(`/about difference: expected 4 baseline team portraits, found ${swapped}`);
-      return out;
+      const hero = images.find(([src]) => src.includes('team-photo-1.jpg'));
+      if (!hero) throw new Error('/about difference: baseline hero photo missing');
+      const card = (url, alt) => [url.replace(/\.png$/, '-card-330.webp'), alt];
+      return [
+        ['/images/home-team-20261217-900.webp', 'Sam James, Matthew Morgan and Sean Harris from Fresh Tech'],
+        ...teamMembers.flatMap(member => [card(member.imgMasked, `${member.name}, masked`), card(member.imgUnmasked, member.name)]),
+        ['/images/team/roxy-teddy-20261208-360.webp', 'Roxy, a golden Labrador, and Teddy, a black Labrador puppy, wearing blue capes'],
+      ];
     },
   },
   // WhyTrustUsPageV2.tsx shows three live helpdesk figures (response, call

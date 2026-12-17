@@ -21,12 +21,13 @@ export function personSchema(member) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${teamCanonical(member.slug)}#person`,
     name: member.name,
     jobTitle: member.role,
     description: member.extendedBio,
     image: teamImage(member),
     url: teamCanonical(member.slug),
-    worksFor: { '@type': 'Organization', name: 'Fresh Tech IT Support', url: baseUrl },
+    worksFor: { '@type': 'Organization', '@id': `${baseUrl}/#organization`, name: 'Fresh Tech IT Support', url: baseUrl },
     knowsAbout: member.expertise,
     ...(member.linkedin && { sameAs: [member.linkedin] }),
   };

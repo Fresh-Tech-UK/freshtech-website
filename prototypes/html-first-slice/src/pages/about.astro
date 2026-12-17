@@ -6,6 +6,8 @@
 // visual difference from production (bio was hover-only there) rather than a
 // content one, so no text is added or removed and no diff entry is needed.
 import StandaloneShell from '../layouts/StandaloneShell.astro';
+import { teamMembers as team } from '../generated/team-data.mjs';
+import { heroImage } from '../lib/homepage-data.mjs';
 
 const seo = {
   path: '/about',
@@ -27,7 +29,7 @@ const timeline = [
   { year: '2020', title: 'Remote-first pivot', desc: 'Within two weeks of the first lockdown, every client was securely working from home. Not one lost a working day.' },
   { year: '2022', title: 'Cyber Essentials certified', desc: 'Became certified practitioners and started helping clients achieve the accreditation, now a core part of what we offer.' },
   { year: '2026', title: 'Cyber Essentials Plus', desc: 'Passed the independent technical audit, so our own security is tested by an outsider, not just self-declared.' },
-  { year: '2026', title: 'Sean joins the team', desc: 'Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience to the helpdesk.' },
+  { year: '2026', title: 'Sean joins the team', desc: 'Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience and a base in Hereford.' },
   { year: '2026', title: 'Twelve years in', desc: "Still locally owned, now with engineers in Ludlow, Leominster and Hereford, and still answering the phone ourselves. We're proud of that." },
 ];
 
@@ -38,29 +40,11 @@ const badges = [
   { emoji: '📅', label: 'Since November 2014', sub: '12 years serving Shropshire' },
 ];
 
-// Self-hosted card portraits (public/images/team): 330px for the 300px card, 660px for sharp screens.
-const cardImage = stem => ({ src: `/images/team/${stem}-card-330.webp`, srcset: `/images/team/${stem}-card-330.webp 330w, /images/team/${stem}-card-660.webp 660w` });
-
-const team = [
-  {
-    name: 'Sam James', role: 'Founder & Director', power: 'Uptime Avenger',
-    masked: cardImage('sam-james-masked-20261208'),
-    unmasked: cardImage('sam-james-unmasked-20261208'),
-    bio: "Started Fresh Tech in 2014 after watching local businesses get burned by national IT firms who didn't know Shropshire and didn't care to. Built the kind of support he'd have wanted to hire. Fixes servers. Makes excellent coffee.",
-  },
-  {
-    name: 'Matthew Morgan', role: 'Senior Engineer', power: 'Network Whisperer',
-    masked: cardImage('matt-morgan-masked-20261208'),
-    unmasked: cardImage('matt-morgan-unmasked-20261208'),
-    bio: 'Deep network and infrastructure knowledge, fast on-site across the region. Probably diagnosed your problem before you\'ve finished explaining it. Specialises in M365, connectivity, and anything that involves a patch panel.',
-  },
-  {
-    name: 'Sean Harris', role: 'Senior Engineer', power: 'Glitch Hunter',
-    masked: cardImage('sean-harris-masked-20261208'),
-    unmasked: cardImage('sean-harris-unmasked-20261208'),
-    bio: 'Interested in IT all his life and working in it since 2013. Looks after day-to-day support and Microsoft 365, and enjoys a stubborn problem. Gamer, with the occasional trip to the gym.',
-  },
-];
+// Use the same authored team records and portrait masters as the individual profiles.
+const cardImage = url => {
+  const stem = url.replace(/\.png$/, '');
+  return { src: `${stem}-card-330.webp`, srcset: `${stem}-card-330.webp 330w, ${stem}-card-660.webp 660w` };
+};
 
 // Sam's dogs. Self-hosted cut-out (public/images/team), shown at up to 340px wide.
 const sidekicks = [
@@ -80,10 +64,10 @@ const sidekicks = [
       </div>
       <div class="sa-photo-wrap">
         <div class="sa-photo-card">
-          <img src="/images/home-team-v1778511802-900.jpg" srcset="/images/home-team-v1778511802-480.webp 480w, /images/home-team-v1778511802-640.webp 640w, /images/home-team-v1778511802-720.webp 720w, /images/home-team-v1778511802-900.jpg 900w, /images/home-team-v1778511802-1280.webp 1280w" sizes="(min-width: 768px) min(calc(50vw - 60px), 560px), calc(100vw - 68px)" alt="Sam James and Matthew Morgan, Fresh Tech engineers, Ludlow" width="900" height="600" fetchpriority="high" />
-          <div class="sa-photo-caption">The Fresh Tech Team</div>
+          <img {...heroImage} sizes="(min-width: 768px) min(calc(50vw - 60px), 560px), calc(100vw - 68px)" alt="Sam James, Matthew Morgan and Sean Harris from Fresh Tech" width="900" height="675" fetchpriority="high" />
+          <div class="sa-photo-caption">Meet Sam, Matt &amp; Sean</div>
         </div>
-        <span class="sa-photo-tag">Ludlow, SY8</span>
+        <div class="sa-photo-towns">Ludlow · Leominster · Hereford</div>
       </div>
     </div>
   </section>
@@ -112,15 +96,15 @@ const sidekicks = [
     <div class="sa-wrap">
       <p class="sa-eyebrow">The team</p>
       <h2 class="sa-h2" style="margin-bottom: 12px">Behind the mask</h2>
-      <p class="sa-sub2" style="margin-bottom: 40px">Hover a card to reveal the real people behind the IT. We're engineers first, but we enjoy a good pun.</p>
+      <p class="sa-sub2" style="margin-bottom: 40px">Meet the real people behind the IT. Select a name to read their profile. We're engineers first, but we enjoy a good pun.</p>
       <div class="sa-team-row">
         {team.map(t => (
           <div class="sa-team-card">
-            <img class="sa-team-photo sa-team-photo-masked" src={t.masked.src} srcset={t.masked.srcset} sizes="300px" alt={`${t.name}, masked`} width="330" height="440" loading="lazy" decoding="async" />
-            <img class="sa-team-photo sa-team-photo-unmasked" src={t.unmasked.src} srcset={t.unmasked.srcset} sizes="300px" alt={t.name} width="330" height="440" loading="lazy" decoding="async" />
+            <img class="sa-team-photo sa-team-photo-masked" src={cardImage(t.imgMasked).src} srcset={cardImage(t.imgMasked).srcset} sizes="300px" alt={`${t.name}, masked`} width="330" height="440" loading="lazy" decoding="async" />
+            <img class="sa-team-photo sa-team-photo-unmasked" src={cardImage(t.imgUnmasked).src} srcset={cardImage(t.imgUnmasked).srcset} sizes="300px" alt={t.name} width="330" height="440" loading="lazy" decoding="async" />
             <div class="sa-team-info">
               <div class="sa-team-top">
-                <div><div class="sa-team-name">{t.name}</div><div class="sa-team-role">{t.role}</div></div>
+                <div><a class="sa-team-name" href={`/team/${t.slug}`}>{t.name}</a><div class="sa-team-role">{t.role}</div></div>
                 <div class="sa-team-power">{t.power}</div>
               </div>
               <div class="sa-team-bio">{t.bio}</div>
@@ -210,8 +194,8 @@ const sidekicks = [
   .sa-photo-wrap { position: relative; }
   .sa-photo-card { position: relative; background: var(--white); padding: 12px 12px 52px; border: 2px solid var(--paper); }
   .sa-photo-card img { width: 100%; height: auto; display: block; }
-  .sa-photo-caption { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font: 400 17px 'SA Bungee', sans-serif; color: var(--ink); }
-  .sa-photo-tag { position: absolute; bottom: -14px; right: -10px; background: var(--accent); color: var(--ink); border: 3px solid var(--ink); padding: 8px 16px; font: 400 12px 'SA Bungee', sans-serif; transform: rotate(6deg); }
+  .sa-photo-caption { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font: 400 13px 'SA Bungee', sans-serif; color: var(--ink); }
+  .sa-photo-towns { background: var(--ink); color: var(--paper); text-align: center; padding: 10px; font-weight: 700; font-size: 14px; }
   .sa-values { background: var(--primary-dark); }
   .sa-values-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 768px) { .sa-values-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -219,7 +203,7 @@ const sidekicks = [
   .sa-value:nth-child(2n) { border-right: none; }
   @media (min-width: 768px) { .sa-value { border-right: 1px solid rgba(255,255,255,0.15); } .sa-value:last-child { border-right: none; } .sa-value:nth-child(2n) { border-right: 1px solid rgba(255,255,255,0.15); } .sa-value:nth-child(4) { border-right: none; } }
   .sa-value-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #d9dee2; font-weight: 700; margin-bottom: 4px; }
-  .sa-value-stat { font: 400 17px 'SA Bungee', sans-serif; color: var(--white); }
+  .sa-value-stat { font: 400 13px 'SA Bungee', sans-serif; color: var(--white); }
   .sa-h2 { color: var(--ink); font: 400 32px/1.1 'SA Bungee', 'SA Archivo', system-ui, sans-serif; margin: 0 0 12px; }
   .sa-mission { display: grid; grid-template-columns: 1fr; gap: 28px; }
   @media (min-width: 768px) { .sa-mission { grid-template-columns: 1fr 2fr; gap: 64px; } }
@@ -231,12 +215,13 @@ const sidekicks = [
   @media (max-width: 767px) { .sa-team-row { justify-content: center; } .sa-sidekicks-photo { margin: 0 auto; } }
   .sa-team-card { position: relative; width: 300px; height: 440px; border: 2px solid var(--ink); overflow: hidden; box-shadow: 3px 3px 0 0 var(--ink); background: var(--primary); }
   .sa-team-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: opacity 300ms; }
-  .sa-team-photo-unmasked { opacity: 0; }
-  .sa-team-card:hover .sa-team-photo-masked, .sa-team-card:focus-within .sa-team-photo-masked { opacity: 0; }
-  .sa-team-card:hover .sa-team-photo-unmasked, .sa-team-card:focus-within .sa-team-photo-unmasked { opacity: 1; }
+  .sa-team-photo-masked { opacity: 0; }
+  .sa-team-card:hover .sa-team-photo-unmasked, .sa-team-card:focus-within .sa-team-photo-unmasked { opacity: 0; }
+  .sa-team-card:hover .sa-team-photo-masked, .sa-team-card:focus-within .sa-team-photo-masked { opacity: 1; }
   .sa-team-info { position: absolute; bottom: 0; left: 0; right: 0; z-index: 5; background: linear-gradient(to top, var(--ink) 0%, rgba(15,25,35,0.95) 55%, transparent 100%); padding: 24px 20px 20px; }
   .sa-team-top { display: flex; justify-content: space-between; gap: 10px; }
-  .sa-team-name { font: 400 20px 'SA Bungee', sans-serif; color: var(--paper); }
+  .sa-team-name { font: 400 20px 'SA Bungee', sans-serif; color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+  .sa-team-name:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
   .sa-team-role { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; margin-top: 4px; }
   .sa-team-power { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); padding: 4px 9px; font: 400 10px 'SA Bungee', sans-serif; height: fit-content; }
   .sa-team-bio { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.6; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; }

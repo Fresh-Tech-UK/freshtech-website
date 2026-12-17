@@ -1,5 +1,5 @@
 // Locally served, 4:3 WebP variants of the December 2026 composite team portrait.
-// The earlier two-person photo remains available for the About page.
+// Shared by the homepage and About page.
 export const heroImage = {
   src: '/images/home-team-20261217-900.webp',
   srcset: '/images/home-team-20261217-480.webp 480w, /images/home-team-20261217-640.webp 640w, /images/home-team-20261217-720.webp 720w, /images/home-team-20261217-900.webp 900w, /images/home-team-20261217-1280.webp 1280w',

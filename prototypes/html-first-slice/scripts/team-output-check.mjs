@@ -157,8 +157,8 @@ for (const member of members) {
   const schemaScript = only(byName(document, 'script').filter(script => attr(script, 'type') === 'application/ld+json'), `${route}: JSON-LD missing`);
   const expectedSchemas = [
     {
-      '@context': 'https://schema.org', '@type': 'Person', name: member.name, jobTitle: member.role, description: member.extendedBio, image: absoluteImage(member.imgUnmasked), url: canonical,
-      worksFor: { '@type': 'Organization', name: 'Fresh Tech IT Support', url: BASE_URL }, knowsAbout: member.expertise,
+      '@context': 'https://schema.org', '@type': 'Person', '@id': `${canonical}#person`, name: member.name, jobTitle: member.role, description: member.extendedBio, image: absoluteImage(member.imgUnmasked), url: canonical,
+      worksFor: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Fresh Tech IT Support', url: BASE_URL }, knowsAbout: member.expertise,
       ...(member.linkedin && { sameAs: [member.linkedin] }),
     },
     organization,
