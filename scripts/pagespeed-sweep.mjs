@@ -11,13 +11,14 @@ import { resolve } from 'node:path';
 
 const repoRoot = resolve(import.meta.dirname, '..');
 const keyFile = process.env.PAGESPEED_API_KEY_FILE || resolve(homedir(), '.secrets', 'pagespeed-api-key.txt');
-const key = (await readFile(keyFile, 'utf8')).trim();
-if (!/^[A-Za-z0-9_-]{20,}$/.test(key)) throw new Error(`No usable API key in ${keyFile}`);
+const monitor = process.argv.includes('--monitor');
+const key = monitor ? (process.env.PAGESPEED_API_KEY || '').trim() : (await readFile(keyFile, 'utf8')).trim();
+if ((!monitor || key) && !/^[A-Za-z0-9_-]{20,}$/.test(key)) throw new Error(`No usable API key in ${keyFile}`);
 
 const arg = name => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : undefined; };
 const concurrency = Number(arg('--concurrency') ?? 4);
 const site = 'https://fresh-tech.uk';
-const sitemap = await (await fetch(`${site}/sitemap.xml`)).text();
+const sitemap = arg('--only') ? '' : await (await fetch(`${site}/sitemap.xml`)).text();
 let urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
 const only = arg('--only');
 if (only) urls = only.split(',').map(path => `${site}${path === '/' ? '/' : path}`);
@@ -26,7 +27,8 @@ const jobs = urls.flatMap(url => ['mobile', 'desktop'].map(strategy => ({ url, s
 
 const delay = ms => new Promise(done => setTimeout(done, ms));
 async function run({ url, strategy }) {
-  const query = new URLSearchParams({ url, strategy, key });
+  const query = new URLSearchParams({ url, strategy });
+  if (key) query.set('key', key);
   for (const category of CATEGORIES) query.append('category', category);
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
@@ -34,6 +36,7 @@ async function run({ url, strategy }) {
       const body = await response.json();
       if (!response.ok) throw new Error(`HTTP ${response.status}: ${body?.error?.message ?? 'error'}`);
       const lh = body.lighthouseResult;
+      if (!lh || lh.runtimeError || CATEGORIES.some(id => !Number.isFinite(lh.categories?.[id]?.score))) throw new Error('Incomplete measurement');
       const audit = id => lh.audits[id]?.numericValue;
       return {
         url, strategy,
@@ -44,6 +47,7 @@ async function run({ url, strategy }) {
       };
     } catch (error) {
       // Error text never includes the request URL, so the key cannot leak into logs.
+      if (monitor && (attempt === 2 || /^HTTP 4/.test(error.message))) return { url, strategy, error: 'PageSpeed unavailable or incomplete' };
       if (attempt === 4) return { url, strategy, error: String(error.message).replaceAll(key, '[key]') };
       await delay(5000 * attempt);
     }
@@ -55,7 +59,13 @@ let next = 0;
 await Promise.all(Array.from({ length: concurrency }, async () => {
   while (next < jobs.length) {
     const job = jobs[next++];
-    const result = await run(job);
+    let result = await run(job);
+    if (monitor && result.scores && Object.values(result.scores).some(score => score < 100)) {
+      const samples = [result, await run(job), await run(job)];
+      const failed = samples.find(sample => sample.error);
+      const scores = failed ? null : Object.fromEntries(CATEGORIES.map(id => [id, samples.map(sample => sample.scores[id]).sort((a,b) => a-b)[1]]));
+      result = { ...(failed || result), scores, samples };
+    }
     results.push(result);
     const s = result.scores;
     process.stdout.write(`${results.length}/${jobs.length} ${job.strategy.padEnd(7)} ${s ? CATEGORIES.map(c => s[c]).join('/') : 'ERROR'} ${job.url.replace(site, '') || '/'}\n`);
@@ -81,3 +91,5 @@ const lines = [
 ];
 await writeFile(resolve(outDir, `${stamp}.md`), `${lines.join('\n')}\n`);
 console.log(`\n${lines.slice(2, 3).join('')}\nReport: ${resolve(outDir, `${stamp}.md`)}`);
+
+if (monitor && (!jobs.length || results.length !== jobs.length || errors.length || below.length)) process.exitCode = 1;
