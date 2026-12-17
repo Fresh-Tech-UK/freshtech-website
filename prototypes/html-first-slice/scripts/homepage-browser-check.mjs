@@ -130,8 +130,8 @@ try {
     // rejects with EncodingError on an image that has not loaded, rather than
     // waiting for it, so bring it into view and let it finish first.
     const photoImage = page.locator('.home-photo-panel img');
-    check((await photoImage.getAttribute('alt')) === 'Composite portrait of Sam James, Matthew Morgan and Sean Harris, the Fresh Tech team', `${viewport.name}: team photo alt names all three team members`);
-    check((await page.locator('.home-photo-panel').textContent()).includes('Sam, Matt & Sean'), `${viewport.name}: team caption names all three team members`);
+    check((await photoImage.getAttribute('alt')) === 'Sam James, Matthew Morgan and Sean Harris from Fresh Tech', `${viewport.name}: team photo alt names all three team members`);
+    check((await page.locator('.home-photo-panel').textContent()).includes('Meet Sam, Matt & Sean'), `${viewport.name}: team caption names all three team members`);
     await photoImage.scrollIntoViewIfNeeded();
     await photoImage.evaluate(image => image.complete || new Promise((loaded, failed) => {
       image.addEventListener('load', loaded, { once: true });

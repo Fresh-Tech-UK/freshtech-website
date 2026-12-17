@@ -498,7 +498,7 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
         teamMembers.map(member => [member.name, member.role, member.power, member.bio].join(' ')).join(' ') +
         " A few more technicians Roxy and Teddy, Sam's sidekicks Roxy Head of Morale A gentle Labrador with a superpower for spotting when Sam could do with a screen break and a walk. Teddy Junior Lab Technician Our youngest recruit takes a paws-on approach to IT support. He's already mastered sit and stay. Fetching a support ticket is still a work in progress. The origin"],
       ['Hover a card to reveal the real people behind the IT.', 'Meet the real people behind the IT. Select a name to read their profile.'],
-      ['The Fresh Tech Team Ludlow, SY8', 'Team portrait (composite) Ludlow HQ'],
+      ['The Fresh Tech Team Ludlow, SY8', 'Meet Sam, Matt & Sean Ludlow · Leominster · Hereford'],
       // Sean Harris joined on 8 December 2026: a third team card and a timeline entry.
       ['so our own security is tested by an outsider, not just self-declared. 2026 Twelve years in', 'so our own security is tested by an outsider, not just self-declared. 2026 Sean joins the team Sean Harris joined as a Senior Engineer in December, bringing 13 years of IT experience and a base in Hereford. 2026 Twelve years in'],
       // December 2026: engineers now in Ludlow, Leominster and Hereford, so the
@@ -523,7 +523,7 @@ export const STANDALONE_DIFFERENCES = Object.freeze({
       if (!hero) throw new Error('/about difference: baseline hero photo missing');
       const card = (url, alt) => [url.replace(/\.png$/, '-card-330.webp'), alt];
       return [
-        ['/images/home-team-20261217-900.webp', 'Composite portrait of Sam James, Matthew Morgan and Sean Harris, the Fresh Tech team'],
+        ['/images/home-team-20261217-900.webp', 'Sam James, Matthew Morgan and Sean Harris from Fresh Tech'],
         ...teamMembers.flatMap(member => [card(member.imgMasked, `${member.name}, masked`), card(member.imgUnmasked, member.name)]),
         ['/images/team/roxy-teddy-20261208-360.webp', 'Roxy, a golden Labrador, and Teddy, a black Labrador puppy, wearing blue capes'],
       ];

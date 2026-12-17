@@ -64,10 +64,10 @@ const sidekicks = [
       </div>
       <div class="sa-photo-wrap">
         <div class="sa-photo-card">
-          <img {...heroImage} sizes="(min-width: 768px) min(calc(50vw - 60px), 560px), calc(100vw - 68px)" alt="Composite portrait of Sam James, Matthew Morgan and Sean Harris, the Fresh Tech team" width="900" height="675" fetchpriority="high" />
-          <div class="sa-photo-caption">Team portrait (composite)</div>
+          <img {...heroImage} sizes="(min-width: 768px) min(calc(50vw - 60px), 560px), calc(100vw - 68px)" alt="Sam James, Matthew Morgan and Sean Harris from Fresh Tech" width="900" height="675" fetchpriority="high" />
+          <div class="sa-photo-caption">Meet Sam, Matt &amp; Sean</div>
         </div>
-        <span class="sa-photo-tag">Ludlow HQ</span>
+        <div class="sa-photo-towns">Ludlow · Leominster · Hereford</div>
       </div>
     </div>
   </section>
@@ -194,8 +194,8 @@ const sidekicks = [
   .sa-photo-wrap { position: relative; }
   .sa-photo-card { position: relative; background: var(--white); padding: 12px 12px 52px; border: 2px solid var(--paper); }
   .sa-photo-card img { width: 100%; height: auto; display: block; }
-  .sa-photo-caption { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: 400 13px 'SA Bungee', sans-serif; color: var(--ink); }
-  .sa-photo-tag { position: absolute; bottom: -14px; right: -10px; background: var(--accent); color: var(--ink); border: 3px solid var(--ink); padding: 8px 16px; font: 400 12px 'SA Bungee', sans-serif; transform: rotate(6deg); }
+  .sa-photo-caption { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font: 400 13px 'SA Bungee', sans-serif; color: var(--ink); }
+  .sa-photo-towns { background: var(--ink); color: var(--paper); text-align: center; padding: 10px; font-weight: 700; font-size: 14px; }
   .sa-values { background: var(--primary-dark); }
   .sa-values-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 768px) { .sa-values-grid { grid-template-columns: repeat(4, 1fr); } }
