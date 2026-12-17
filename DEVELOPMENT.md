@@ -118,3 +118,13 @@ project docs and include branch, current changes, checks and next step in handov
 
 Follow [.workspace/STANDARD.md](.workspace/STANDARD.md). Related context and verification
 contracts are indexed in [.workspace/project.json](.workspace/project.json).
+
+## Live PageSpeed monitoring
+
+Live PageSpeed runs on Mondays at 05:23 UTC and on manual dispatch from main.
+It checks seven live pages on mobile and desktop. The optional repository
+secret PAGESPEED_API_KEY provides API quota. Without it, monitoring uses
+anonymous requests. Incomplete results fail the run. Scores below 100 get
+two more measurements. The report uses category medians for repeated runs,
+with timings from the first sample and individual samples in the JSON.
+The check is independent of deployment and cannot trigger a rollback.
