@@ -128,3 +128,12 @@ anonymous requests. Incomplete results fail the run. Scores below 100 get
 two more measurements. The report uses category medians for repeated runs,
 with timings from the first sample and individual samples in the JSON.
 The check is independent of deployment and cannot trigger a rollback.
+
+## Public URL verification on 20i
+
+GitHub's deploy verifier also checks the ordinary homepage and About URLs
+against the production manifest, including when no files changed. Look for
+`publicPages` in the verification log. Exit 5 requests a retry and fails the
+job on a persistent discrepancy without restoring the old build. Compare the
+logged Last-Modified, Age and X-Cache values with the release before clearing
+a stale cache. The tagged upload checks retain their existing rollback rules.
