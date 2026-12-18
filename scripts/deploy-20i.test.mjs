@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { changedPaths, checkedPaths, findDrift, publicUrl, selectedPaths, uploadOrder, verifySelection } from './deploy-20i.mjs';
+import { createHash } from 'node:crypto';
+import { checkPublicPages, changedPaths, checkedPaths, findDrift, publicUrl, selectedPaths, uploadOrder, verifySelection } from './deploy-20i.mjs';
 
 const manifest = files => ({ schemaVersion: 1, mode: 'production', preservedFiles: ['server/api/send-email.php'], files: files.map(path => ({ path })) });
 
@@ -74,4 +75,26 @@ test('uploads the list the backup chose, and refuses one naming files outside th
   assert.deepEqual(selectedPaths(paths, dir), ['about/index.html']);
   writeFileSync(join(dir, 'deploy-files.json'), JSON.stringify(['private/send-email-config.php']));
   assert.throws(() => selectedPaths(paths, dir), /not in this package/);
+});
+
+test('public verification checks both ordinary URLs without bypassing caches', async () => {
+  const sha256 = createHash('sha256').update('new').digest('hex');
+  const files = ['index.html', 'about/index.html'].map(path => ({ path, sha256 }));
+  const calls = [];
+  const results = await checkPublicPages(files, async (url, options) => {
+    calls.push([url, options.headers]);
+    return new Response(url.endsWith('/about') ? 'old' : 'new');
+  });
+  assert.deepEqual(calls, [
+    ['https://fresh-tech.uk/', { Accept: 'text/html' }],
+    ['https://fresh-tech.uk/about', { Accept: 'text/html' }],
+  ]);
+  assert.deepEqual(results.map(page => page.matches), [true, false]);
+});
+
+test('public verification reports connection errors and missing pages', async () => {
+  const results = await checkPublicPages([{ path: 'index.html', sha256: 'abc' }], async () => {
+    throw new Error('offline');
+  });
+  assert.deepEqual(results.map(page => page.error), ['public request failed', 'missing from manifest']);
 });

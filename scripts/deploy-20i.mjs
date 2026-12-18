@@ -226,6 +226,36 @@ export function verifySelection(files, backupShas, limit = VERIFY_LIMIT) {
   return [...home, ...picked];
 }
 
+// A cache-busted request can succeed while visitors still receive the old HTML.
+// Check both team pages on every release, even on an incremental no-op deploy.
+export async function checkPublicPages(files, request = fetch) {
+  const results = [];
+  for (const path of ['index.html', 'about/index.html']) {
+    const route = publicUrl(path);
+    const expected = files.find(file => file.path === path)?.sha256;
+    if (!expected) {
+      results.push({ route, matches: false, error: 'missing from manifest' });
+      continue;
+    }
+    try {
+      const response = await request(SITE_ORIGIN + route, {
+        redirect: 'manual', signal: AbortSignal.timeout(15000),
+        headers: { Accept: 'text/html' },
+      });
+      const hash = sha256(Buffer.from(await response.arrayBuffer()));
+      results.push({
+        route, status: response.status,
+        matches: response.status === 200 && hash === expected,
+        age: response.headers.get('age'), cache: response.headers.get('x-cache'),
+        lastModified: response.headers.get('last-modified'),
+      });
+    } catch {
+      results.push({ route, matches: false, error: 'public request failed' });
+    }
+  }
+  return results;
+}
+
 async function verify(manifest, tag, backupDir) {
   const failures = [];
   let blocked = 0;
@@ -265,6 +295,16 @@ async function verify(manifest, tag, backupDir) {
   if (blocked) {
     console.error(`Verification inconclusive: ${blocked} request(s) were refused (rate limit) or failed to connect. Nothing restored.`);
     process.exit(3);
+  }
+  // GitHub retries nonzero results and only restores on code 1. A public
+  // cache mismatch alone must never put the old files back on the server.
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    const pages = await checkPublicPages(manifest.files);
+    console.log(JSON.stringify({ publicPages: pages }));
+    if (pages.some(page => !page.matches)) {
+      console.error('Public pages could not be confirmed against the build. Check the CDN and origin before redeploying. No rollback.');
+      process.exit(5);
+    }
   }
 }
 
